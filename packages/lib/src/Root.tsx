@@ -1,3 +1,4 @@
+import { createAtom, type Atom } from '@xstate/store'
 /* eslint-disable functional/immutable-data */
 /* eslint-disable functional/no-conditional-statements */
 /* eslint-disable functional/no-expression-statements */
@@ -12,9 +13,18 @@ import { touchingAtom } from './lib/viewer/touch/touch-xstate'
 import { wheeleventmaskAtom } from './lib/viewer/viewer-xstate'
 import { type SvgMapViewerConfig } from './types'
 
+const containerAtom: Atom<null | HTMLElement> = createAtom(null)
+
+function getContainer(e: Readonly<HTMLElement>): HTMLElement {
+  const a = containerAtom.get()
+  if (a !== null) return a
+  const b = e.querySelector('.container') as null | HTMLElement
+  if (b !== null) return b
+  throw new Error('.container not found!')
+}
+
 export function root(config: Readonly<SvgMapViewerConfig>): void {
   const e = document.getElementById(config.root)
-
   if (e === null) {
     throw new Error('#root not found!')
   }
@@ -22,13 +32,8 @@ export function root(config: Readonly<SvgMapViewerConfig>): void {
   // XXX consume all wheel events
   // XXX to prevent Safari's horizontal scroll "history navigation"
   e.onwheel = function (ev) {
-    //const c = document.querySelector('.container')
-    const c = e.children[0] // XXX must be .container
-
-    if (ev.target instanceof HTMLDivElement && ev.target?.id === 'ui') {
-      return
-    }
-    if ((c !== null && c.clientWidth === c.scrollWidth) || wheeleventmaskAtom) {
+    const c = getContainer(e)
+    if (c.clientWidth === c.scrollWidth || wheeleventmaskAtom.get()) {
       ev.preventDefault()
     }
   }

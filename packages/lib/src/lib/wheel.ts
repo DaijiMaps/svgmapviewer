@@ -33,7 +33,7 @@ export function useOnWheel(
 function onwheel(ev: Readonly<WheelEvent | React.WheelEvent>): void {
   const e = ev.currentTarget
   if (
-    wheeleventmaskAtom &&
+    wheeleventmaskAtom.get() &&
     e instanceof HTMLDivElement &&
     e.scrollWidth === e.clientWidth &&
     e.scrollHeight === e.clientHeight

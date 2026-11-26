@@ -63,30 +63,31 @@ export function useModeGame(): ModeGame {
   }
 }
 
-if (window.name === 'game') {
-  console.log('game window')
+////
 
-  channelRcv.onmessage = (ev: MessageEvent<ModeGameEvent>) => {
-    console.log('Rcv', ev)
-    send(ev.data)
-  }
-
-  window.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      send({ type: 'Reload' })
+function setupChannels(): void {
+  if (window.name === 'game') {
+    channelRcv.onmessage = (ev: MessageEvent<ModeGameEvent>) => {
+      console.log('Rcv', ev)
+      send(ev.data)
     }
-  })
+    window.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        send({ type: 'Reload' })
+      }
+    })
+  }
+  if (!window.name || window.name === 'main') {
+    channel.onmessage = (ev: MessageEvent<ModeGameEmit>) => {
+      if (ev.data.type === 'Sync') {
+        console.log('Sync!')
+        const game = getGame()
+        channelRcv.postMessage({ type: 'Sync.Done', game })
+      }
+    }
+  }
 }
 
 ////
 
-console.log('window:', window.name)
-if (!window.name || window.name === 'main') {
-  channel.onmessage = (ev: MessageEvent<ModeGameEmit>) => {
-    if (ev.data.type === 'Sync') {
-      console.log('Sync!')
-      const game = getGame()
-      channelRcv.postMessage({ type: 'Sync.Done', game })
-    }
-  }
-}
+setupChannels()
