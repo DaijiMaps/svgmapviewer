@@ -36,6 +36,7 @@ export function root(config: Readonly<SvgMapViewerConfig>): void {
   // XXX to prevent Safari's horizontal scroll "history navigation"
   e.onwheel = function (ev) {
     const c = getContainer(e)
+    if (ev.target instanceof HTMLElement && ev.target.id === 'ui') return
     if (c.clientWidth === c.scrollWidth || wheeleventmaskAtom.get()) {
       ev.preventDefault()
     }
