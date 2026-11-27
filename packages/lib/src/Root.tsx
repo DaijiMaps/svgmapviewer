@@ -19,7 +19,10 @@ function getContainer(e: Readonly<HTMLElement>): HTMLElement {
   const a = containerAtom.get()
   if (a !== null) return a
   const b = e.querySelector('.container') as null | HTMLElement
-  if (b !== null) return b
+  if (b !== null) {
+    containerAtom.set(b)
+    return b
+  }
   throw new Error('.container not found!')
 }
 
