@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 import { useConfig } from '../../../config'
 import type { SvgMapViewerConfig } from '../../../types'
-import { notifyAction } from '../../event-action'
+import { notifyAction } from '../../event/event-action'
 
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>
   cfg.uiConfig?.showRecenter ?? true

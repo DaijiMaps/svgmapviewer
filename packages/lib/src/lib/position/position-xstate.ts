@@ -9,7 +9,7 @@ import {
   type ErrorActorEvent,
 } from 'xstate'
 
-import { actionCbs } from '../event-action'
+import { actionCbs } from '../event/event-action'
 import { getGeolocationPosition, startWatching, stopWatching } from './api'
 
 const TIMEOUT = 5000

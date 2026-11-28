@@ -2,9 +2,9 @@ import { useSelector } from '@xstate/react'
 import { createAtom, type Atom } from '@xstate/store'
 import { and, assign, createActor, emit, not, raise, setup } from 'xstate'
 
-import { actionCbs } from '../../event-action'
-import { scrollCbs } from '../../event-scroll'
-import { notifyTouch } from '../../event-touch'
+import { actionCbs } from '../../event/event-action'
+import { scrollCbs } from '../../event/event-scroll'
+import { notifyTouch } from '../../event/event-touch'
 import { fastZoomAtom } from '../viewer-mode'
 import {
   handleTouchEnd,

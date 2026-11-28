@@ -1,8 +1,8 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/no-return-void */
-import type { SvgMapViewerConfig } from '../types'
-import { notifyCbs, notifyCbs0 } from './cb'
+import type { SvgMapViewerConfig } from '../../types'
+import { notifyCbs, notifyCbs0 } from '../cb'
 import type { GlobalCbs } from './event-global-types'
 
 export const globalCbs: GlobalCbs = {

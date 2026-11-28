@@ -10,8 +10,8 @@ import {
   type ZoomSync,
 } from '../../types'
 import { findRadius } from '../distance'
-import { scrollCbs } from '../event-scroll'
-import { styleCbs } from '../event-style'
+import { scrollCbs } from '../event/event-scroll'
+import { styleCbs } from '../event/event-style'
 import { updateMapStyleRefs } from '../map/style'
 import {
   updateCoordRefs,

@@ -2,7 +2,7 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
-//import { notifyStyle } from '../../event-style'
+//import { notifyStyle } from '../../event/event-style'
 import { useStyleRef } from '../../style/ref'
 import { trunc2 } from '../../utils'
 //import { viewerSend } from '../viewer-xstate'

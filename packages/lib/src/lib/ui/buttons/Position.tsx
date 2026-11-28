@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { useConfig } from '../../../config'
-import { notifyAction } from '../../event-action'
+import { notifyAction } from '../../event/event-action'
 
 export function Position(): ReactNode {
   const cfg = useConfig()

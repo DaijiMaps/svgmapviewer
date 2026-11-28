@@ -3,8 +3,8 @@ import { useAtom } from '@xstate/store-react'
 import { assign, createActor, emit, setup } from 'xstate'
 
 import type { SvgMapViewerConfig } from '../../types'
-import { gameCbs, notifyGame } from '../event-game'
-import { uiCbs } from '../event-ui'
+import { gameCbs, notifyGame } from '../event/event-game'
+import { uiCbs } from '../event/event-ui'
 import type { GameContext, Question } from './game-xstate'
 
 export type QuizEvent =

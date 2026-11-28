@@ -3,7 +3,7 @@
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/immutable-data */
 /* eslint-disable functional/no-expression-statements */
-import { floorCbs } from '../../event-floor'
+import { floorCbs } from '../../event/event-floor'
 import { floorsSend } from './floors-xstate'
 import type { FloorsWorker, Res } from './worker/floors-worker-types'
 

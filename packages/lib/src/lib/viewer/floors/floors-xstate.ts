@@ -3,8 +3,8 @@ import { createAtom, type Atom } from '@xstate/store'
 import { assign, createActor, emit, setup } from 'xstate'
 
 import type { SvgMapViewerConfig } from '../../../types'
-import { floorCbs, notifyFloor } from '../../event-floor'
-import { globalCbs } from '../../event-global'
+import { floorCbs, notifyFloor } from '../../event/event-floor'
+import { globalCbs } from '../../event/event-global'
 import {
   floorUrls,
   type FloorsContext,

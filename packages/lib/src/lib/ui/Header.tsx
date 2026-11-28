@@ -14,7 +14,7 @@ import {
   ZOOM_DURATION_HEADER,
 } from '../css'
 import { useShadowRoot } from '../dom'
-import { notifyAction } from '../event-action'
+import { notifyAction } from '../event/event-action'
 import { FloorName } from './Floor'
 import { useHeaderStyleRef } from './style'
 import { uiSend } from './ui-xstate'

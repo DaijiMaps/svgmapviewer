@@ -7,7 +7,7 @@ import { animate } from 'animejs'
 
 import { getConfig } from '../config'
 import { ZOOM_DURATION_DETAIL } from './css'
-import { uiCbs } from './event-ui'
+import { uiCbs } from './event/event-ui'
 import { parseRgbString, rgbShadow, rgbToString, toRgbString } from './rgb'
 
 export const getBackgroundColor = (): string => {

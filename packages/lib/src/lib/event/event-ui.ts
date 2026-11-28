@@ -1,8 +1,8 @@
-import { notifyCbs, notifyCbs0 } from './cb'
+import { notifyCbs, notifyCbs0 } from '../cb'
+import type { VecVec } from '../vec/prefixed'
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
 import type { UiCbs } from './event-ui-types'
-import type { VecVec } from './vec/prefixed'
 
 export const uiCbs: UiCbs = {
   open: new Set(),

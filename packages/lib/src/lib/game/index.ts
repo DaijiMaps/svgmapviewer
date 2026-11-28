@@ -12,6 +12,6 @@ export { makeQuiz, useQuiz } from './quiz-xstate'
 export type { PickEvent, PickContext, Pick } from './quiz-pick-xstate'
 export { makePick, usePick } from './quiz-pick-xstate'
 
-export { notifyGame } from '../event-game'
+export { notifyGame } from '../event/event-game'
 
 export type { QuizConfig, GameConfig } from './types'

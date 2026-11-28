@@ -2,7 +2,7 @@ import { assign, createActor, emit, raise, setup } from 'xstate'
 
 import { getConfig } from '../../../config'
 import { boxEq, boxUnit } from '../../box/prefixed'
-import { notifyStyle } from '../../event-style'
+import { notifyStyle } from '../../event/event-style'
 import { currentLayout } from '../../style/style-xstate'
 import { getBodySize } from '../../utils'
 import { resizeLayout } from './layout'

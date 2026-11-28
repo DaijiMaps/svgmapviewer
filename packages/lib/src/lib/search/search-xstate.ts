@@ -8,8 +8,8 @@ import {
   type SvgMapViewerConfig,
 } from '../../types'
 import type { SearchAddress } from '../address'
-import { globalCbs } from '../event-global'
-import { notifySearch, searchCbs } from '../event-search'
+import { globalCbs } from '../event/event-global'
+import { notifySearch, searchCbs } from '../event/event-search'
 import { fidxAtom } from '../viewer/floors/floors-xstate'
 import { getSearchInfoCommon } from './info'
 import type {

@@ -2,8 +2,8 @@ import { useSelector } from '@xstate/react'
 import { assign, createActor, emit, not, raise, setup } from 'xstate'
 
 import { type SearchData } from '../../types'
-import { searchCbs } from '../event-search'
-import { notifyUi, uiCbs } from '../event-ui'
+import { searchCbs } from '../event/event-search'
+import { notifyUi, uiCbs } from '../event/event-ui'
 import { fromSvgToContainer } from '../viewer/layout/coord'
 import {
   calcBalloonLayout,

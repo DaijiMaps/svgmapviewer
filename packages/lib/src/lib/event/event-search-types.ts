@@ -1,5 +1,5 @@
-import type { SearchData, SearchSvgReq, SearchRes } from '../types'
-import type { Cb1 } from './cb'
+import type { SearchData, SearchSvgReq, SearchRes } from '../../types'
+import type { Cb1 } from '../cb'
 
 export type SearchStartCb = Cb1<Readonly<SearchSvgReq>>
 export type SearchCb = Cb1<Readonly<SearchSvgReq>>

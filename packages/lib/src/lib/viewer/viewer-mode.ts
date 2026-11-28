@@ -2,7 +2,7 @@
 /* eslint-disable functional/no-expression-statements */
 import { createAtom, type Atom } from '@xstate/store'
 
-import { notifyStyle } from '../event-style'
+import { notifyStyle } from '../event/event-style'
 import type { ViewerMode } from './viewer-types'
 
 export const viewerMode: Atom<ViewerMode> = createAtom<ViewerMode>('panning')

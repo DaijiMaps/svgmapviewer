@@ -1,4 +1,4 @@
-import { notifyScroll } from '../event-scroll'
+import { notifyScroll } from '../event/event-scroll'
 import { busyScroll } from './scroll/scroll'
 import { touchLock } from './touch/touch-xstate'
 import { viewerMode } from './viewer-mode'

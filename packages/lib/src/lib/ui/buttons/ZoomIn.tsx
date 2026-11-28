@@ -2,7 +2,7 @@
 /* eslint-disable functional/no-return-void */
 import type { ReactNode } from 'react'
 
-import { notifyAction } from '../../event-action'
+import { notifyAction } from '../../event/event-action'
 
 export function ZoomIn(): ReactNode {
   return (

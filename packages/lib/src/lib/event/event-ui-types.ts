@@ -1,5 +1,5 @@
-import type { Cb, Cb1 } from './cb'
-import type { Vec } from './vec'
+import type { Cb, Cb1 } from '../cb'
+import type { Vec } from '../vec'
 
 export type UiOpenCb = Cb1<Vec>
 export type UiOpenDoneCb = Cb1<boolean>

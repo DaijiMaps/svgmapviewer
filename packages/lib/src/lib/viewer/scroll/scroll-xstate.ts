@@ -2,7 +2,7 @@ import { useSelector } from '@xstate/react'
 import { assign, createActor, emit, fromPromise, setup } from 'xstate'
 
 import { type BoxBox } from '../../box/prefixed'
-import { notifyScroll, scrollCbs } from '../../event-scroll'
+import { notifyScroll, scrollCbs } from '../../event/event-scroll'
 import { makeExpire, type Expire } from '../../expire-xstate'
 import { setCurrentScroll } from './scroll'
 import {

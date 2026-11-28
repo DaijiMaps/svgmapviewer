@@ -5,7 +5,7 @@ import { type RefObject } from 'react'
 
 import type { AnimationMatrix } from '../../../types'
 import { ZOOM_DURATION_CONTAINER } from '../../css'
-//import { notifyStyle } from '../../event-style'
+//import { notifyStyle } from '../../event/event-style'
 import { useStyleRef } from '../../style/ref'
 import { tag } from '../../style/tag'
 import { easeCubic, lerp } from '../../style/timing'

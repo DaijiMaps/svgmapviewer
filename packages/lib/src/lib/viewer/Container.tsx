@@ -9,7 +9,7 @@ import {
   width_100vw_height_100svh,
   ZOOM_DURATION_CONTAINER,
 } from '../css'
-import { notifyStyle } from '../event-style'
+import { notifyStyle } from '../event/event-style'
 import { useAppearingStyleRef } from '../style/appearing'
 import { useDetailStyleRef } from '../ui/style'
 import { sendContextMenu } from './input/input'

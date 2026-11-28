@@ -1,9 +1,9 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
-import type { Zoom } from '../types'
-import { notifyCbs, notifyCbs0 } from './cb'
+import type { Zoom } from '../../types'
+import { notifyCbs, notifyCbs0 } from '../cb'
+import type { VecVec } from '../vec/prefixed'
 import type { TouchCbs } from './event-touch-types'
-import type { VecVec } from './vec/prefixed'
 
 export const touchCbs: TouchCbs = {
   multiStart: new Set(),

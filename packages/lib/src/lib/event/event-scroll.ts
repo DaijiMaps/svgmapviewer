@@ -1,8 +1,8 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
-import type { Scroll } from '../types'
-import type { BoxBox } from './box/prefixed'
-import { notifyCbs, notifyCbs0 } from './cb'
+import type { Scroll } from '../../types'
+import type { BoxBox } from '../box/prefixed'
+import { notifyCbs, notifyCbs0 } from '../cb'
 import type { ScrollCbs } from './event-scroll-types'
 
 export const scrollCbs: ScrollCbs = {

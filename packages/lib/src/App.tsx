@@ -12,7 +12,7 @@ import {
   width_100vw_height_100svh,
 } from './lib/css'
 import { properties } from './lib/css/property'
-import { notifyGlobal } from './lib/event-global'
+import { notifyGlobal } from './lib/event/event-global'
 import { likeStyle } from './lib/like/Like'
 import { useRendered } from './lib/style/style-react'
 import { Ui } from './lib/ui/Ui'

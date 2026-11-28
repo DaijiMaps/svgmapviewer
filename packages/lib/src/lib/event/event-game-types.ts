@@ -1,5 +1,5 @@
-import type { Cb, Cb1 } from './cb'
-import type { Question } from './game/types'
+import type { Cb, Cb1 } from '../cb'
+import type { Question } from '../game/types'
 
 type Force = { readonly force?: boolean }
 

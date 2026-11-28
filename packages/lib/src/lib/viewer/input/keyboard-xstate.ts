@@ -1,7 +1,7 @@
 import { assign, createActor, emit, setup } from 'xstate'
 
 import type { Dir } from '../../../types'
-import { notifyAction } from '../../event-action'
+import { notifyAction } from '../../event/event-action'
 import { floorsSend } from '../floors/floors-xstate'
 import { keyToZoom } from './key'
 import {

@@ -8,8 +8,8 @@ import {
 } from 'xstate'
 
 import type { SvgMapViewerConfig } from '../../types'
-import { gameCbs, notifyGame } from '../event-game'
-import { globalCbs } from '../event-global'
+import { gameCbs, notifyGame } from '../event/event-game'
+import { globalCbs } from '../event/event-global'
 import { pickInit } from './quiz-pick-xstate'
 import { quizInit } from './quiz-xstate'
 import type { Force } from './types'

@@ -1,6 +1,11 @@
-import type { AnimationMatrix, ResizeInfo, ZoomInfo, ZoomSync } from '../types'
-import type { Cb, Cb1 } from './cb'
-import type { ViewerMode } from './viewer/viewer-types'
+import type {
+  AnimationMatrix,
+  ResizeInfo,
+  ZoomInfo,
+  ZoomSync,
+} from '../../types'
+import type { Cb, Cb1 } from '../cb'
+import type { ViewerMode } from '../viewer/viewer-types'
 
 export type ZoomCb = Cb1<Readonly<ZoomInfo>>
 export type ZoomSyncCb = Cb1<Readonly<null | ZoomSync>>

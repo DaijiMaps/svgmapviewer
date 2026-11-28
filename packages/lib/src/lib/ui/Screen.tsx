@@ -12,7 +12,7 @@ import {
   ZOOM_DURATION_DETAIL,
 } from '../css'
 import { useShadowRoot } from '../dom'
-import { notifyUi } from '../event-ui'
+import { notifyUi } from '../event/event-ui'
 import { useTouchMoveZoomingLock } from '../viewer/touch/event'
 import { useOnWheel } from '../wheel'
 import { useDetailStyleRef } from './style'

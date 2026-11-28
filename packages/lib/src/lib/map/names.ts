@@ -7,7 +7,7 @@ import { Array, pipe, Result, Number } from 'effect'
 import { useMemo } from 'react'
 
 import { type POI, type Range, type SvgMapViewerConfig } from '../../types'
-import { globalCbs } from '../event-global'
+import { globalCbs } from '../event/event-global'
 import { useLayoutSvgScaleS, useSvgRange } from '../style/style-react'
 import { type VecVec } from '../vec/prefixed'
 

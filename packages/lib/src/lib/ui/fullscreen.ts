@@ -4,7 +4,7 @@
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/no-return-void */
 
-import { actionCbs } from '../event-action'
+import { actionCbs } from '../event/event-action'
 
 async function toggleFullscreen(): Promise<void> {
   if (!document.fullscreenElement) {

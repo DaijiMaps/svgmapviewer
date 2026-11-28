@@ -4,7 +4,7 @@
 /* eslint-disable functional/no-return-void */
 import { getConfig, setConfig } from './config'
 import { type BoxBox } from './lib/box/prefixed'
-import { notifyGlobal } from './lib/event-global'
+import { notifyGlobal } from './lib/event/event-global'
 import { setPosition } from './lib/position/position-xstate'
 import { isUiRendered } from './lib/ui/Ui'
 import { isContainerRendered } from './lib/viewer/Container'
