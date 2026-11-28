@@ -45,9 +45,10 @@ export function calcAnimation(
 }
 
 export function calcAnimationZoom(req: null | AnimationReq): number {
+  const { zoomFactor } = getConfig()
   if (req === null) return 1
-  if (req.type === 'zoom') return Math.pow(2, req.z)
-  if (req.type === 'zoom.sync') return Math.pow(2, req.s)
+  if (req.type === 'zoom') return Math.pow(zoomFactor, req.z)
+  if (req.type === 'zoom.sync') return Math.pow(zoomFactor, req.s)
   return 1
 }
 
