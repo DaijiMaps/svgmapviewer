@@ -106,6 +106,7 @@ function RenderFloorSvg({
       ref={ref}
       className={`floor fidx-${idx}`}
       onAnimationEnd={() => floorsSend({ type: 'ANIMATION.END', idx })}
+      data-idx={idx}
     >
       <RenderFloorImages
         origViewBox={origViewBox}

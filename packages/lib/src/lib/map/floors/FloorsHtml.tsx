@@ -110,7 +110,7 @@ function RenderFloorHtml({
   const ref = useRef(null)
   useFloorRef(ref, `html-${fidx}`)
   return (
-    <div ref={ref} className={`floor fidx-${fidx}`}>
+    <div ref={ref} className={`floor fidx-${fidx}`} data-idx={fidx}>
       <RenderFloorLabels
         fidx={fidx}
         labels={floor.labels ?? getLabels(labelsMap, floor.name.toLowerCase())}

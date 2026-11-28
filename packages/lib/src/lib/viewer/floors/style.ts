@@ -92,7 +92,9 @@ export function updateFloorRefsSwitch(
   prevFidx: number | null
 ): void {
   const re = new RegExp(`^.*-${fidx}$`)
-  Array.from(floorRefs, ([name, e], idx) =>
+  Array.from(floorRefs, ([name, e]) => {
+    const idx = Number(e.dataset['idx'] ?? -1)
+    if (idx === -1) return
     switchStyle(
       e,
       prevFidx !== null,
@@ -100,5 +102,5 @@ export function updateFloorRefsSwitch(
       idx === prevFidx || idx === fidx,
       name
     )
-  )
+  })
 }
