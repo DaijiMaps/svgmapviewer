@@ -6,7 +6,6 @@ import { type RefObject } from 'react'
 import type { AnimationMatrix } from '../../../types'
 import { ZOOM_DURATION_CONTAINER } from '../../css'
 //import { notifyStyle } from '../../event-style'
-//import { startLoop } from '../../style/frame'
 import { useStyleRef } from '../../style/ref'
 import { tag } from '../../style/tag'
 import { easeCubic, lerp } from '../../style/timing'
@@ -100,22 +99,6 @@ export function updateZoomStyleRefs(
     tag(e, 'zooming', animation !== null)
     if (rotating) tag(e, 'rotating', animation !== null)
   })
-  /*
-  if (animation !== null) {
-    startLoop('zoom', 500, {
-      tickcb: tickZoomStyleRefs,
-      donecb: () => {
-        viewerSend({ type: 'ANIMATION.END' })
-        notifyStyle.animationEnd()
-      },
-      cbdata: { animation, zoom },
-    })
-    startLoop('zoomS', 500, {
-      tickcb: tickZoomSStyleRefs,
-      cbdata: { animation, zoom },
-    })
-  }
-    */
 }
 
 type ZoomData = Readonly<{

@@ -27,7 +27,6 @@ import { updateZoomStyleRefs } from '../viewer/layout/style-zoom'
 import { updateZoomSyncStyleRefs } from '../viewer/layout/style-zoom-sync'
 import { getCurrentScroll } from '../viewer/scroll/scroll'
 import { updateAppearingStyleRefs } from './appearing'
-import { startLoop } from './frame'
 import type { StyleContext, StyleEvent, ZoomEvent } from './style-types'
 
 export const currentLayout: Atom<Layout> = createAtom<Layout>(emptyLayout)
@@ -153,7 +152,6 @@ const styleMachine = setup({
             assign({ appearing: true }),
             ({ context }) =>
               updateAppearingStyleRefs(context.shown, context.appearing),
-            //() => requestAnimationFrame(() => notifyGlobal.rendered()),
           ],
           target: 'Appearing',
         },
@@ -181,7 +179,6 @@ const styleMachine = setup({
           actions: [
             ({ context: { zoom }, event: { animation } }) =>
               updateZoomStyleRefs(animation, zoom),
-            () => startLoop('zoom', 500),
           ],
           target: 'Animating',
         },

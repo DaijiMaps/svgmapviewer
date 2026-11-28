@@ -3,7 +3,6 @@
 import { type RefObject } from 'react'
 
 //import { notifyStyle } from '../../event-style'
-//import { startLoop } from '../../style/frame'
 import { useStyleRef } from '../../style/ref'
 import { trunc2 } from '../../utils'
 //import { viewerSend } from '../viewer-xstate'
