@@ -86,8 +86,8 @@ const style = `
   transform: var(--layout-svg-to-content-matrix);
   transform-origin: 0% 0%;
 }
-.conent-html.zooming > .map-symbol,
-.conent-html.zooming > .label {
+.content-html.zooming > .map-symbol,
+.content-html.zooming > .label {
   will-change: transform;
   animation: xxx-label ${ZOOM_DURATION_CONTAINER}ms ease forwards;
 }
