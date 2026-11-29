@@ -18,6 +18,7 @@ import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
 import { useScrollRef } from './scroll/style'
 import { useTouchMoveZoomingLock } from './touch/event'
 import {
+  touchSendTouchCancel,
   touchSendTouchEnd,
   touchSendTouchMove,
   touchSendTouchStart,
@@ -40,6 +41,7 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
       onTouchStart={touchSendTouchStart}
       onTouchMove={touchSendTouchMove}
       onTouchEnd={touchSendTouchEnd}
+      onTouchCancel={touchSendTouchCancel}
       onClick={sendClick}
       onContextMenu={sendContextMenu}
       onScroll={sendScroll}

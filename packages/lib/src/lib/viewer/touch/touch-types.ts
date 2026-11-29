@@ -5,12 +5,14 @@ import { type Touches } from './touch'
 type TouchEventStart = { type: 'TOUCH.START'; ev: React.TouchEvent }
 type TouchEventMove = { type: 'TOUCH.MOVE'; ev: React.TouchEvent }
 type TouchEventEnd = { type: 'TOUCH.END'; ev: React.TouchEvent }
+type TouchEventCancel = { type: 'TOUCH.CANCEL'; ev: React.TouchEvent }
 
 type TouchEvent_ =
   | { type: 'CANCEL' }
   | TouchEventStart
   | TouchEventMove
   | TouchEventEnd
+  | TouchEventCancel
   | { type: 'STARTED' } // internal
   | { type: 'MOVED' } // internal
   | { type: 'ENDED' } // internal

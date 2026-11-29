@@ -388,6 +388,9 @@ export function touchSendTouchMove(ev: React.TouchEvent): void {
 export function touchSendTouchEnd(ev: React.TouchEvent): void {
   touchActor.send({ type: 'TOUCH.END', ev })
 }
+export function touchSendTouchCancel(ev: React.TouchEvent): void {
+  touchActor.send({ type: 'TOUCH.CANCEL', ev })
+}
 
 function touchSendCancel(): void {
   touchActor.send({ type: 'CANCEL' })
