@@ -148,10 +148,8 @@ export const currentScrollAtom: Atom<CurrentScroll> = createAtom({
 })
 
 export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
-  const e: null | HTMLDivElement = ev.currentTarget
-  if (e === null) {
-    return
-  }
+  const e = ev.currentTarget
+  if (e === null || !(e instanceof HTMLElement)) return
   currentScrollAtom.set({
     scroll: {
       x: e.scrollLeft,

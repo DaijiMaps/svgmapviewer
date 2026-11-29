@@ -1,5 +1,5 @@
 import { Array, Number, Option, pipe, Result, type Order } from 'effect'
-import { type Touch } from 'react'
+import type React from 'react'
 
 import type { Dir, UiEvTouch } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
@@ -96,8 +96,7 @@ function pointsToCursor(points: Readonly<readonly Vec[]>): null | Vec {
 function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   return pipe(
     ev.changedTouches,
-    (touches) => Array.Array.from<Touch>(touches),
-    Array.map((t: Readonly<Touch>): [number, readonly Vec[]] => [
+    Array.map((t): [number, readonly Vec[]] => [
       t.identifier,
       [{ x: t.clientX, y: t.clientY }],
     ])
@@ -219,4 +218,22 @@ export function isMultiTouch(touches: Touches): boolean {
 
 export function isMultiTouchEnding(touches: Touches): boolean {
   return touches.vecs.size === 0
+}
+
+////
+
+export function copyTouchEvent(
+  ev: Readonly<TouchEvent | React.TouchEvent>
+): UiEvTouch {
+  return {
+    currentTarget: ev.currentTarget,
+    timeStamp: ev.timeStamp,
+    stopPropagation: ev.stopPropagation,
+    preventDefault: ev.preventDefault,
+    changedTouches: Array.Array.from(ev.changedTouches, (t) => ({
+      identifier: t.identifier,
+      clientX: t.clientX,
+      clientY: t.clientY,
+    })),
+  }
 }
