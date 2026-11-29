@@ -1,4 +1,4 @@
-import type { UiEvScroll } from '../../types'
+import type { UiEvAnimationEnd, UiEvMouse, UiEvScroll } from '../../types'
 import { notifyScroll } from '../event/event-scroll'
 import { busyScroll } from './scroll/scroll'
 import { touchLock } from './touch/touch-xstate'
@@ -9,7 +9,7 @@ import {
   viewerSendEvent,
 } from './viewer-xstate'
 
-export function sendClick(ev: React.MouseEvent<HTMLDivElement>): void {
+export function sendClick(ev: Readonly<UiEvMouse>): void {
   if (
     clickeventmaskAtom.get() ||
     viewerMode.get() !== 'panning' ||
@@ -24,9 +24,7 @@ export function sendScroll(ev: Readonly<UiEvScroll>): void {
   busyScroll()
   notifyScroll.eventTick(ev)
 }
-export function sendAnimationEnd(
-  ev: React.AnimationEvent<HTMLDivElement>
-): void {
+export function sendAnimationEnd(ev: Readonly<UiEvAnimationEnd>): void {
   viewerSendEvent({
     type: 'ANIMATION.END',
     ev,

@@ -1,3 +1,4 @@
+/* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-mixed-types */
 import type React from 'react'
 import type { ReactNode } from 'react'
@@ -23,17 +24,26 @@ import { type Layout, type LayoutCoord } from './lib/viewer/layout/layout-types'
 
 //// UI event
 
-export interface UiEvScroll {
+interface UiEvBase {
   readonly currentTarget: HTMLDivElement
   readonly timeStamp: number
+  readonly stopPropagation: () => void
+  readonly preventDefault: () => void
 }
 
-export interface UiEvWheel {
-  readonly currentTarget: HTMLDivElement
-  readonly timeStamp: number
-}
+export type UiEvScroll = UiEvBase
+export type UiEvWheel = UiEvBase
+export type UiEvAnimationEnd = UiEvBase
 
-export type UiEvTouch = Pick<TouchEvent | React.TouchEvent, 'changedTouches'>
+export type UiEvTouch = Pick<
+  TouchEvent | React.TouchEvent,
+  'changedTouches' | 'preventDefault' | 'stopPropagation'
+>
+
+export interface UiEvMouse extends UiEvBase {
+  readonly pageX: number
+  readonly pageY: number
+}
 
 //// layout
 

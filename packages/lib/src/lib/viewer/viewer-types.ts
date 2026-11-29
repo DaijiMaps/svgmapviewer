@@ -6,6 +6,7 @@ import {
   type ZoomInfo,
   type AnimationMatrix,
   type ZoomSync,
+  type UiEvAnimationEnd,
 } from '../../types'
 import { type BoxBox } from '../box/prefixed'
 import { type VecVec as Vec } from '../vec/prefixed'
@@ -87,10 +88,9 @@ export type ViewerMessage = { type: 'SEARCH.DONE' }
 
 //// UI event
 
-//export type UIEventScroll = { type: 'SCROLL'; ev: Event | React.UIEvent }
 export type UIEventAnimationEnd = {
   type: 'ANIMATION.END'
-  ev?: React.AnimationEvent<HTMLDivElement>
+  ev?: Readonly<UiEvAnimationEnd>
 }
 
 export type ReactUIEvent = UIEventAnimationEnd //| UIEventScroll
