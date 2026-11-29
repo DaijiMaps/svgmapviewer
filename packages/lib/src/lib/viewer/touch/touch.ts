@@ -1,7 +1,7 @@
 import { Array, Number, Option, pipe, Result, type Order } from 'effect'
 import { type Touch } from 'react'
 
-import type { Dir } from '../../../types'
+import type { Dir, UiEvTouch } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
 import { isUndefined } from '../../utils'
 import {
@@ -93,9 +93,7 @@ function pointsToCursor(points: Readonly<readonly Vec[]>): null | Vec {
   return points.length < 2 ? null : vecMidpoint(points)
 }
 
-function changesToEntries(
-  ev: Readonly<TouchEvent | React.TouchEvent>
-): VecsEntries {
+function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   return pipe(
     ev.changedTouches,
     (touches) => Array.Array.from<Touch>(touches),
@@ -106,13 +104,13 @@ function changesToEntries(
   )
 }
 
-function changesToVecs(ev: Readonly<TouchEvent | React.TouchEvent>): Vecs {
+function changesToVecs(ev: Readonly<UiEvTouch>): Vecs {
   return new Map(changesToEntries(ev))
 }
 
 export function handleTouchStart(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>
+  ev: Readonly<UiEvTouch>
 ): Touches {
   const vecs = concatVecs(touches.vecs, changesToVecs(ev))
   const points = vecsToPoints(vecs)
@@ -126,7 +124,7 @@ export function handleTouchStart(
 
 export function handleTouchMove(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>,
+  ev: Readonly<UiEvTouch>,
   limit: number
 ): Touches {
   const changes = changesToVecs(ev)
@@ -162,7 +160,7 @@ export function handleTouchMove(
 
 export function handleTouchEnd(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>
+  ev: Readonly<UiEvTouch>
 ): Touches {
   const changes = changesToVecs(ev)
   const vecs: Vecs = new Map(

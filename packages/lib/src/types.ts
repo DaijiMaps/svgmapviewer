@@ -1,5 +1,6 @@
 /* eslint-disable functional/no-mixed-types */
-import { type ReactNode } from 'react'
+import type React from 'react'
+import type { ReactNode } from 'react'
 
 import type { SearchAddress, SearchInfo, SearchName } from './lib/address/types'
 import { type BoxBox } from './lib/box/prefixed'
@@ -26,6 +27,13 @@ export interface UiEvScroll {
   readonly currentTarget: HTMLDivElement
   readonly timeStamp: number
 }
+
+export interface UiEvWheel {
+  readonly currentTarget: HTMLDivElement
+  readonly timeStamp: number
+}
+
+export type UiEvTouch = Pick<TouchEvent | React.TouchEvent, 'changedTouches'>
 
 //// layout
 
