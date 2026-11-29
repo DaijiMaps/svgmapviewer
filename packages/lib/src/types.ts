@@ -20,6 +20,13 @@ import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
 import { type Layout, type LayoutCoord } from './lib/viewer/layout/layout-types'
 
+//// UI event
+
+export interface UiEvScroll {
+  readonly currentTarget: HTMLDivElement
+  readonly timeStamp: number
+}
+
 //// layout
 
 export type Z = -1 | 1

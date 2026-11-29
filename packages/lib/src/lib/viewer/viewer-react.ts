@@ -1,3 +1,4 @@
+import type { UiEvScroll } from '../../types'
 import { notifyScroll } from '../event/event-scroll'
 import { busyScroll } from './scroll/scroll'
 import { touchLock } from './touch/touch-xstate'
@@ -18,7 +19,7 @@ export function sendClick(ev: React.MouseEvent<HTMLDivElement>): void {
   }
   viewerSend({ type: 'SEARCH', pos: { x: ev.pageX, y: ev.pageY } })
 }
-export function sendScroll(ev: React.UIEvent<HTMLDivElement, Event>): void {
+export function sendScroll(ev: Readonly<UiEvScroll>): void {
   if (ev === null) return
   busyScroll()
   notifyScroll.eventTick(ev)

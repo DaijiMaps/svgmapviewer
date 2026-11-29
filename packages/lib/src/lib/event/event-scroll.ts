@@ -1,6 +1,6 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
-import type { Scroll } from '../../types'
+import type { Scroll, UiEvScroll } from '../../types'
 import type { BoxBox } from '../box/prefixed'
 import { notifyCbs, notifyCbs0 } from '../cb'
 import type { ScrollCbs } from './event-scroll-types'
@@ -16,7 +16,7 @@ export const scrollCbs: ScrollCbs = {
 }
 
 export const notifyScroll = {
-  eventTick: (ev: Readonly<React.UIEvent<HTMLDivElement, Event>>): void =>
+  eventTick: (ev: Readonly<UiEvScroll>): void =>
     notifyCbs(scrollCbs.eventTick, ev),
   eventExpire: (): void => notifyCbs0(scrollCbs.eventExpire),
   get: (): void => notifyCbs0(scrollCbs.get),
