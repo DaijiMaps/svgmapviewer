@@ -1,4 +1,4 @@
-import { Array, Number, Option, pipe, Result, type Order } from 'effect'
+import { Array, Option, pipe, Result } from 'effect'
 
 import type { Dir, UiEvTouch } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
@@ -23,32 +23,12 @@ export type Touches = Readonly<{
   horizontal: null | boolean
 }>
 
-const vecOrder: Order.Order<Vec> = (a, b) =>
-  Number.Order(a.x, b.x) || Number.Order(a.y, b.y)
-
-function vecsOrderAt(
-  a: readonly Vec[],
-  b: readonly Vec[],
-  i: number
-): 0 | 1 | -1 {
-  const n = Math.min(a.length, b.length)
-  const av = a[i]
-  const bv = b[i]
-  if (i >= n || isUndefined(av) || isUndefined(bv)) {
-    return Number.Order(a.length, b.length)
-  }
-  const o = vecOrder(av, bv)
-  return o === 0 ? vecsOrderAt(a, b, i + 1) : o
-}
-
-const vecsOrder: Order.Order<readonly Vec[]> = (a, b) => vecsOrderAt(a, b, 0)
-
 function concatVecs(a: VecMap, b: VecMap): VecMap {
   return pipe(
-    [...a.entries(), ...b.entries()],
+    Array.appendAll(a.entries(), b.entries()),
     Array.reduce(new Map<number, readonly Vec[]>(), (acc, [id, vs]) => {
       const prev = Option.fromUndefinedOr(acc.get(id))
-      const next = Option.isSome(prev) ? [...prev.value, ...vs] : vs
+      const next = Option.isSome(prev) ? Array.appendAll(prev.value, vs) : vs
       return new Map(acc).set(id, next)
     })
   )
@@ -81,7 +61,6 @@ export function vecsToPoints(vecs: VecMap): Readonly<readonly Vec[]> {
   return pipe(
     vecs.values(),
     Array.fromIterable,
-    Array.sort(vecsOrder),
     Array.filterMap((vs) =>
       vs.length === 0 ? Result.failVoid : Result.succeed(vs[0])
     )
@@ -132,7 +111,7 @@ export function handleTouchMove(
       Array.fromIterable,
       Array.map(([id, ovs]) => [
         id,
-        ((vs) => (Option.isSome(vs) ? [...vs.value, ...ovs] : ovs))(
+        ((vs) => (Option.isSome(vs) ? Array.appendAll(vs.value, ovs) : ovs))(
           Option.fromUndefinedOr(changes.get(id))
         ),
       ])
