@@ -8,17 +8,20 @@ import {
   vecDist,
   vecMidpoint,
   type VecVec as Vec,
+  type VecVecs as Vecs,
 } from '../../vec/prefixed'
 
-export type VecsEntry = Readonly<[number, readonly Vec[]]>
+export type VecsEntry = Readonly<[number, Vecs]>
 export type VecsEntries = Readonly<readonly VecsEntry[]>
-export type VecMap = ReadonlyMap<number, readonly Vec[]>
+export type VecMap = ReadonlyMap<number, Vecs>
+
+type Dists = readonly number[]
 
 export type Touches = Readonly<{
   vecs: VecMap
-  points: readonly Vec[]
+  points: Vecs
   cursor: null | Vec
-  dists: readonly number[]
+  dists: Dists
   z: null | Dir
   horizontal: null | boolean
 }>
@@ -26,7 +29,7 @@ export type Touches = Readonly<{
 function concatVecs(a: VecMap, b: VecMap): VecMap {
   return pipe(
     Array.appendAll(a.entries(), b.entries()),
-    Array.reduce(new Map<number, readonly Vec[]>(), (acc, [id, vs]) => {
+    Array.reduce(new Map<number, Vecs>(), (acc, [id, vs]) => {
       const prev = Option.fromUndefinedOr(acc.get(id))
       const next = Option.isSome(prev) ? Array.appendAll(prev.value, vs) : vs
       return new Map(acc).set(id, next)
@@ -34,7 +37,7 @@ function concatVecs(a: VecMap, b: VecMap): VecMap {
   )
 }
 
-function calcZoom([d0, d1, d2, d3]: Readonly<readonly number[]>): null | Dir {
+function calcZoom([d0, d1, d2, d3]: Dists): null | Dir {
   return isUndefined(d0) ||
     isUndefined(d1) ||
     isUndefined(d2) ||
@@ -47,17 +50,13 @@ function calcZoom([d0, d1, d2, d3]: Readonly<readonly number[]>): null | Dir {
         : null
 }
 
-function updateDists(
-  dists: Readonly<readonly number[]>,
-  d: number,
-  limit: number
-): Readonly<readonly number[]> {
+function updateDists(dists: Dists, d: number, limit: number): Dists {
   const prev = dists.length > 0 ? dists[0] : d
   const l = Math.pow(prev - d, 2)
   return dists.length === 0 || l > limit / 10 ? [d, ...dists] : dists
 }
 
-export function vecsToPoints(vecs: VecMap): Readonly<readonly Vec[]> {
+export function vecsToPoints(vecs: VecMap): Readonly<Vecs> {
   return pipe(
     vecs.values(),
     Array.fromIterable,
@@ -67,14 +66,14 @@ export function vecsToPoints(vecs: VecMap): Readonly<readonly Vec[]> {
   )
 }
 
-function pointsToCursor(points: Readonly<readonly Vec[]>): null | Vec {
+function pointsToCursor(points: Readonly<Vecs>): null | Vec {
   return points.length < 2 ? null : vecMidpoint(points)
 }
 
 function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   return pipe(
     ev.changedTouches,
-    Array.map((t): [number, readonly Vec[]] => [
+    Array.map((t): [number, Vecs] => [
       t.identifier,
       [{ x: t.clientX, y: t.clientY }],
     ])
