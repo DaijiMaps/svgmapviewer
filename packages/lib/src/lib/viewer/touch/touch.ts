@@ -12,10 +12,10 @@ import {
 
 export type VecsEntry = Readonly<[number, readonly Vec[]]>
 export type VecsEntries = Readonly<readonly VecsEntry[]>
-export type Vecs = ReadonlyMap<number, readonly Vec[]>
+export type VecMap = ReadonlyMap<number, readonly Vec[]>
 
 export type Touches = Readonly<{
-  vecs: Vecs
+  vecs: VecMap
   points: readonly Vec[]
   cursor: null | Vec
   dists: readonly number[]
@@ -43,7 +43,7 @@ function vecsOrderAt(
 
 const vecsOrder: Order.Order<readonly Vec[]> = (a, b) => vecsOrderAt(a, b, 0)
 
-function concatVecs(a: Vecs, b: Vecs): Vecs {
+function concatVecs(a: VecMap, b: VecMap): VecMap {
   return pipe(
     [...a.entries(), ...b.entries()],
     Array.reduce(new Map<number, readonly Vec[]>(), (acc, [id, vs]) => {
@@ -77,7 +77,7 @@ function updateDists(
   return dists.length === 0 || l > limit / 10 ? [d, ...dists] : dists
 }
 
-export function vecsToPoints(vecs: Vecs): Readonly<readonly Vec[]> {
+export function vecsToPoints(vecs: VecMap): Readonly<readonly Vec[]> {
   return pipe(
     vecs.values(),
     Array.fromIterable,
@@ -102,7 +102,7 @@ function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   )
 }
 
-function changesToVecs(ev: Readonly<UiEvTouch>): Vecs {
+function changesToVecs(ev: Readonly<UiEvTouch>): VecMap {
   return new Map(changesToEntries(ev))
 }
 
@@ -126,7 +126,7 @@ export function handleTouchMove(
   limit: number
 ): Touches {
   const changes = changesToVecs(ev)
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
@@ -161,7 +161,7 @@ export function handleTouchEnd(
   ev: Readonly<UiEvTouch>
 ): Touches {
   const changes = changesToVecs(ev)
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
@@ -196,7 +196,7 @@ export function resetTouches(): Touches {
 }
 
 export function discardTouches(touches: Touches): Touches {
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
