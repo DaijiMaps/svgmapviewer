@@ -1,5 +1,4 @@
 import { Array, Number, Option, pipe, Result, type Order } from 'effect'
-import type React from 'react'
 
 import type { Dir, UiEvTouch } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
@@ -218,22 +217,4 @@ export function isMultiTouch(touches: Touches): boolean {
 
 export function isMultiTouchEnding(touches: Touches): boolean {
   return touches.vecs.size === 0
-}
-
-////
-
-export function copyTouchEvent(
-  ev: Readonly<TouchEvent | React.TouchEvent>
-): UiEvTouch {
-  return {
-    currentTarget: ev.currentTarget,
-    timeStamp: ev.timeStamp,
-    stopPropagation: ev.stopPropagation,
-    preventDefault: ev.preventDefault,
-    changedTouches: Array.Array.from(ev.changedTouches, (t) => ({
-      identifier: t.identifier,
-      clientX: t.clientX,
-      clientY: t.clientY,
-    })),
-  }
 }
