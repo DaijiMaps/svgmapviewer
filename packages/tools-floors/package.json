@@ -16,5 +16,5 @@
     "*.{ts,tsx}": "eslint --fix",
     "*": "oxfmt --write"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.25.1"
 }

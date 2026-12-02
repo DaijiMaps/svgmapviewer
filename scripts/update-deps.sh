@@ -9,6 +9,10 @@ if [ "$branch" != "chore/deps" ]; then
 fi
 
 pnpm -r up --latest
+(
+  cd packages/tools-osm
+  pnpm add -D effect@^3 @effect/platform-node@^0
+)
 pnpx prettier -w pnpm-lock.yaml
 pnpm install --frozen-lockfile
 git add pnpm-lock.yaml

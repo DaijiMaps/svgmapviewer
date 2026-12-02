@@ -21,7 +21,7 @@
     "@effect/platform": "^0.97.2",
     "@effect/platform-node": "^0.108.4",
     "@effect/printer": "^0.51.0",
-    "@rslib/core": "^1.0.7",
+    "@rslib/core": "^1.1.0",
     "@rstest/core": "^0.12.6",
     "@types/node": "^26.6.6",
     "effect": "^3.22.5",
@@ -32,5 +32,5 @@
     "*.{ts,tsx}": "eslint --fix",
     "*": "oxfmt --write"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.25.1"
 }
