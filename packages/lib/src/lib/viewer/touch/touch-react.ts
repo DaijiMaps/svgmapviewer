@@ -1,7 +1,7 @@
-import { type Vecs } from './touch'
+import { type VecMap } from './touch'
 import { useTouchContext } from './touch-xstate'
 
-export function useTouchesVecs(): Vecs {
+export function useTouchesVecs(): VecMap {
   return useTouchContext().touches.vecs
 }
 export function useTouchesZ(): null | number {

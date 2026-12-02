@@ -3,6 +3,7 @@
 /* eslint-disable functional/no-expression-statements */
 import { useRef, type PropsWithChildren, type ReactNode } from 'react'
 
+import type { UiEvTouch } from '../../types'
 import {
   position_absolute_left_0_top_0,
   timing_opening,
@@ -18,6 +19,7 @@ import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
 import { useScrollRef } from './scroll/style'
 import { useTouchMoveZoomingLock } from './touch/event'
 import {
+  touchSendTouchCancel,
   touchSendTouchEnd,
   touchSendTouchMove,
   touchSendTouchStart,
@@ -37,9 +39,10 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
       ref={ref}
       id="viewer"
       className="container"
-      onTouchStart={touchSendTouchStart}
-      onTouchMove={touchSendTouchMove}
-      onTouchEnd={touchSendTouchEnd}
+      onTouchStart={(ev) => touchSendTouchStart(copyTouchEvent(ev))}
+      onTouchMove={(ev) => touchSendTouchMove(copyTouchEvent(ev))}
+      onTouchEnd={(ev) => touchSendTouchEnd(copyTouchEvent(ev))}
+      onTouchCancel={(ev) => touchSendTouchCancel(copyTouchEvent(ev))}
       onClick={sendClick}
       onContextMenu={sendContextMenu}
       onScroll={sendScroll}
@@ -130,4 +133,20 @@ const style: string = `
 
 export function isContainerRendered(): boolean {
   return document.querySelector('.container') !== null
+}
+
+export function copyTouchEvent(
+  ev: Readonly<TouchEvent | React.TouchEvent>
+): UiEvTouch {
+  return {
+    currentTarget: ev.currentTarget,
+    timeStamp: ev.timeStamp,
+    stopPropagation: ev.stopPropagation,
+    preventDefault: ev.preventDefault,
+    changedTouches: Array.from(ev.changedTouches, (t) => ({
+      identifier: t.identifier,
+      clientX: t.clientX,
+      clientY: t.clientY,
+    })),
+  }
 }

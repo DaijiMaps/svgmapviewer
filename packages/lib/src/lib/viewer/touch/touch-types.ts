@@ -1,16 +1,19 @@
+import type { UiEvTouch } from '../../../types'
 import type { VecVec } from '../../vec/prefixed'
 import { type Touches } from './touch'
 
 // XXX TouchEvent is DOM
-type TouchEventStart = { type: 'TOUCH.START'; ev: React.TouchEvent }
-type TouchEventMove = { type: 'TOUCH.MOVE'; ev: React.TouchEvent }
-type TouchEventEnd = { type: 'TOUCH.END'; ev: React.TouchEvent }
+type TouchEventStart = { type: 'TOUCH.START'; ev: UiEvTouch }
+type TouchEventMove = { type: 'TOUCH.MOVE'; ev: UiEvTouch }
+type TouchEventEnd = { type: 'TOUCH.END'; ev: UiEvTouch }
+type TouchEventCancel = { type: 'TOUCH.CANCEL'; ev: UiEvTouch }
 
 type TouchEvent_ =
   | { type: 'CANCEL' }
   | TouchEventStart
   | TouchEventMove
   | TouchEventEnd
+  | TouchEventCancel
   | { type: 'STARTED' } // internal
   | { type: 'MOVED' } // internal
   | { type: 'ENDED' } // internal

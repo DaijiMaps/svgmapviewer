@@ -5,7 +5,7 @@
 /* eslint-disable functional/no-conditional-statements */
 import { createAtom, type Atom } from '@xstate/store'
 
-import { type CurrentScroll } from '../../../types'
+import { type CurrentScroll, type UiEvScroll } from '../../../types'
 import { boxUnit, type BoxBox } from '../../box/prefixed'
 import { tag } from '../../style/tag'
 
@@ -147,13 +147,9 @@ export const currentScrollAtom: Atom<CurrentScroll> = createAtom({
   timeStamp: 0,
 })
 
-export function setCurrentScroll(
-  ev: Readonly<React.UIEvent<HTMLDivElement, Event>>
-): void {
-  const e: null | HTMLDivElement = ev.currentTarget
-  if (e === null) {
-    return
-  }
+export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
+  const e = ev.currentTarget
+  if (e === null || !(e instanceof HTMLElement)) return
   currentScrollAtom.set({
     scroll: {
       x: e.scrollLeft,

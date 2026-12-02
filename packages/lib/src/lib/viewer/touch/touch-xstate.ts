@@ -2,6 +2,7 @@ import { useSelector } from '@xstate/react'
 import { createAtom, type Atom } from '@xstate/store'
 import { and, assign, createActor, emit, not, raise, setup } from 'xstate'
 
+import type { UiEvTouch } from '../../../types'
 import { actionCbs } from '../../event/event-action'
 import { scrollCbs } from '../../event/event-scroll'
 import { notifyTouch } from '../../event/event-touch'
@@ -379,14 +380,17 @@ touchActor.on('ZOOM.SYNC', ({ touches, center, end }) => {
 
 ////
 
-export function touchSendTouchStart(ev: React.TouchEvent): void {
+export function touchSendTouchStart(ev: UiEvTouch): void {
   touchActor.send({ type: 'TOUCH.START', ev })
 }
-export function touchSendTouchMove(ev: React.TouchEvent): void {
+export function touchSendTouchMove(ev: UiEvTouch): void {
   touchActor.send({ type: 'TOUCH.MOVE', ev })
 }
-export function touchSendTouchEnd(ev: React.TouchEvent): void {
+export function touchSendTouchEnd(ev: UiEvTouch): void {
   touchActor.send({ type: 'TOUCH.END', ev })
+}
+export function touchSendTouchCancel(ev: UiEvTouch): void {
+  touchActor.send({ type: 'TOUCH.CANCEL', ev })
 }
 
 function touchSendCancel(): void {

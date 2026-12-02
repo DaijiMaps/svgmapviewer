@@ -1,7 +1,6 @@
-import { Array, Number, Option, pipe, Result, type Order } from 'effect'
-import { type Touch } from 'react'
+import { Array, Option, pipe, Result } from 'effect'
 
-import type { Dir } from '../../../types'
+import type { Dir, UiEvTouch } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
 import { isUndefined } from '../../utils'
 import {
@@ -9,53 +8,36 @@ import {
   vecDist,
   vecMidpoint,
   type VecVec as Vec,
+  type VecVecs as Vecs,
 } from '../../vec/prefixed'
 
-export type VecsEntry = Readonly<[number, readonly Vec[]]>
+export type VecsEntry = Readonly<[number, Vecs]>
 export type VecsEntries = Readonly<readonly VecsEntry[]>
-export type Vecs = ReadonlyMap<number, readonly Vec[]>
+export type VecMap = ReadonlyMap<number, Vecs>
+
+type Dists = readonly number[]
 
 export type Touches = Readonly<{
-  vecs: Vecs
-  points: readonly Vec[]
+  vecs: VecMap
+  points: Vecs
   cursor: null | Vec
-  dists: readonly number[]
+  dists: Dists
   z: null | Dir
   horizontal: null | boolean
 }>
 
-const vecOrder: Order.Order<Vec> = (a, b) =>
-  Number.Order(a.x, b.x) || Number.Order(a.y, b.y)
-
-function vecsOrderAt(
-  a: readonly Vec[],
-  b: readonly Vec[],
-  i: number
-): 0 | 1 | -1 {
-  const n = Math.min(a.length, b.length)
-  const av = a[i]
-  const bv = b[i]
-  if (i >= n || isUndefined(av) || isUndefined(bv)) {
-    return Number.Order(a.length, b.length)
-  }
-  const o = vecOrder(av, bv)
-  return o === 0 ? vecsOrderAt(a, b, i + 1) : o
-}
-
-const vecsOrder: Order.Order<readonly Vec[]> = (a, b) => vecsOrderAt(a, b, 0)
-
-function concatVecs(a: Vecs, b: Vecs): Vecs {
+function concatVecs(a: VecMap, b: VecMap): VecMap {
   return pipe(
-    [...a.entries(), ...b.entries()],
-    Array.reduce(new Map<number, readonly Vec[]>(), (acc, [id, vs]) => {
+    Array.appendAll(a.entries(), b.entries()),
+    Array.reduce(new Map<number, Vecs>(), (acc, [id, vs]) => {
       const prev = Option.fromUndefinedOr(acc.get(id))
-      const next = Option.isSome(prev) ? [...prev.value, ...vs] : vs
+      const next = Option.isSome(prev) ? Array.appendAll(prev.value, vs) : vs
       return new Map(acc).set(id, next)
     })
   )
 }
 
-function calcZoom([d0, d1, d2, d3]: Readonly<readonly number[]>): null | Dir {
+function calcZoom([d0, d1, d2, d3]: Dists): null | Dir {
   return isUndefined(d0) ||
     isUndefined(d1) ||
     isUndefined(d2) ||
@@ -68,51 +50,43 @@ function calcZoom([d0, d1, d2, d3]: Readonly<readonly number[]>): null | Dir {
         : null
 }
 
-function updateDists(
-  dists: Readonly<readonly number[]>,
-  d: number,
-  limit: number
-): Readonly<readonly number[]> {
+function updateDists(dists: Dists, d: number, limit: number): Dists {
   const prev = dists.length > 0 ? dists[0] : d
   const l = Math.pow(prev - d, 2)
   return dists.length === 0 || l > limit / 10 ? [d, ...dists] : dists
 }
 
-export function vecsToPoints(vecs: Vecs): Readonly<readonly Vec[]> {
+export function vecsToPoints(vecs: VecMap): Readonly<Vecs> {
   return pipe(
     vecs.values(),
     Array.fromIterable,
-    Array.sort(vecsOrder),
     Array.filterMap((vs) =>
       vs.length === 0 ? Result.failVoid : Result.succeed(vs[0])
     )
   )
 }
 
-function pointsToCursor(points: Readonly<readonly Vec[]>): null | Vec {
+function pointsToCursor(points: Readonly<Vecs>): null | Vec {
   return points.length < 2 ? null : vecMidpoint(points)
 }
 
-function changesToEntries(
-  ev: Readonly<TouchEvent | React.TouchEvent>
-): VecsEntries {
+function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   return pipe(
     ev.changedTouches,
-    (touches) => Array.Array.from<Touch>(touches),
-    Array.map((t: Readonly<Touch>): [number, readonly Vec[]] => [
+    Array.map((t): [number, Vecs] => [
       t.identifier,
       [{ x: t.clientX, y: t.clientY }],
     ])
   )
 }
 
-function changesToVecs(ev: Readonly<TouchEvent | React.TouchEvent>): Vecs {
+function changesToVecs(ev: Readonly<UiEvTouch>): VecMap {
   return new Map(changesToEntries(ev))
 }
 
 export function handleTouchStart(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>
+  ev: Readonly<UiEvTouch>
 ): Touches {
   const vecs = concatVecs(touches.vecs, changesToVecs(ev))
   const points = vecsToPoints(vecs)
@@ -126,17 +100,17 @@ export function handleTouchStart(
 
 export function handleTouchMove(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>,
+  ev: Readonly<UiEvTouch>,
   limit: number
 ): Touches {
   const changes = changesToVecs(ev)
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
       Array.map(([id, ovs]) => [
         id,
-        ((vs) => (Option.isSome(vs) ? [...vs.value, ...ovs] : ovs))(
+        ((vs) => (Option.isSome(vs) ? Array.appendAll(vs.value, ovs) : ovs))(
           Option.fromUndefinedOr(changes.get(id))
         ),
       ])
@@ -162,10 +136,10 @@ export function handleTouchMove(
 
 export function handleTouchEnd(
   touches: Touches,
-  ev: Readonly<TouchEvent | React.TouchEvent>
+  ev: Readonly<UiEvTouch>
 ): Touches {
   const changes = changesToVecs(ev)
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
@@ -200,7 +174,7 @@ export function resetTouches(): Touches {
 }
 
 export function discardTouches(touches: Touches): Touches {
-  const vecs: Vecs = new Map(
+  const vecs: VecMap = new Map(
     pipe(
       touches.vecs.entries(),
       Array.fromIterable,
