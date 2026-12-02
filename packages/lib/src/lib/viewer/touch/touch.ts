@@ -1,5 +1,3 @@
-import { Array, pipe, Result } from 'effect'
-
 import type { Dir, UiEvTouch, UiEvTouchPoint } from '../../../types'
 import { isUndefined } from '../../utils'
 import {
@@ -41,16 +39,6 @@ function updateDists(dists: Dists, d: number, limit: number): Dists {
   const prev = dists.length > 0 ? dists[0] : d
   const l = Math.pow(prev - d, 2)
   return dists.length === 0 || l > limit / 10 ? [d, ...dists] : dists
-}
-
-export function vecsToPoints(vecs: VecMap): Readonly<Vecs> {
-  return pipe(
-    vecs.values(),
-    Array.fromIterable,
-    Array.filterMap((vs) =>
-      vs.length === 0 ? Result.failVoid : Result.succeed(vs[0])
-    )
-  )
 }
 
 export function handleTouchStart(
@@ -108,18 +96,6 @@ export function resetTouches(): Touches {
     z: null,
     horizontal: null,
   }
-}
-
-export function discardTouches(touches: Touches): Touches {
-  return { ...touches, dists: [], z: null }
-}
-
-export function isMultiTouch(touches: Touches): boolean {
-  return touches.size >= 2
-}
-
-export function isMultiTouchEnding(touches: Touches): boolean {
-  return touches.size === 0
 }
 
 function p2v(p: UiEvTouchPoint): Vec {
