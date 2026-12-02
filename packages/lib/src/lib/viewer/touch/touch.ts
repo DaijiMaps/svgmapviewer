@@ -19,7 +19,7 @@ type Dists = readonly number[]
 
 export type Touches = Readonly<{
   vecs: VecMap
-  points: Vecs
+  //points: Vecs
   cursor: null | Vec
   dists: Dists
   z: null | Dir
@@ -66,10 +66,6 @@ export function vecsToPoints(vecs: VecMap): Readonly<Vecs> {
   )
 }
 
-function pointsToCursor(points: Readonly<Vecs>): null | Vec {
-  return points.length < 2 ? null : vecMidpoint(points)
-}
-
 function changesToEntries(ev: Readonly<UiEvTouch>): VecsEntries {
   return pipe(
     ev.changedTouches,
@@ -89,13 +85,9 @@ export function handleTouchStart(
   ev: Readonly<UiEvTouch>
 ): Touches {
   const vecs = concatVecs(touches.vecs, changesToVecs(ev))
-  const points = vecsToPoints(vecs)
-  const cursor = pointsToCursor(points)
-
-  const horizontal =
-    points.length !== 2 ? null : Math.abs(vecAngle(points[0], points[1])) < 0.5
-
-  return { ...touches, vecs, points, cursor, horizontal }
+  const cursor = ev.cursor
+  const horizontal = ev.angle === null ? null : Math.abs(ev.angle) < 0.5
+  return { ...touches, vecs, cursor, horizontal }
 }
 
 export function handleTouchMove(
@@ -116,16 +108,14 @@ export function handleTouchMove(
       ])
     )
   )
-  const points = vecsToPoints(vecs)
   if (ev.cursor === null || ev.dist === null) {
-    return { ...touches, vecs, points }
+    return { ...touches, vecs }
   }
   const cursor = touches.cursor
   const dists = updateDists(touches.dists, ev.dist, limit)
   const z = calcZoom(dists)
   return {
     vecs,
-    points,
     cursor,
     dists,
     z,
@@ -148,11 +138,9 @@ export function handleTouchEnd(
       )
     )
   )
-  const points = vecsToPoints(vecs)
-  const cursor = pointsToCursor(points)
+  const cursor = ev.cursor
   return {
     vecs,
-    points,
     cursor,
     dists: vecs.size === 0 ? [] : touches.dists,
     z: vecs.size === 0 ? null : touches.z,
@@ -164,7 +152,6 @@ export function handleTouchEnd(
 export function resetTouches(): Touches {
   return {
     vecs: new Map(),
-    points: [],
     cursor: null,
     dists: [],
     z: null,
@@ -199,15 +186,18 @@ export function isMultiTouchEnding(touches: Touches): boolean {
 export function calcTouches(touches: UiEvTouch['touches']): {
   cursor: null | Vec
   dist: null | number
+  angle: null | number
 } {
   if (touches.length !== 2)
     return {
       cursor: null,
       dist: null,
+      angle: null,
     }
   const p = { x: touches[0].clientX, y: touches[0].clientY }
   const q = { x: touches[1].clientX, y: touches[1].clientY }
   const cursor = vecMidpoint([p, q])
   const dist = vecDist(p, q)
-  return { cursor, dist }
+  const angle = vecAngle(p, q)
+  return { cursor, dist, angle }
 }

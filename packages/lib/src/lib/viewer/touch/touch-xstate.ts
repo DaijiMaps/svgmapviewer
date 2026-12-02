@@ -124,7 +124,6 @@ const touchMachine = setup({
     mode: 'idle',
     touches: {
       vecs: new Map(),
-      points: [],
       cursor: null,
       dists: [],
       z: null,
