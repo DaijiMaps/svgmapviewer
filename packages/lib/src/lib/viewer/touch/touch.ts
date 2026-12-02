@@ -1,6 +1,6 @@
 import { Array, Option, pipe, Result } from 'effect'
 
-import type { Dir, UiEvTouch } from '../../../types'
+import type { Dir, UiEvTouch, UiEvTouchPoint } from '../../../types'
 //import { type ReadonlyDeep } from 'type-fest'
 import { isUndefined } from '../../utils'
 import {
@@ -19,7 +19,6 @@ type Dists = readonly number[]
 
 export type Touches = Readonly<{
   vecs: VecMap
-  //points: Vecs
   cursor: null | Vec
   dists: Dists
   z: null | Dir
@@ -183,6 +182,10 @@ export function isMultiTouchEnding(touches: Touches): boolean {
   return touches.vecs.size === 0
 }
 
+function p2v(p: UiEvTouchPoint): Vec {
+  return { x: p.clientX, y: p.clientY }
+}
+
 export function calcTouches(touches: UiEvTouch['touches']): {
   cursor: null | Vec
   dist: null | number
@@ -194,8 +197,8 @@ export function calcTouches(touches: UiEvTouch['touches']): {
       dist: null,
       angle: null,
     }
-  const p = { x: touches[0].clientX, y: touches[0].clientY }
-  const q = { x: touches[1].clientX, y: touches[1].clientY }
+  const p = p2v(touches[0])
+  const q = p2v(touches[1])
   const cursor = vecMidpoint([p, q])
   const dist = vecDist(p, q)
   const angle = vecAngle(p, q)
