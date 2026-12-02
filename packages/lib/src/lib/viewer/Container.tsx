@@ -18,6 +18,7 @@ import { useZoomStyleRef } from './layout/style-zoom'
 import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
 import { useScrollRef } from './scroll/style'
 import { useTouchMoveZoomingLock } from './touch/event'
+import { calcTouches } from './touch/touch'
 import {
   touchSendTouchCancel,
   touchSendTouchEnd,
@@ -138,15 +139,25 @@ export function isContainerRendered(): boolean {
 export function copyTouchEvent(
   ev: Readonly<TouchEvent | React.TouchEvent>
 ): UiEvTouch {
+  const touches = Array.from(ev.touches, (t) => ({
+    identifier: t.identifier,
+    clientX: t.clientX,
+    clientY: t.clientY,
+  }))
+  const changedTouches = Array.from(ev.changedTouches, (t) => ({
+    identifier: t.identifier,
+    clientX: t.clientX,
+    clientY: t.clientY,
+  }))
+  const { cursor, dist } = calcTouches(touches)
   return {
     currentTarget: ev.currentTarget,
     timeStamp: ev.timeStamp,
     stopPropagation: ev.stopPropagation,
     preventDefault: ev.preventDefault,
-    changedTouches: Array.from(ev.changedTouches, (t) => ({
-      identifier: t.identifier,
-      clientX: t.clientX,
-      clientY: t.clientY,
-    })),
+    touches,
+    changedTouches,
+    cursor,
+    dist,
   }
 }

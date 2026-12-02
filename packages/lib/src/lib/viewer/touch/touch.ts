@@ -117,12 +117,11 @@ export function handleTouchMove(
     )
   )
   const points = vecsToPoints(vecs)
-  const cursor = pointsToCursor(points)
-  const [p, q] = points
-  if (cursor === null || isUndefined(p) || isUndefined(q)) {
-    return { ...touches, vecs, points, cursor }
+  if (ev.cursor === null || ev.dist === null) {
+    return { ...touches, vecs, points }
   }
-  const dists = updateDists(touches.dists, vecDist(p, q), limit)
+  const cursor = touches.cursor
+  const dists = updateDists(touches.dists, ev.dist, limit)
   const z = calcZoom(dists)
   return {
     vecs,
@@ -195,4 +194,20 @@ export function isMultiTouch(touches: Touches): boolean {
 
 export function isMultiTouchEnding(touches: Touches): boolean {
   return touches.vecs.size === 0
+}
+
+export function calcTouches(touches: UiEvTouch['touches']): {
+  cursor: null | Vec
+  dist: null | number
+} {
+  if (touches.length !== 2)
+    return {
+      cursor: null,
+      dist: null,
+    }
+  const p = { x: touches[0].clientX, y: touches[0].clientY }
+  const q = { x: touches[1].clientX, y: touches[1].clientY }
+  const cursor = vecMidpoint([p, q])
+  const dist = vecDist(p, q)
+  return { cursor, dist }
 }
