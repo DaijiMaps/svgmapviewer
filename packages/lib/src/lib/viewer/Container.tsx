@@ -149,7 +149,7 @@ export function copyTouchEvent(
     clientX: t.clientX,
     clientY: t.clientY,
   }))
-  const { cursor, dist, angle } = calcTouches(touches)
+  const { size, cursor, dist, angle } = calcTouches(touches)
   return {
     currentTarget: ev.currentTarget,
     timeStamp: ev.timeStamp,
@@ -157,6 +157,7 @@ export function copyTouchEvent(
     preventDefault: ev.preventDefault,
     touches,
     changedTouches,
+    size,
     cursor,
     dist,
     angle,

@@ -43,6 +43,7 @@ export type UiEvTouchList = readonly UiEvTouchPoint[]
 export interface UiEvTouch extends UiEvBase {
   readonly touches: UiEvTouchList
   readonly changedTouches: UiEvTouchList
+  readonly size: number
   readonly cursor: null | Vec
   readonly dist: null | number
   readonly angle: null | number

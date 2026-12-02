@@ -31,10 +31,10 @@ const touchMachine = setup({
     tags: {} as TouchTags_,
   },
   guards: {
-    isAllEnding: ({ context: { touches } }) => touches.vecs.size === 0,
-    isSingleTouching: ({ context: { touches } }) => touches.vecs.size === 1,
-    isDoubleTouching: ({ context: { touches } }) => touches.vecs.size === 2,
-    isManyTouching: ({ context: { touches } }) => touches.vecs.size > 2,
+    isAllEnding: ({ context: { touches } }) => touches.size === 0,
+    isSingleTouching: ({ context: { touches } }) => touches.size === 1,
+    isDoubleTouching: ({ context: { touches } }) => touches.size === 2,
+    isManyTouching: ({ context: { touches } }) => touches.size > 2,
     isZooming: ({ context: { touches } }) => touches.z !== null,
     isModeIdle: ({ context: { mode } }) => mode === 'idle',
     isModePanning: ({ context: { mode } }) => mode === 'pan',
@@ -123,7 +123,7 @@ const touchMachine = setup({
   context: {
     mode: 'idle',
     touches: {
-      vecs: new Map(),
+      size: 0,
       cursor: null,
       dists: [],
       z: null,
@@ -349,7 +349,7 @@ export function useTouchTags(): {
 */
 
 touchActor.on('MULTI', ({ touches, center, scale }) => {
-  if (touches.vecs.size === 2) {
+  if (touches.size === 2) {
     notifyTouch.multiStart()
   } else {
     // XXX only when viewer is in Touching
