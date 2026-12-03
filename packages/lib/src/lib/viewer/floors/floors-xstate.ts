@@ -114,7 +114,7 @@ const floorsMachine = setup({
         {
           guard: ({ context }) => context.nurls === context.urls.size,
           actions: 'updateLoad',
-          target: 'Idle',
+          target: 'Animating',
         },
         'Loading',
       ],
