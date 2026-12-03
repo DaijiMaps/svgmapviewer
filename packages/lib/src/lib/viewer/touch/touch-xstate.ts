@@ -351,17 +351,17 @@ touchActor.on('MULTI', ({ touches, center, scale }) => {
 touchActor.on('ZOOM', ({ touches }) => {
   const p = touches.cursor
   const z = touches.z
-  if (p !== null && z !== null) {
-    notifyTouch.zoom({ z: z > 0 ? 1 : -1, p })
+  if (p !== null && z !== null && z !== 0) {
+    notifyTouch.zoom({ p, z })
   }
 })
 touchActor.on('ZOOM.SYNC', ({ touches, center, end }) => {
   if (end === true) {
-    notifyTouch.zoom({ z: 1, p: null, sync: true })
+    notifyTouch.zoomSync(null)
   } else if (touches.dists.length > 1 && center !== null) {
     const p = center
     const s = calcScale(touches)
-    notifyTouch.zoom({ z: 1, p, s, sync: true })
+    notifyTouch.zoomSync({ p, s })
   }
 })
 

@@ -4,11 +4,15 @@ import { type Box } from '../../box'
 import { type VecVec as Vec } from '../../vec/prefixed'
 
 export type AnimationReq =
-  | Readonly<{ readonly type: 'zoom'; readonly z: Z; readonly p: Vec }>
+  | Readonly<{
+      readonly type: 'zoom'
+      readonly p: Vec
+      readonly z: Z
+    }>
   | Readonly<{
       readonly type: 'zoom.sync'
-      readonly s: number
       readonly p: Vec
+      readonly s: number
     }>
   | Readonly<{ readonly type: 'home' }>
   | Readonly<{ readonly type: 'rotate'; readonly deg: number; readonly p: Vec }>

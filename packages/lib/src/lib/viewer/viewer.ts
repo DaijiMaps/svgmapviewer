@@ -1,4 +1,4 @@
-import type { SearchSvgReq, ZoomSync } from '../../types'
+import type { SearchSvgReq, Zoom, ZoomSync } from '../../types'
 import { boxCenter } from '../box/prefixed'
 import { vecVec } from '../vec/prefixed'
 import {
@@ -19,7 +19,6 @@ import {
   type SwitchRequest,
   type ViewerContext,
   type ViewerEmitted,
-  type ZoomRequest,
 } from './viewer-types'
 
 // resize
@@ -93,12 +92,12 @@ export function emitSyncSyncScroll({
 
 export function prepareZoom(
   context: Readonly<ViewerContext>,
-  { z, p }: Readonly<ZoomRequest>
+  { p, z }: Readonly<Zoom>
 ): ViewerContext {
   const animationReq: AnimationReq = {
     type: 'zoom',
-    z,
     p: p ?? boxCenter(context.layout.container),
+    z,
   }
   return {
     ...context,

@@ -698,23 +698,16 @@ export function viewerCbsStart(): void {
     notifyScroll.get()
     viewerSend({ type: 'TOUCH' })
   })
-
   touchCbs.multiEnd.add(({ p, s }: Readonly<{ p?: VecVec; s?: number }>) => {
     viewerSend({ type: 'TOUCH.END', p, s })
   })
-  touchCbs.zoom.add(({ z, p, s, sync }: Zoom) => {
-    if (sync !== true) {
-      viewerSend({ type: 'ZOOM', z: z > 0 ? 1 : -1, p })
-    }
-    if (sync === true) {
-      const zoomSync: null | ZoomSync =
-        p !== null && s !== undefined ? { p, s } : null
-      viewerSend({
-        type: 'ZOOM.SYNC',
-        zoomSync,
-      })
-    }
-  })
+  touchCbs.zoom.add(({ p, z }: Zoom) => viewerSend({ type: 'ZOOM', p, z }))
+  touchCbs.zoomSync.add((zoomSync: null | ZoomSync) =>
+    viewerSend({
+      type: 'ZOOM.SYNC',
+      zoomSync,
+    })
+  )
 
   globalCbs.init.add((cfg: SvgMapViewerConfig) => {
     const fastZoom = cfg?.uiConfig?.fastZoom
