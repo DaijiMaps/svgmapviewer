@@ -8,6 +8,7 @@ export {
   interpolateF as vecInterpolateF,
 } from '../interpolate'
 export {
+  eq as vecEq,
   fromV as vecFromV,
   one as vecOne,
   toV as vecToV,

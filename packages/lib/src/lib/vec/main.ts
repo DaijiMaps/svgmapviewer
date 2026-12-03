@@ -19,4 +19,8 @@ function toV({ x, y }: Vec): V {
   return [x, y]
 }
 
-export { fromV, one, toV, vec, zero }
+function eq(a: Vec, b: Vec): boolean {
+  return a.x === b.x && a.y === b.y
+}
+
+export { fromV, one, toV, vec, zero, eq }

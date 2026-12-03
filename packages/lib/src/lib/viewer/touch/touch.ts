@@ -4,10 +4,10 @@ import type {
   UiEvTouchList,
   UiEvTouchPoint,
 } from '../../../types'
-import { isUndefined } from '../../utils'
+import { isUndefined as U } from '../../utils'
 import {
-  vecAngle,
   vecDist,
+  vecEq,
   vecMidpoint,
   type VecVec as Vec,
   type VecVecs as Vecs,
@@ -24,20 +24,17 @@ export type Touches = Readonly<{
   cursor: null | Vec
   dists: Dists
   z: null | Dir
-  horizontal: null | boolean
 }>
 
-function calcZoom([d0, d1, d2, d3]: Dists): null | Dir {
-  return isUndefined(d0) ||
-    isUndefined(d1) ||
-    isUndefined(d2) ||
-    isUndefined(d3)
-    ? null
-    : d0 < d1 && d1 < d2 && d2 < d3 // zoom-in
-      ? -1
-      : d0 > d1 && d1 > d2 && d2 > d3 // zoom-out
-        ? 1
-        : null
+function ord4(a: number, b: number, c: number, d: number): boolean {
+  return a < b && b < c && c < d
+}
+
+function calcZoom([a, b, c, d]: Dists): null | Dir {
+  if (U(a) || U(b) || U(c) || U(d)) return null
+  if (ord4(a, b, c, d)) return -1 // zoom-in
+  if (ord4(d, c, b, a)) return 1 // zoom-out
+  return null
 }
 
 function updateDists(dists: Dists, d: number, limit: number): Dists {
@@ -52,8 +49,7 @@ export function handleTouchStart(
 ): Touches {
   const size = ev.size
   const cursor = ev.cursor
-  const horizontal = ev.angle === null ? null : Math.abs(ev.angle) < 0.5
-  return { ...touches, size, cursor, horizontal }
+  return { ...touches, size, cursor }
 }
 
 export function handleTouchMove(
@@ -69,7 +65,6 @@ export function handleTouchMove(
   const dists = updateDists(touches.dists, ev.dist, limit)
   const z = calcZoom(dists)
   return {
-    ...touches,
     size,
     cursor,
     dists,
@@ -86,7 +81,6 @@ export function handleTouchEnd(
   const dists = ev.touches.length === 0 ? [] : touches.dists
   const z = ev.touches.length === 0 ? null : touches.z
   return {
-    ...touches,
     size,
     cursor,
     dists,
@@ -101,7 +95,6 @@ export function resetTouches(): Touches {
     cursor: null,
     dists: [],
     z: null,
-    horizontal: null,
   }
 }
 
@@ -111,22 +104,19 @@ function calcTouches(touches: UiEvTouchList): {
   size: number
   cursor: null | Vec
   dist: null | number
-  angle: null | number
 } {
   const size = touches.length
-  if (touches.length !== 2)
+  const p: Vec = touches[0]
+  const q: Vec = touches[1]
+  if (U(p) || U(q) || touches.length !== 2 || vecEq(p, q))
     return {
       size,
       cursor: null,
       dist: null,
-      angle: null,
     }
-  const p: Vec = touches[0]
-  const q: Vec = touches[1]
   const cursor = vecMidpoint([p, q])
   const dist = vecDist(p, q)
-  const angle = vecAngle(p, q)
-  return { size, cursor, dist, angle }
+  return { size, cursor, dist }
 }
 
 // Pick<Touch | React.Touch, 'identifier' | 'clientX' | 'clientY'>
@@ -149,17 +139,16 @@ export function copyTouchEvent(
 ): UiEvTouch {
   const touches = Array.from(ev.touches, t2p)
   const changedTouches = Array.from(ev.changedTouches, t2p)
-  const { size, cursor, dist, angle } = calcTouches(touches)
+  const { size, cursor, dist } = calcTouches(touches)
   return {
     currentTarget: ev.currentTarget,
     timeStamp: ev.timeStamp,
-    stopPropagation: ev.stopPropagation,
-    preventDefault: ev.preventDefault,
+    stopPropagation: ev.stopPropagation.bind(ev),
+    preventDefault: ev.preventDefault.bind(ev),
     touches,
     changedTouches,
     size,
     cursor,
     dist,
-    angle,
   }
 }

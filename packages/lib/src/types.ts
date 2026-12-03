@@ -44,7 +44,6 @@ export interface UiEvTouch extends UiEvBase {
   readonly size: number
   readonly cursor: null | Vec
   readonly dist: null | number
-  readonly angle: null | number
 }
 
 export interface UiEvMouse extends UiEvBase {

@@ -48,7 +48,7 @@ const touchMachine = setup({
         event.type === 'TOUCH.START'
           ? handleTouchStart(touches, event.ev)
           : event.type === 'TOUCH.MOVE'
-            ? handleTouchMove(touches, event.ev, 0)
+            ? handleTouchMove(touches, event.ev, 1)
             : event.type === 'TOUCH.END'
               ? handleTouchEnd(touches, event.ev)
               : touches,
@@ -122,13 +122,7 @@ const touchMachine = setup({
   initial: 'Idle',
   context: {
     mode: 'idle',
-    touches: {
-      size: 0,
-      cursor: null,
-      dists: [],
-      z: null,
-      horizontal: null,
-    },
+    touches: resetTouches(),
     active: true,
     center: null,
     scale: null,
