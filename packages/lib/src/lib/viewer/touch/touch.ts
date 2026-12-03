@@ -152,3 +152,12 @@ export function copyTouchEvent(
     dist,
   }
 }
+
+////
+
+export function calcScale(touches: Touches): number {
+  const d0 = touches.dists[touches.dists.length - 1]
+  const d = touches.dists[0]
+  const s = d / d0
+  return s
+}

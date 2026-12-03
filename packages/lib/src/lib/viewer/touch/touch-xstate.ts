@@ -8,6 +8,7 @@ import { scrollCbs } from '../../event/event-scroll'
 import { notifyTouch } from '../../event/event-touch'
 import { fastZoomAtom } from '../viewer-mode'
 import {
+  calcScale,
   handleTouchEnd,
   handleTouchMove,
   handleTouchStart,
@@ -99,12 +100,7 @@ const touchMachine = setup({
       end: true,
     })),
     saveScale: assign({
-      scale: ({ context: { touches } }) => {
-        const d0 = touches.dists[touches.dists.length - 1]
-        const d = touches.dists[0]
-        const s = d / d0
-        return s
-      },
+      scale: ({ context: { touches } }) => calcScale(touches),
     }),
     setScroll: assign({
       scrolling: true,
@@ -363,11 +359,9 @@ touchActor.on('ZOOM.SYNC', ({ touches, center, end }) => {
   if (end === true) {
     notifyTouch.zoom({ z: 1, p: null, sync: true })
   } else if (touches.dists.length > 1 && center !== null) {
-    const p0 = center
-    const d0 = touches.dists[touches.dists.length - 1]
-    const d = touches.dists[0]
-    const s = d / d0
-    notifyTouch.zoom({ z: 1, p: p0, s, sync: true })
+    const p = center
+    const s = calcScale(touches)
+    notifyTouch.zoom({ z: 1, p, s, sync: true })
   }
 })
 
