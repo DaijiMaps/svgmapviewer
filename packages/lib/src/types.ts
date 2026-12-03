@@ -34,10 +34,8 @@ export type UiEvScroll = UiEvBase
 export type UiEvWheel = UiEvBase
 export type UiEvAnimationEnd = UiEvBase
 
-export type UiEvTouchPoint = {
-  readonly identifier: number
-  readonly clientX: number
-  readonly clientY: number
+export type UiEvTouchPoint = Vec & {
+  readonly id: number
 }
 export type UiEvTouchList = readonly UiEvTouchPoint[]
 export interface UiEvTouch extends UiEvBase {

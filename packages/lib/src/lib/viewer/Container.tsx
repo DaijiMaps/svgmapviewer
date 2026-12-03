@@ -3,7 +3,6 @@
 /* eslint-disable functional/no-expression-statements */
 import { useRef, type PropsWithChildren, type ReactNode } from 'react'
 
-import type { UiEvTouch } from '../../types'
 import {
   position_absolute_left_0_top_0,
   timing_opening,
@@ -18,7 +17,7 @@ import { useZoomStyleRef } from './layout/style-zoom'
 import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
 import { useScrollRef } from './scroll/style'
 import { useTouchMoveZoomingLock } from './touch/event'
-import { calcTouches } from './touch/touch'
+import { copyTouchEvent } from './touch/touch'
 import {
   touchSendTouchCancel,
   touchSendTouchEnd,
@@ -134,32 +133,4 @@ const style: string = `
 
 export function isContainerRendered(): boolean {
   return document.querySelector('.container') !== null
-}
-
-export function copyTouchEvent(
-  ev: Readonly<TouchEvent | React.TouchEvent>
-): UiEvTouch {
-  const touches = Array.from(ev.touches, (t) => ({
-    identifier: t.identifier,
-    clientX: t.clientX,
-    clientY: t.clientY,
-  }))
-  const changedTouches = Array.from(ev.changedTouches, (t) => ({
-    identifier: t.identifier,
-    clientX: t.clientX,
-    clientY: t.clientY,
-  }))
-  const { size, cursor, dist, angle } = calcTouches(touches)
-  return {
-    currentTarget: ev.currentTarget,
-    timeStamp: ev.timeStamp,
-    stopPropagation: ev.stopPropagation,
-    preventDefault: ev.preventDefault,
-    touches,
-    changedTouches,
-    size,
-    cursor,
-    dist,
-    angle,
-  }
 }

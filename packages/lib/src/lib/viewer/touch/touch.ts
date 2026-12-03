@@ -1,4 +1,9 @@
-import type { Dir, UiEvTouch, UiEvTouchPoint } from '../../../types'
+import type {
+  Dir,
+  UiEvTouch,
+  UiEvTouchList,
+  UiEvTouchPoint,
+} from '../../../types'
 import { isUndefined } from '../../utils'
 import {
   vecAngle,
@@ -64,11 +69,11 @@ export function handleTouchMove(
   const dists = updateDists(touches.dists, ev.dist, limit)
   const z = calcZoom(dists)
   return {
+    ...touches,
     size,
     cursor,
     dists,
     z,
-    horizontal: touches.horizontal,
   }
 }
 
@@ -78,12 +83,14 @@ export function handleTouchEnd(
 ): Touches {
   const size = ev.size
   const cursor = ev.cursor
+  const dists = ev.touches.length === 0 ? [] : touches.dists
+  const z = ev.touches.length === 0 ? null : touches.z
   return {
+    ...touches,
     size,
     cursor,
-    dists: ev.touches.length === 0 ? [] : touches.dists,
-    z: ev.touches.length === 0 ? null : touches.z,
-    horizontal: touches.horizontal,
+    dists,
+    z,
   }
 }
 
@@ -98,11 +105,9 @@ export function resetTouches(): Touches {
   }
 }
 
-function p2v(p: UiEvTouchPoint): Vec {
-  return { x: p.clientX, y: p.clientY }
-}
+////
 
-export function calcTouches(touches: UiEvTouch['touches']): {
+function calcTouches(touches: UiEvTouchList): {
   size: number
   cursor: null | Vec
   dist: null | number
@@ -116,10 +121,45 @@ export function calcTouches(touches: UiEvTouch['touches']): {
       dist: null,
       angle: null,
     }
-  const p = p2v(touches[0])
-  const q = p2v(touches[1])
+  const p: Vec = touches[0]
+  const q: Vec = touches[1]
   const cursor = vecMidpoint([p, q])
   const dist = vecDist(p, q)
   const angle = vecAngle(p, q)
   return { size, cursor, dist, angle }
+}
+
+// Pick<Touch | React.Touch, 'identifier' | 'clientX' | 'clientY'>
+interface T {
+  readonly identifier: number
+  readonly clientX: number
+  readonly clientY: number
+}
+
+export function t2p(t: Readonly<T>): UiEvTouchPoint {
+  return {
+    id: t.identifier,
+    x: t.clientX,
+    y: t.clientY,
+  }
+}
+
+export function copyTouchEvent(
+  ev: Readonly<TouchEvent | React.TouchEvent>
+): UiEvTouch {
+  const touches = Array.from(ev.touches, t2p)
+  const changedTouches = Array.from(ev.changedTouches, t2p)
+  const { size, cursor, dist, angle } = calcTouches(touches)
+  return {
+    currentTarget: ev.currentTarget,
+    timeStamp: ev.timeStamp,
+    stopPropagation: ev.stopPropagation,
+    preventDefault: ev.preventDefault,
+    touches,
+    changedTouches,
+    size,
+    cursor,
+    dist,
+    angle,
+  }
 }
