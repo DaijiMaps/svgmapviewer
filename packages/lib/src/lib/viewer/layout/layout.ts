@@ -15,12 +15,13 @@ import {
   vecAdd,
   vecScale,
   vecSub,
+  vecVec,
   type VecVec as Vec,
 } from '../../vec/prefixed'
 import {
   emptyLayoutCoord,
   fromSvgToContainer,
-  fromDOMScroll,
+  invertScrollOffset,
   makeCoord,
 } from './coord'
 import { fit } from './fit'
@@ -220,9 +221,9 @@ export function recenterLayout(layout: Layout, start: Vec): Layout {
 }
 
 // reflect DOM scroll value and recenter
-export function scrollLayout(layout: Layout, domscroll: BoxBox): Layout {
-  const start: Vec = layout.scroll
-  const stop: Vec = fromDOMScroll(domscroll)
+export function scrollLayout(layout: Layout, domscroll: Vec): Layout {
+  const start: Vec = vecVec(layout.scroll.x, layout.scroll.y)
+  const stop: Vec = invertScrollOffset(domscroll)
   const move = vecSub(stop, start)
   return pipe(
     layout,

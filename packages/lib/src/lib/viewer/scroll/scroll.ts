@@ -8,6 +8,7 @@ import { createAtom, type Atom } from '@xstate/store'
 import { type CurrentScroll, type UiEvScroll } from '../../../types'
 import { boxUnit, type BoxBox } from '../../box/prefixed'
 import { tag } from '../../style/tag'
+import { invertScrollOffset } from '../layout/coord'
 
 const SCROLL_TIMEOUT = 200
 
@@ -104,8 +105,9 @@ export function syncScroll1(e: HTMLDivElement, b: BoxBox): boolean {
     )
     return false
   }
-  const left = Math.round(-b.x)
-  const top = Math.round(-b.y)
+  const domPos = invertScrollOffset(b)
+  const left = Math.round(domPos.x)
+  const top = Math.round(domPos.y)
   if (left < 0 || top < 0) {
     console.error(`scroll: out-of-bound request: [${b.x}], [${b.y}]`)
     return false

@@ -1,6 +1,6 @@
-import { boxUnit, type BoxBox } from '../../box/prefixed'
+import { boxUnit } from '../../box/prefixed'
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
-import { vecScale } from '../../vec/prefixed'
+import { vecVec, type VecVec } from '../../vec/prefixed'
 import {
   type ContainerLayoutConfig,
   type ContentLayoutCoord,
@@ -124,12 +124,9 @@ export function fromSvgToContainer(
   return fromScrollToContainer(m).multiply(fromSvgToScroll(m))
 }
 
-// inverse x/y
-export function fromDOMScroll(s: BoxBox): BoxBox {
-  return vecScale(s, -1)
-}
-export function toDOMScroll(s: BoxBox): BoxBox {
-  return vecScale(s, -1)
+/** Convert between DOM scroll coordinates and layout scroll offsets (`-x`, `-y`). */
+export function invertScrollOffset({ x, y }: VecVec): VecVec {
+  return vecVec(-x, -y)
 }
 
 export { type LayoutCoord, type ScrollLayoutCoord, type SvgLayoutCoord }

@@ -31,6 +31,7 @@ import {
   recenterLayout,
   relocLayout,
   rotateLayout,
+  scrollLayout,
   //recenterLayout,
   //relocLayout,
 } from '../../src/lib/viewer/layout/layout'
@@ -244,4 +245,13 @@ test('recenter 2', () => {
 
   expect(l2.scroll).toEqual(layout.scroll)
   expect(l2.svg).toEqual(svg2)
+})
+
+test('scrollLayout', () => {
+  const domScroll = vec(-100, -100)
+  const l = scrollLayout(layout, domScroll)
+  const svg2 = boxMove(layout.svg, vec(-10, -10))
+
+  expect(l.scroll).toEqual(layout.scroll)
+  expect(l.svg).toEqual(svg2)
 })
