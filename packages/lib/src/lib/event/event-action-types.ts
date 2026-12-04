@@ -1,8 +1,10 @@
-import type { Cb } from '../cb'
+import type { Zoom } from '../../types'
+import type { Cb, Cb1 } from '../cb'
+
+export type ZoomCb = Cb1<Zoom>
 
 export interface ActionCbs {
-  readonly zoomIn: Set<Cb>
-  readonly zoomOut: Set<Cb>
+  readonly zoom: Set<ZoomCb>
   readonly reset: Set<Cb>
   readonly recenter: Set<Cb>
   readonly rotate: Set<Cb>

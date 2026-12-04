@@ -8,7 +8,7 @@ export function ZoomIn(): ReactNode {
   return (
     <div
       className={'button-item zoom-in'}
-      onClick={() => notifyAction.zoomIn()}
+      onClick={() => notifyAction.zoom({ p: null, z: 1 })}
     >
       <svg viewBox="-5.25 -5.25 10.5 10.5">
         <path d={d} />

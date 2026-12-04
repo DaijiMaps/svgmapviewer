@@ -1,11 +1,11 @@
-import { notifyCbs0 } from '../cb'
+import type { Zoom } from '../../types'
+import { notifyCbs, notifyCbs0 } from '../cb'
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
 import type { ActionCbs } from './event-action-types'
 
 export const actionCbs: ActionCbs = {
-  zoomIn: new Set(),
-  zoomOut: new Set(),
+  zoom: new Set(),
   rotate: new Set(),
   reset: new Set(),
   recenter: new Set(),
@@ -14,8 +14,7 @@ export const actionCbs: ActionCbs = {
 }
 
 export const notifyAction = {
-  zoomIn: (): void => notifyCbs0(actionCbs.zoomIn),
-  zoomOut: (): void => notifyCbs0(actionCbs.zoomOut),
+  zoom: (args: Readonly<Zoom>): void => notifyCbs(actionCbs.zoom, args),
   rotate: (): void => notifyCbs0(actionCbs.rotate),
   reset: (): void => notifyCbs0(actionCbs.reset),
   recenter: (): void => notifyCbs0(actionCbs.recenter),

@@ -398,8 +398,8 @@ export function touchCbsStart(): void {
   actionCbs.fullscreen.add(touchSendCancel)
   actionCbs.position.add(touchSendCancel)
   actionCbs.recenter.add(touchSendCancel)
-  actionCbs.zoomOut.add(touchSendCancel)
-  actionCbs.zoomIn.add(touchSendCancel)
+  actionCbs.zoom.add(touchSendCancel)
+  actionCbs.zoom.add(touchSendCancel)
   scrollCbs.eventTick.add(touchSendScrollTick)
 }
 

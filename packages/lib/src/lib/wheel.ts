@@ -14,6 +14,7 @@
 import { useEffect, type RefObject } from 'react'
 
 import { notifyAction } from './event/event-action'
+import { vecVec, type VecVec } from './vec/prefixed'
 import { wheeleventmaskAtom } from './viewer/viewer-xstate'
 
 export function useOnWheel(
@@ -63,11 +64,12 @@ export function useWheelZoomHandler(
 function handleWheel(ev: Readonly<WheelEvent>): void {
   /** Handle Ctrl+Wheel as zoom */
   if (ev.ctrlKey && ev.deltaY !== 0) {
-    ev.preventDefault()
+    const p: VecVec = vecVec(ev.clientX, ev.clientY)
     if (ev.deltaY > 0) {
-      notifyAction.zoomOut()
+      notifyAction.zoom({ p, z: -1 })
     } else {
-      notifyAction.zoomIn()
+      notifyAction.zoom({ p, z: 1 })
     }
+    ev.preventDefault()
   }
 }

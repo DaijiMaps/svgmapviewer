@@ -690,8 +690,7 @@ export function viewerCbsStart(): void {
   actionCbs.reset.add(() => viewerSend({ type: 'HOME' }))
   actionCbs.recenter.add(() => viewerSend({ type: 'RECENTER' }))
   actionCbs.rotate.add(() => viewerSend({ type: 'ROTATE' }))
-  actionCbs.zoomOut.add(() => viewerSend({ type: 'ZOOM', z: -1, p: null }))
-  actionCbs.zoomIn.add(() => viewerSend({ type: 'ZOOM', z: 1, p: null }))
+  actionCbs.zoom.add(({ p, z }: Zoom) => viewerSend({ type: 'ZOOM', p, z }))
 
   touchCbs.multiStart.add(() => {
     notifyScroll.get()
