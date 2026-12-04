@@ -39,8 +39,8 @@ const touchMachine = setup({
     isManyTouching: ({ context: { touches } }) => touches.size > 2,
     isZooming: ({ context: { touches } }) => touches.z !== null,
     isModeIdle: ({ context: { mode } }) => mode === 'idle',
-    isModePanning: ({ context: { mode } }) => mode === 'pan',
-    isModePinching: ({ context: { mode } }) => mode === 'pinch',
+    isModePan: ({ context: { mode } }) => mode === 'pan',
+    isModePinch: ({ context: { mode } }) => mode === 'pinch',
     isScrolling: ({ context: { scrolling } }) => scrolling,
     isFastZoom: () => fastZoomAtom.get(),
   },
@@ -177,12 +177,12 @@ const touchMachine = setup({
       on: {
         STARTED: [
           {
-            guard: and(['isModePanning', 'isDoubleTouching', 'isScrolling']),
+            guard: and(['isModePan', 'isDoubleTouching', 'isScrolling']),
             // skip emitMulti
             target: 'DoubleTouching',
           },
           {
-            guard: and(['isModePanning', 'isDoubleTouching']),
+            guard: and(['isModePan', 'isDoubleTouching']),
             actions: 'emitMulti',
             target: 'DoubleTouching',
           },
@@ -222,14 +222,14 @@ const touchMachine = setup({
         ],
         MOVED: [
           {
-            guard: and([not('isFastZoom'), 'isModePinching', 'isZooming']),
+            guard: and([not('isFastZoom'), 'isModePinch', 'isZooming']),
             actions: 'emitZoom',
           },
           {
             guard: 'isScrolling',
           },
           {
-            guard: and(['isModePinching']),
+            guard: and(['isModePinch']),
             actions: ['saveScale', 'emitZoomSync'],
           },
         ],
@@ -320,51 +320,23 @@ export function useTouchContext(): TouchContext_ {
   return useSelector(touchActor, (s) => s.context)
 }
 
-/*
-export function useTouchTags(): {
-  none: boolean
-  single: boolean
-  double: boolean
-  many: boolean
-  cancel: boolean
-} {
-  const none = useSelector(touchActor, (s) => s.hasTag('none'))
-  const single = useSelector(touchActor, (s) => s.hasTag('single'))
-  const double = useSelector(touchActor, (s) => s.hasTag('double'))
-  const many = useSelector(touchActor, (s) => s.hasTag('many'))
-  const cancel = useSelector(touchActor, (s) => s.hasTag('cancel'))
-  return {
-    none,
-    single,
-    double,
-    many,
-    cancel,
-  }
-}
-*/
-
-touchActor.on('MULTI', ({ touches, center, scale }) => {
+touchActor.on('MULTI', ({ touches, center: p, scale: s }) => {
   if (touches.size === 2) {
     notifyTouch.multiStart()
   } else {
     // XXX only when viewer is in Touching
-    const p = center
-    const s = scale
     notifyTouch.multiEnd(p === null || s === null ? null : { p, s })
   }
 })
-touchActor.on('ZOOM', ({ touches }) => {
-  const p = touches.cursor
-  const z = touches.z
+touchActor.on('ZOOM', ({ touches: { cursor: p, z } }) => {
   if (p !== null && z !== null && z !== 0) {
     notifyTouch.zoom({ p, z })
   }
 })
-touchActor.on('ZOOM.SYNC', ({ touches, center, end }) => {
+touchActor.on('ZOOM.SYNC', ({ touches, center: p, end }) => {
   if (end === true) {
     notifyTouch.zoomSync(null)
-  } else if (touches.dists.length > 1 && center !== null) {
-    const p = center
+  } else if (touches.dists.length > 1 && p !== null) {
     const s = calcScale(touches)
     notifyTouch.zoomSync({ p, s })
   }
