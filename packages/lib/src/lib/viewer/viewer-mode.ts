@@ -5,9 +5,10 @@ import { createAtom, type Atom } from '@xstate/store'
 import { notifyStyle } from '../event/event-style'
 import type { ViewerMode } from './viewer-types'
 
-export const viewerMode: Atom<ViewerMode> = createAtom<ViewerMode>('panning')
+export const viewerModeAtom: Atom<ViewerMode> =
+  createAtom<ViewerMode>('panning')
 
-viewerMode.subscribe((mode: ViewerMode) => notifyStyle.mode(mode))
+viewerModeAtom.subscribe((mode: ViewerMode) => notifyStyle.mode(mode))
 
 // fast zoom
 

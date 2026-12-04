@@ -48,7 +48,7 @@ import {
   searchStart,
   startZoom,
 } from './viewer'
-import { fastZoomAtom, viewerMode } from './viewer-mode'
+import { fastZoomAtom, viewerModeAtom } from './viewer-mode'
 import {
   type ReactUIEvent,
   type ResizeRequest,
@@ -279,8 +279,8 @@ const viewerMachine = setup({
     Searching: {
       initial: 'Starting',
       onDone: 'Idle', // XXX do `Recentering' conditionally?
-      entry: () => viewerMode.set('locked'),
-      exit: () => viewerMode.set('panning'),
+      entry: () => viewerModeAtom.set('locked'),
+      exit: () => viewerModeAtom.set('panning'),
       states: {
         Starting: {
           always: {
@@ -377,8 +377,8 @@ const viewerMachine = setup({
       id: 'Touching',
       initial: 'Stopping',
       onDone: 'Idle',
-      entry: () => viewerMode.set('touching'),
-      exit: () => viewerMode.set('panning'),
+      entry: () => viewerModeAtom.set('touching'),
+      exit: () => viewerModeAtom.set('panning'),
       states: {
         Stopping: {
           entry: 'emitGetScroll',
@@ -661,9 +661,9 @@ export function viewerCbsStart(): void {
     viewerActor.send({ type: 'SEARCH.END', res })
   )
 
-  //uiCbs.open.add(() => viewerMode.set('locked'))
+  //uiCbs.open.add(() => viewerModeAtom.set('locked'))
   uiCbs.closeDone.add(() => viewerSend({ type: 'SEARCH.DONE' }))
-  //uiCbs.closeDone.add(() => viewerMode.set('panning'))
+  //uiCbs.closeDone.add(() => viewerModeAtom.set('panning'))
 
   scrollCbs.getDone.add((scroll: Readonly<null | BoxBox>) => {
     if (scroll !== null) {

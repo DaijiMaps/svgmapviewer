@@ -1,8 +1,8 @@
 import type { UiEvAnimationEnd, UiEvMouse, UiEvScroll } from '../../types'
 import { notifyScroll } from '../event/event-scroll'
 import { busyScroll } from './scroll/scroll'
-import { touchLock } from './touch/touch-xstate'
-import { viewerMode } from './viewer-mode'
+import { touchLockAtom } from './touch/touch-xstate'
+import { viewerModeAtom } from './viewer-mode'
 import {
   clickeventmaskAtom,
   viewerSend,
@@ -12,8 +12,8 @@ import {
 export function sendClick(ev: Readonly<UiEvMouse>): void {
   if (
     clickeventmaskAtom.get() ||
-    viewerMode.get() !== 'panning' ||
-    touchLock.get()
+    viewerModeAtom.get() !== 'panning' ||
+    touchLockAtom.get()
   ) {
     return
   }

@@ -22,7 +22,7 @@ import {
   type TouchTags_,
 } from './touch-types'
 
-export const touchLock: Atom<boolean> = createAtom(false)
+export const touchLockAtom: Atom<boolean> = createAtom(false)
 export const touchingAtom: Atom<boolean> = createAtom(false)
 
 const touchMachine = setup({
@@ -113,8 +113,8 @@ const touchMachine = setup({
     clearScroll: assign({
       scrolling: false,
     }),
-    lock: () => touchLock.set(() => true),
-    unlock: () => touchLock.set(() => false),
+    lock: () => touchLockAtom.set(() => true),
+    unlock: () => touchLockAtom.set(() => false),
     startTouching: () => touchingAtom.set(true),
     stopTouching: () => touchingAtom.set(false),
   },

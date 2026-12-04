@@ -29,7 +29,7 @@ import { getCurrentScroll } from '../viewer/scroll/scroll'
 import { updateAppearingStyleRefs } from './appearing'
 import type { StyleContext, StyleEvent, ZoomEvent } from './style-types'
 
-export const currentLayout: Atom<Layout> = createAtom<Layout>(emptyLayout)
+export const layoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
 
 const styleMachine = setup({
   types: {
@@ -109,7 +109,7 @@ const styleMachine = setup({
           rendered: ({ event }) => event.rendered,
           layout: ({ event }) => event.layout,
         }),
-        ({ event }) => currentLayout.set(event.layout),
+        ({ event }) => layoutAtom.set(event.layout),
         'updateSvgMatrix',
         'updateGeoMatrix',
         'updateDistanceRadius',

@@ -23,7 +23,7 @@ import {
   useTouchIsScrolling,
   useTouchValue,
 } from '../viewer/touch/touch-xstate'
-import { viewerMode } from '../viewer/viewer-mode'
+import { viewerModeAtom } from '../viewer/viewer-mode'
 import { useViewerValue } from '../viewer/viewer-xstate'
 import { useHeaderStyleRef } from './style'
 
@@ -137,7 +137,7 @@ export function Debug(): ReactNode {
   const v = useViewerValue()
   const t = useTouchValue()
   const y = useStyleValue()
-  const m = useAtom(viewerMode)
+  const m = useAtom(viewerModeAtom)
 
   const T = useAtom(touchingAtom)
 
