@@ -13,6 +13,7 @@
 
 import { useEffect, type RefObject } from 'react'
 
+import { notifyAction } from './event/event-action'
 import { wheeleventmaskAtom } from './viewer/viewer-xstate'
 
 export function useOnWheel(
@@ -39,5 +40,34 @@ function onwheel(ev: Readonly<WheelEvent | React.WheelEvent>): void {
     e.scrollHeight === e.clientHeight
   ) {
     ev.preventDefault()
+  }
+}
+
+////
+
+export function useWheelZoomHandler(
+  ref: Readonly<RefObject<null | HTMLDivElement>>
+): void {
+  useEffect(() => {
+    const e = ref.current
+    if (!e) {
+      return
+    }
+    e.addEventListener('wheel', handleWheel, { passive: false })
+    return () => {
+      e.removeEventListener('wheel', handleWheel)
+    }
+  }, [ref])
+}
+
+function handleWheel(ev: Readonly<WheelEvent>): void {
+  /** Handle Ctrl+Wheel as zoom */
+  if (ev.ctrlKey && ev.deltaY !== 0) {
+    ev.preventDefault()
+    if (ev.deltaY > 0) {
+      notifyAction.zoomOut()
+    } else {
+      notifyAction.zoomIn()
+    }
   }
 }

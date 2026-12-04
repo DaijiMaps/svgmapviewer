@@ -12,6 +12,7 @@ import {
 import { notifyStyle } from '../event/event-style'
 import { useAppearingStyleRef } from '../style/appearing'
 import { useDetailStyleRef } from '../ui/style'
+import { useWheelZoomHandler } from '../wheel'
 import { sendContextMenu } from './input/input'
 import { useZoomStyleRef } from './layout/style-zoom'
 import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
@@ -34,6 +35,7 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
   useZoomSyncStyleRef(ref, 'container')
   useAppearingStyleRef(ref, 'container')
   useScrollRef(ref, 'container')
+  useWheelZoomHandler(ref)
   return (
     <div
       ref={ref}
