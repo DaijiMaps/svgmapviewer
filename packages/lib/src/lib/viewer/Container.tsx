@@ -46,17 +46,6 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
       onClick={sendClick}
       onContextMenu={sendContextMenu}
       onScroll={sendScroll}
-      onWheel={(ev) => {
-        /** Support horizontal scroll by Shift+Wheel */
-        // eslint-disable-next-line functional/no-conditional-statements
-        if (ref.current && ev.shiftKey && ev.deltaY) {
-          ev.preventDefault()
-          ref.current.scrollBy({
-            left: ev.deltaY,
-            behavior: 'instant',
-          })
-        }
-      }}
       onAnimationEnd={(ev) => {
         sendAnimationEnd(ev)
         notifyStyle.animationEnd()
