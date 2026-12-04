@@ -4,7 +4,6 @@ import type {
   UiEvTouchList,
   UiEvTouchPoint,
 } from '../../../types'
-import { isUndefined as U } from '../../utils'
 import {
   vecDist,
   vecEq,
@@ -33,7 +32,7 @@ function ord4(a: number, b: number, c: number, d: number): boolean {
 }
 
 function calcZoom([a, b, c, d]: Dists): null | Dir {
-  if (U(a) || U(b) || U(c) || U(d)) return null
+  if (!a || !b || !c || !d) return null
   if (ord4(a, b, c, d)) return -1 // zoom-in
   if (ord4(d, c, b, a)) return 1 // zoom-out
   return null
@@ -117,7 +116,7 @@ function calcTouches(touches: UiEvTouchList): {
   const size = touches.length
   const p: Vec = touches[0]
   const q: Vec = touches[1]
-  if (U(p) || U(q) || touches.length !== 2 || vecEq(p, q))
+  if (!p || !q || touches.length !== 2 || vecEq(p, q))
     return {
       size,
       cursor: null,
