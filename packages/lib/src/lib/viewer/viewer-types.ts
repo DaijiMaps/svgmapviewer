@@ -59,7 +59,7 @@ export type ScrollSyncsyncDoneRequest = {
 }
 export type ScrollRequest_ = { type: 'SCROLL'; busy: boolean }
 export type TouchRequest = { type: 'TOUCH'; p?: Vec }
-export type TouchEndRequest = { type: 'TOUCH.END'; p?: Vec; s?: number }
+export type TouchEndRequest = { type: 'TOUCH.END'; zoomSync: null | ZoomSync }
 export type ZoomRequest = { type: 'ZOOM' } & Zoom
 export type ZoomSyncRequest = { type: 'ZOOM.SYNC'; zoomSync: null | ZoomSync }
 export type SearchRequest = { type: 'SEARCH'; pos: Vec }

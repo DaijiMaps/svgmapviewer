@@ -17,6 +17,7 @@ type TouchEvent_ =
   | { type: 'STARTED' } // internal
   | { type: 'MOVED' } // internal
   | { type: 'ENDED' } // internal
+  | { type: 'CANCELED' } // internal
   | { type: 'NONE' } // internal
   | { type: 'SCROLL' }
 type TouchEmit_ =

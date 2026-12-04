@@ -9,6 +9,7 @@ import { notifyTouch } from '../../event/event-touch'
 import { fastZoomAtom } from '../viewer-mode'
 import {
   calcScale,
+  handleTouchCancel,
   handleTouchEnd,
   handleTouchMove,
   handleTouchStart,
@@ -49,10 +50,12 @@ const touchMachine = setup({
         event.type === 'TOUCH.START'
           ? handleTouchStart(touches, event.ev)
           : event.type === 'TOUCH.MOVE'
-            ? handleTouchMove(touches, event.ev, 1)
+            ? handleTouchMove(touches, event.ev)
             : event.type === 'TOUCH.END'
               ? handleTouchEnd(touches, event.ev)
-              : touches,
+              : event.type === 'TOUCH.CANCEL'
+                ? handleTouchCancel(touches, event.ev)
+                : touches,
     }),
     raiseOp: raise(({ event }) =>
       event.type === 'TOUCH.START'
@@ -61,7 +64,9 @@ const touchMachine = setup({
           ? { type: 'MOVED' }
           : event.type === 'TOUCH.END'
             ? { type: 'ENDED' }
-            : { type: 'NONE' }
+            : event.type === 'TOUCH.CANCEL'
+              ? { type: 'CANCELED' }
+              : { type: 'NONE' }
     ),
     resetTouches: assign({
       mode: 'idle',
@@ -343,9 +348,9 @@ touchActor.on('MULTI', ({ touches, center, scale }) => {
     notifyTouch.multiStart()
   } else {
     // XXX only when viewer is in Touching
-    const p = center === null ? undefined : center
-    const s = scale === null ? undefined : scale
-    notifyTouch.multiEnd({ p, s })
+    const p = center
+    const s = scale
+    notifyTouch.multiEnd(p === null || s === null ? null : { p, s })
   }
 })
 touchActor.on('ZOOM', ({ touches }) => {

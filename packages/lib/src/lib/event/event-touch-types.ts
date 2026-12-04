@@ -1,8 +1,7 @@
 import type { Zoom, ZoomSync } from '../../types'
 import type { Cb, Cb1 } from '../cb'
-import type { VecVec } from '../vec/prefixed'
 
-export type TouchMultiEndCb = Cb1<{ p?: VecVec; s?: number }>
+export type TouchMultiEndCb = Cb1<null | ZoomSync>
 export type TouchZoomCb = Cb1<Zoom>
 export type TouchZoomSyncCb = Cb1<null | ZoomSync>
 

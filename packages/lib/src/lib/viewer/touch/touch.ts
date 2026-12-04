@@ -13,6 +13,8 @@ import {
   type VecVecs as Vecs,
 } from '../../vec/prefixed'
 
+const TOUCH_LIMIT = 1 //XXX
+
 export type VecsEntry = Readonly<[number, Vecs]>
 export type VecsEntries = Readonly<readonly VecsEntry[]>
 export type VecMap = ReadonlyMap<number, Vecs>
@@ -54,15 +56,14 @@ export function handleTouchStart(
 
 export function handleTouchMove(
   touches: Touches,
-  ev: Readonly<UiEvTouch>,
-  limit: number
+  ev: Readonly<UiEvTouch>
 ): Touches {
   const size = ev.size
   if (ev.cursor === null || ev.dist === null) {
     return { ...touches, size }
   }
   const cursor = touches.cursor
-  const dists = updateDists(touches.dists, ev.dist, limit)
+  const dists = updateDists(touches.dists, ev.dist, TOUCH_LIMIT)
   const z = calcZoom(dists)
   return {
     size,
@@ -86,6 +87,14 @@ export function handleTouchEnd(
     dists,
     z,
   }
+}
+
+export function handleTouchCancel(
+  touches: Touches,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _ev: Readonly<UiEvTouch>
+): Touches {
+  return touches
 }
 
 // eslint-disable-next-line functional/functional-parameters

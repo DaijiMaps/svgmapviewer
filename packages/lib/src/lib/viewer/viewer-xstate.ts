@@ -20,7 +20,6 @@ import { notifySearch, searchCbs } from '../event/event-search'
 import { notifyStyle, styleCbs } from '../event/event-style'
 import { touchCbs } from '../event/event-touch'
 import { notifyUi, uiCbs } from '../event/event-ui'
-import type { VecVec } from '../vec/prefixed'
 import { animationDone, calcAnimation, setZooming } from './layout/animation'
 import type { AnimationReq } from './layout/animation-types'
 import { emptyLayout } from './layout/layout'
@@ -99,17 +98,18 @@ const viewerMachine = setup({
     clearAnimation: assign(({ context }) => clearAnimation(context)),
     startZoom: assign(({ context }) => startZoom(context)),
     endZoom: assign(({ context }) => endZoom(context)),
-    endZoomSync: assign(({ context }, { p, s }: Readonly<TouchEndRequest>) => {
-      if (p === undefined || s === undefined) return context
-      const animationReq: AnimationReq = {
-        type: 'zoom.sync',
-        s,
-        p,
+    endZoomSync: assign(
+      ({ context }, { zoomSync }: Readonly<TouchEndRequest>) => {
+        if (zoomSync === null) return context
+        const animationReq: AnimationReq = {
+          type: 'zoom.sync',
+          ...zoomSync,
+        }
+        const animation = calcAnimation(animationReq, context.layout)
+        const layout = animationDone(context.layout, animation)
+        return endZoom({ ...context, layout, animationReq })
       }
-      const animation = calcAnimation(animationReq, context.layout)
-      const layout = animationDone(context.layout, animation)
-      return endZoom({ ...context, layout, animationReq })
-    }),
+    ),
     endHome: assign(({ context }) => endHome(context)),
     emitZoomStart: emit(({ context }) => emitZoomStart(context)),
     emitZoomEnd: emit(({ context }) => emitZoomEnd(context)),
@@ -420,8 +420,7 @@ const viewerMachine = setup({
             },
             'TOUCH.END': [
               {
-                guard: ({ event }) =>
-                  event.p !== undefined && event.s !== undefined,
+                guard: ({ event }) => event.zoomSync !== null,
                 actions: {
                   type: 'endZoomSync',
                   params: ({ event }) => event,
@@ -698,8 +697,8 @@ export function viewerCbsStart(): void {
     notifyScroll.get()
     viewerSend({ type: 'TOUCH' })
   })
-  touchCbs.multiEnd.add(({ p, s }: Readonly<{ p?: VecVec; s?: number }>) => {
-    viewerSend({ type: 'TOUCH.END', p, s })
+  touchCbs.multiEnd.add((zoomSync: Readonly<null | ZoomSync>) => {
+    viewerSend({ type: 'TOUCH.END', zoomSync })
   })
   touchCbs.zoom.add(({ p, z }: Zoom) => viewerSend({ type: 'ZOOM', p, z }))
   touchCbs.zoomSync.add((zoomSync: null | ZoomSync) =>
