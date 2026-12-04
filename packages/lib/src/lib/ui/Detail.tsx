@@ -11,7 +11,7 @@ import {
   user_select_none,
   Z_INDEX_DETAIL,
 } from '../css'
-import { useOnWheel } from '../wheel'
+import { handleWheelOverscroll, useWheelHandler } from '../wheel'
 import { useBalloonStyleRef } from './style'
 import { useDetailScrollStyleRefs, useDetailStyleRef } from './style'
 import { uiSend, useDetail } from './ui-xstate'
@@ -19,7 +19,7 @@ import { uiSend, useDetail } from './ui-xstate'
 export function Detail(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
 
-  useOnWheel(ref)
+  useWheelHandler(ref, handleWheelOverscroll)
 
   useBalloonStyleRef(ref, 'detail')
   useDetailStyleRef(ref, 'detail')

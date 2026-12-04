@@ -17,22 +17,27 @@ import { notifyAction } from './event/event-action'
 import { vecVec, type VecVec } from './vec/prefixed'
 import { wheeleventmaskAtom } from './viewer/viewer-xstate'
 
-export function useOnWheel(
-  ref: Readonly<RefObject<HTMLDivElement | null>>
+type H = (ev: Readonly<WheelEvent | React.WheelEvent>) => void
+
+export function useWheelHandler(
+  ref: Readonly<RefObject<HTMLDivElement | null>>,
+  h: H
 ): void {
   useEffect(() => {
     const e = ref.current
     if (!e) {
       return
     }
-    e.addEventListener('wheel', onwheel)
+    e.addEventListener('wheel', h, { passive: false })
     return () => {
-      e.removeEventListener('wheel', onwheel)
+      e.removeEventListener('wheel', h)
     }
-  }, [ref])
+  }, [ref, h])
 }
 
-function onwheel(ev: Readonly<WheelEvent | React.WheelEvent>): void {
+export function handleWheelOverscroll(
+  ev: Readonly<WheelEvent | React.WheelEvent>
+): void {
   const e = ev.currentTarget
   if (
     wheeleventmaskAtom.get() &&
@@ -44,24 +49,9 @@ function onwheel(ev: Readonly<WheelEvent | React.WheelEvent>): void {
   }
 }
 
-////
-
-export function useWheelZoomHandler(
-  ref: Readonly<RefObject<null | HTMLDivElement>>
+export function handleWheelZoom(
+  ev: Readonly<WheelEvent | React.WheelEvent>
 ): void {
-  useEffect(() => {
-    const e = ref.current
-    if (!e) {
-      return
-    }
-    e.addEventListener('wheel', handleWheel, { passive: false })
-    return () => {
-      e.removeEventListener('wheel', handleWheel)
-    }
-  }, [ref])
-}
-
-function handleWheel(ev: Readonly<WheelEvent>): void {
   /** Handle Ctrl+Wheel as zoom */
   if (ev.ctrlKey && ev.deltaY !== 0) {
     const p: VecVec = vecVec(ev.clientX, ev.clientY)

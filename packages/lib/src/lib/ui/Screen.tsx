@@ -14,7 +14,7 @@ import {
 import { useShadowRoot } from '../dom'
 import { notifyUi } from '../event/event-ui'
 import { useTouchMoveZoomingLock } from '../viewer/touch/event'
-import { useOnWheel } from '../wheel'
+import { handleWheelOverscroll, useWheelHandler } from '../wheel'
 import { useDetailStyleRef } from './style'
 
 export function Screen(): ReactNode {
@@ -26,7 +26,7 @@ function ScreenRoot(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useDetailStyleRef(ref, 'screen')
   useTouchMoveZoomingLock(ref)
-  useOnWheel(ref)
+  useWheelHandler(ref, handleWheelOverscroll)
   return (
     <div
       ref={ref}
