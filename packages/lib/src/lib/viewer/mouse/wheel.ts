@@ -13,9 +13,9 @@
 
 import { useEffect, type RefObject } from 'react'
 
-import { notifyAction } from './event/event-action'
-import { vecVec, type VecVec } from './vec/prefixed'
-import { wheeleventmaskAtom } from './viewer/viewer-xstate'
+import { notifyAction } from '../../event/event-action'
+import { vecVec, type VecVec } from '../../vec/prefixed'
+import { wheeleventmaskAtom } from '../viewer-xstate'
 
 type H = (ev: Readonly<WheelEvent | React.WheelEvent>) => void
 

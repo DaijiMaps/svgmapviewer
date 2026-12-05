@@ -13,8 +13,8 @@ import {
 } from '../css'
 import { useShadowRoot } from '../dom'
 import { notifyUi } from '../event/event-ui'
+import { handleWheelOverscroll, useWheelHandler } from '../viewer/mouse/wheel'
 import { useTouchMoveZoomingLock } from '../viewer/touch/event'
-import { handleWheelOverscroll, useWheelHandler } from '../wheel'
 import { useDetailStyleRef } from './style'
 
 export function Screen(): ReactNode {
