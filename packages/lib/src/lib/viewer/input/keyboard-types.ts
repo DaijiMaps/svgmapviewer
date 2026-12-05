@@ -3,6 +3,7 @@ import type { FloorAction } from '../../event/event-floor-types'
 import { type Mod } from './mod'
 
 interface Context {
+  prevMod: Mod
   mod: Mod
 }
 
@@ -11,7 +12,11 @@ type Up = { type: 'UP'; key: string }
 
 type Events = Down | Up
 
-type Emits = ViewerAction | FloorAction | { type: 'NOP' }
+type Emits =
+  | ViewerAction
+  | FloorAction
+  | { type: 'NOP' }
+  | { type: 'CTRL'; prevOn: boolean; on: boolean }
 
 export type {
   Context as KeyboardContext,

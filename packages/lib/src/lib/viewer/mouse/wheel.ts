@@ -14,8 +14,10 @@
 import { useEffect, type RefObject } from 'react'
 
 import { notifyAction } from '../../event/event-action'
+import { notifyTouch } from '../../event/event-touch'
 import { vecVec, type VecVec } from '../../vec/prefixed'
 import { floorsSend } from '../floors/floors-xstate'
+import { fastZoomAtom } from '../viewer-mode'
 import { wheeleventmaskAtom } from '../viewer-xstate'
 
 type H = (ev: Readonly<WheelEvent | React.WheelEvent>) => void
@@ -61,7 +63,11 @@ export function handleWheelZoom(
   }
   if (ev.deltaY !== 0) {
     const p: VecVec = vecVec(ev.clientX, ev.clientY)
-    notifyAction.zoom({ p, z: ev.deltaY > 0 ? -1 : 1 })
+    if (fastZoomAtom.get()) {
+      notifyTouch.wheel({ p, dy: ev.deltaY })
+    } else {
+      notifyAction.zoom({ p, z: ev.deltaY > 0 ? -1 : 1 })
+    }
     ev.preventDefault()
   }
 }

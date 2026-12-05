@@ -30,9 +30,8 @@ type TouchEmit_ =
   | { type: 'ZOOM'; touches: Touches }
   | {
       type: 'ZOOM.SYNC'
-      touches: Touches
+      touches: null | Touches
       center: null | VecVec
-      end?: boolean
     }
 type TouchContext_ = {
   mode: 'idle' | 'pan' | 'pinch'

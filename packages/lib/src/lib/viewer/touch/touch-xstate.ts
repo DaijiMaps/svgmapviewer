@@ -98,11 +98,10 @@ const touchMachine = setup({
       touches,
       center,
     })),
-    emitZoomSyncDone: emit(({ context: { touches } }) => ({
+    emitZoomSyncDone: emit(() => ({
       type: 'ZOOM.SYNC',
-      touches,
+      touches: null,
       center: null,
-      end: true,
     })),
     saveScale: assign({
       scale: ({ context: { touches } }) => calcScale(touches),
@@ -333,8 +332,8 @@ touchActor.on('ZOOM', ({ touches: { cursor: p, z } }) => {
     notifyTouch.zoom({ p, z })
   }
 })
-touchActor.on('ZOOM.SYNC', ({ touches, center: p, end }) => {
-  if (end === true) {
+touchActor.on('ZOOM.SYNC', ({ touches, center: p }) => {
+  if (touches === null) {
     notifyTouch.zoomSync(null)
   } else if (touches.dists.length > 1 && p !== null) {
     const s = calcScale(touches)

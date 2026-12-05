@@ -2,6 +2,7 @@ import { assign, createActor, emit, setup } from 'xstate'
 
 import type { Dir } from '../../../types'
 import { notifyAction } from '../../event/event-action'
+import { notifyTouch } from '../../event/event-touch'
 import { floorsSend } from '../floors/floors-xstate'
 import { keyToZoom } from './key'
 import {
@@ -35,15 +36,27 @@ const keyboardMachine = setup({
     floorLevelUp: emit({ type: 'FLOOR.LEVEL.UP' }),
     floorLevelDown: emit({ type: 'FLOOR.LEVEL.DOWN' }),
     handleDown: assign({
+      prevMod: ({ context }) => context.mod,
       mod: ({ context, event }) => modSet(context.mod, event.key),
     }),
     handleUp: assign({
+      prevMod: ({ context }) => context.mod,
       mod: ({ context, event }) => modClr(context.mod, event.key),
     }),
+    emitCtrl: emit(({ context }) => ({
+      type: 'CTRL',
+      prevOn: context.prevMod.control,
+      on: context.mod.control,
+    })),
   },
 }).createMachine({
   id: 'keyboard1',
   context: {
+    prevMod: {
+      shift: false,
+      alt: false,
+      control: false,
+    },
     mod: {
       shift: false,
       alt: false,
@@ -55,7 +68,7 @@ const keyboardMachine = setup({
     Idle: {
       on: {
         DOWN: {
-          actions: 'handleDown',
+          actions: ['handleDown', 'emitCtrl'],
         },
         UP: [
           {
@@ -88,7 +101,7 @@ const keyboardMachine = setup({
             actions: 'floorLevelDown',
           },
           {
-            actions: 'handleUp',
+            actions: ['handleUp', 'emitCtrl'],
           },
         ],
       },
@@ -97,6 +110,8 @@ const keyboardMachine = setup({
 })
 
 const keyboardActor = createActor(keyboardMachine)
+
+keyboardActor.on('CTRL', ({ on }) => notifyTouch.ctrl(on))
 
 export function keyboardActorStart(): void {
   keyboardActor.start()

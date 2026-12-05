@@ -2,13 +2,15 @@
 /* eslint-disable functional/no-return-void */
 import type { Zoom, ZoomSync } from '../../types'
 import { notifyCbs, notifyCbs0 } from '../cb'
-import type { TouchCbs } from './event-touch-types'
+import type { TouchCbs, Wheel } from './event-touch-types'
 
 export const touchCbs: TouchCbs = {
   multiStart: new Set(),
   multiEnd: new Set(),
   zoom: new Set(),
   zoomSync: new Set(),
+  ctrl: new Set(),
+  wheel: new Set(),
 }
 
 export const notifyTouch = {
@@ -18,4 +20,6 @@ export const notifyTouch = {
   zoom: (args: Readonly<Zoom>): void => notifyCbs(touchCbs.zoom, args),
   zoomSync: (args: Readonly<null | ZoomSync>): void =>
     notifyCbs(touchCbs.zoomSync, args),
+  ctrl: (on: boolean): void => notifyCbs(touchCbs.ctrl, on),
+  wheel: (w: Readonly<Wheel>): void => notifyCbs(touchCbs.wheel, w),
 }

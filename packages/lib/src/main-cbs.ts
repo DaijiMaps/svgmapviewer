@@ -11,6 +11,7 @@ import { fullscreenCbsStart } from './lib/ui/fullscreen'
 import { uiCbsStart } from './lib/ui/ui-xstate'
 import { floorsWorkerCbsStart } from './lib/viewer/floors/floors-worker'
 import { floorsCbsStart } from './lib/viewer/floors/floors-xstate'
+import { wheelCbsStart } from './lib/viewer/mouse/wheel-xstate'
 import { scrollCbsStart } from './lib/viewer/scroll/scroll-xstate'
 import { touchCbsStart } from './lib/viewer/touch/touch-xstate'
 import { viewerCbsStart } from './lib/viewer/viewer-xstate'
@@ -29,4 +30,5 @@ export function startAllCbs(): void {
   touchCbsStart()
   uiCbsStart()
   viewerCbsStart()
+  wheelCbsStart()
 }

@@ -9,6 +9,7 @@ import { uiActorStart } from './lib/ui/ui-xstate'
 import { floorsActorStart } from './lib/viewer/floors/floors-xstate'
 import { keyboardActorStart } from './lib/viewer/input/keyboard-xstate'
 import { resizeActorStart } from './lib/viewer/layout/resize-xstate'
+import { wheelActorStart } from './lib/viewer/mouse/wheel-xstate'
 import { scrollActorStart } from './lib/viewer/scroll/scroll-xstate'
 import { touchActorStart } from './lib/viewer/touch/touch-xstate'
 import { viewerActorStart } from './lib/viewer/viewer-xstate'
@@ -28,4 +29,5 @@ export function startAllActors(): void {
   touchActorStart()
   uiActorStart()
   viewerActorStart()
+  wheelActorStart()
 }
