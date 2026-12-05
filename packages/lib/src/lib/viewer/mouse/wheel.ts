@@ -15,6 +15,7 @@ import { useEffect, type RefObject } from 'react'
 
 import { notifyAction } from '../../event/event-action'
 import { vecVec, type VecVec } from '../../vec/prefixed'
+import { floorsSend } from '../floors/floors-xstate'
 import { wheeleventmaskAtom } from '../viewer-xstate'
 
 type H = (ev: Readonly<WheelEvent | React.WheelEvent>) => void
@@ -49,17 +50,18 @@ export function handleWheelOverscroll(
   }
 }
 
+/** Handle Ctrl+Wheel */
 export function handleWheelZoom(
   ev: Readonly<WheelEvent | React.WheelEvent>
 ): void {
-  /** Handle Ctrl+Wheel as zoom */
-  if (ev.ctrlKey && ev.deltaY !== 0) {
+  if (!ev.ctrlKey) return
+  if (ev.deltaX !== 0) {
+    floorsSend({ type: ev.deltaX > 0 ? 'LEVEL.DOWN' : 'LEVEL.UP' })
+    ev.preventDefault()
+  }
+  if (ev.deltaY !== 0) {
     const p: VecVec = vecVec(ev.clientX, ev.clientY)
-    if (ev.deltaY > 0) {
-      notifyAction.zoom({ p, z: -1 })
-    } else {
-      notifyAction.zoom({ p, z: 1 })
-    }
+    notifyAction.zoom({ p, z: ev.deltaY > 0 ? -1 : 1 })
     ev.preventDefault()
   }
 }
