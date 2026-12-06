@@ -13,6 +13,7 @@ import {
 } from '../css'
 import { useShadowRoot } from '../dom'
 import { trunc2 } from '../utils'
+import { useLayoutStyleRef } from '../viewer/layout/style-layout'
 import { useZoomStyleRef } from '../viewer/layout/style-zoom'
 
 export function MiniMap(): ReactNode {
@@ -57,6 +58,7 @@ function MiniMapRoot(): ReactNode {
 function MiniMapFrame(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useZoomStyleRef(ref, 'minimap-frame')
+  useLayoutStyleRef(ref, 'minimap-frame')
   return <div ref={ref} className="minimap-frame" />
 }
 

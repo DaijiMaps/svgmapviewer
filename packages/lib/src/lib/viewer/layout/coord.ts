@@ -1,6 +1,7 @@
-import { boxUnit } from '../../box/prefixed'
+import { boxUnit, type BoxBox } from '../../box/prefixed'
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { vecVec, type VecVec } from '../../vec/prefixed'
+import { fit } from './fit'
 import {
   type ContainerLayoutConfig,
   type ContentLayoutCoord,
@@ -50,6 +51,23 @@ export const emptyLayoutCoord: Readonly<LayoutCoord> = {
 
 ////
 
+// `original' layout; fit to container (window)
+// == layout before expanded
+export function configLayout(
+  fontSize: number,
+  container: BoxBox,
+  svg: BoxBox
+): LayoutConfig {
+  const { outer, scale } = fit(container, svg)
+  return {
+    fontSize,
+    container,
+    outer,
+    inner: svg,
+    svgScale: scale,
+  }
+}
+
 export function makeCoord({
   container,
   outer,
@@ -87,28 +105,12 @@ export function fromSvgToContent(
   m: Readonly<SvgLayoutCoord>
 ): DOMMatrixReadOnly {
   return matrix()
-    .multiply(fromSvgOuterToContent(m))
-    .multiply(fromSvgInnerToSvgOuter(m))
-    .multiply(fromSvgToSvgInner(m))
+    .translate(-m.svgOffset.x, -m.svgOffset.y)
+    .scale(1 / m.svgScale, 1 / m.svgScale)
+    .translate(-m.svg.x, -m.svg.y)
 }
 
-export function fromSvgOuterToContent({
-  svgOffset,
-}: Readonly<SvgLayoutCoord>): DOMMatrixReadOnly {
-  return matrix().translate(-svgOffset.x, -svgOffset.y)
-}
-
-export function fromSvgInnerToSvgOuter({
-  svgScale,
-}: Readonly<SvgLayoutCoord>): DOMMatrixReadOnly {
-  return matrix().scale(1 / svgScale, 1 / svgScale)
-}
-
-export function fromSvgToSvgInner({
-  svg,
-}: Readonly<SvgLayoutCoord>): DOMMatrixReadOnly {
-  return matrix().translate(-svg.x, -svg.y)
-}
+////
 
 // svg -> scroll
 export function fromSvgToScroll(
