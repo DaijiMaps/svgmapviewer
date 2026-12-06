@@ -26,8 +26,6 @@ export function MiniMap(): ReactNode {
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>
   cfg.uiConfig?.showMiniMap ?? true
 
-const area = `m 10,0 h 150 v 100 h 50 V 300 H 60 V 250 H 10 Z`
-
 // XXX
 export function box2path({ x, y, width, height }: BoxBox): string {
   return `M${trunc2(x)},${trunc2(y)} h${trunc2(width)} v${trunc2(height)} h-${trunc2(width)} z`
@@ -48,7 +46,7 @@ function MiniMapRoot(): ReactNode {
         className="minimap-background"
         viewBox={boxToViewBox2(cfg.origViewBox)}
       >
-        <path className="area" d={area} />
+        <path className="area" d={cfg?.uiConfig?.miniMap?.areaPath} />
       </svg>
       <MiniMapFrame />
       <style>{style}</style>

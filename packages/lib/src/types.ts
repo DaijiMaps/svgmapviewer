@@ -232,6 +232,11 @@ export interface UiConfig {
   showRotate?: boolean
   fastZoom?: boolean
   showMiniMap?: boolean
+  miniMap?: MiniMapConfig
+}
+
+export interface MiniMapConfig {
+  areaPath?: string
 }
 
 // OsmDataConfig
