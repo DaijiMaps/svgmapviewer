@@ -19,7 +19,7 @@ import {
   type VecVec as Vec,
 } from '../../vec/prefixed'
 import {
-  configLayout,
+  configCoord,
   emptyLayoutCoord,
   fromSvgToContainer,
   invertScrollOffset,
@@ -49,7 +49,7 @@ export const emptyLayout: Layout = {
   config: emptyLayoutConfig,
 }
 
-//// configLayout
+//// configCoord
 //// makeLayout
 
 export function makeLayout(config: LayoutConfig): Layout {
@@ -83,7 +83,7 @@ export function resizeLayout(
   // XXX
   //const { fontSize } = getComputedStyle(document.body)
   const svg = origBoundingBox ?? origViewBox
-  return expandLayout1(makeLayout(configLayout(fontSize, container, svg)))
+  return expandLayout1(makeLayout(configCoord(fontSize, container, svg)))
 }
 
 //// expandLayout1

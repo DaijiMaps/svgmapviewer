@@ -53,7 +53,7 @@ export const emptyLayoutCoord: Readonly<LayoutCoord> = {
 
 // `original' layout; fit to container (window)
 // == layout before expanded
-export function configLayout(
+export function configCoord(
   fontSize: number,
   container: BoxBox,
   svg: BoxBox
