@@ -9,6 +9,7 @@ import { Footer } from './Footer'
 import { Guides } from './Guides'
 import { Header } from './Header'
 import { Left } from './Left'
+import { MiniMap } from './MiniMap'
 import { Right } from './Right'
 import { Screen } from './Screen'
 import { UI_ROOT_ID } from './ui-react'
@@ -29,6 +30,7 @@ function UiContent(): ReactNode {
       <Footer />
       <Left />
       <Right />
+      <MiniMap />
       <Guides />
       <DetailBalloon />
       <style>{appearing_style}</style>

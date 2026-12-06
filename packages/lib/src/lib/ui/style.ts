@@ -120,3 +120,21 @@ export function updateDetailScrollStyleRefs({
     e.scroll(0, 0)
   })
 }
+
+////
+
+const miniMapStyleRefs: Map<string, HTMLDivElement> = new Map()
+
+export function useMiniMapStyleRefs(
+  ref: Readonly<RefObject<HTMLDivElement | null>>,
+  name: string
+): void {
+  useStyleRef(miniMapStyleRefs, ref, name)
+}
+
+export function updateMiniMapStyleRefs({ open, animating }: OpenClose): void {
+  if (open || animating) return
+  Array.from(miniMapStyleRefs, ([, e]) => {
+    e.scroll(0, 0)
+  })
+}

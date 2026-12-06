@@ -231,6 +231,7 @@ export interface UiConfig {
   showRecenter?: boolean
   showRotate?: boolean
   fastZoom?: boolean
+  showMiniMap?: boolean
 }
 
 // OsmDataConfig
