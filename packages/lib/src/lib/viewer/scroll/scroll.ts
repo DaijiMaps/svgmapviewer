@@ -6,7 +6,7 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import { type CurrentScroll, type UiEvScroll } from '../../../types'
-import { boxUnit, type BoxBox } from '../../box/prefixed'
+import { type BoxBox } from '../../box/prefixed'
 import { tag } from '../../style/tag'
 import { invertScrollOffset } from '../layout/coord'
 
@@ -143,16 +143,13 @@ export function syncScroll1(e: HTMLDivElement, b: BoxBox): boolean {
 
 ////
 
-export const currentScrollAtom: Atom<CurrentScroll> = createAtom({
-  scroll: boxUnit,
-  client: { width: 0, height: 0 },
-  timeStamp: 0,
-})
+export const origScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
+export const currentScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
 
 export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
   const e = ev.currentTarget
   if (e === null || !(e instanceof HTMLElement)) return
-  currentScrollAtom.set({
+  const s = {
     scroll: {
       x: e.scrollLeft,
       y: e.scrollTop,
@@ -164,9 +161,11 @@ export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
       height: e.clientHeight,
     },
     timeStamp: ev.timeStamp,
-  })
+  }
+  currentScrollAtom.set(s)
+  if (origScrollAtom.get() === null) origScrollAtom.set(s)
 }
 
-export function getCurrentScroll(): CurrentScroll {
+export function getCurrentScroll(): null | CurrentScroll {
   return currentScrollAtom.get()
 }

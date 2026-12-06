@@ -57,8 +57,11 @@ export function emitSyncLayout({
 // scroll
 
 export function resetScroll(context: Readonly<ViewerContext>): ViewerContext {
-  const { scroll } = getCurrentScroll()
-  const layout = scrollLayout(context.layout, vecVec(scroll.x, scroll.y))
+  const c = getCurrentScroll()
+  const layout =
+    c == null
+      ? context.layout
+      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
   return {
     ...context,
     layout,
@@ -218,8 +221,11 @@ export function prepareSearch(
 }
 
 export function searchStart(context: Readonly<ViewerContext>): ViewerEmitted {
-  const { scroll } = getCurrentScroll()
-  const l = scrollLayout(context.layout, vecVec(scroll.x, scroll.y))
+  const c = getCurrentScroll()
+  const l =
+    c === null
+      ? context.layout
+      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
   const m = fromSvgToContainer(l).inverse()
   // container -> svg
   const psvg = m.transformPoint(context.cursor)
@@ -232,8 +238,11 @@ export function searchEnd(
   params: Readonly<SearchEnd>
 ): ViewerEmitted {
   const { res } = params
-  const { scroll } = getCurrentScroll()
-  const layout = scrollLayout(context.layout, vecVec(scroll.x, scroll.y))
+  const c = getCurrentScroll()
+  const layout =
+    c === null
+      ? context.layout
+      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
   return {
     type: 'SEARCH.END.DONE',
     res: res === null ? null : { ...res, layout },

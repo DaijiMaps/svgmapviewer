@@ -1,3 +1,4 @@
+/* eslint-disable functional/no-expression-statements */
 import { createAtom, type Atom } from '@xstate/store'
 import { pipe } from 'effect'
 
@@ -94,6 +95,7 @@ export function resizeLayout(
   // XXX
   //const { fontSize } = getComputedStyle(document.body)
   const origLayout = initLayout(fontSize, container, svg)
+  origLayoutAtom.set(origLayout)
   return expandLayoutSquare(origLayout)
 }
 

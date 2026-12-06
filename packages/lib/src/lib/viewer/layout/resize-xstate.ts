@@ -4,7 +4,7 @@ import { getConfig } from '../../../config'
 import { boxEq, boxUnit } from '../../box/prefixed'
 import { notifyStyle } from '../../event/event-style'
 import { getBodySize } from '../../utils'
-import { layoutAtom, origLayoutAtom, resizeLayout } from './layout'
+import { layoutAtom, resizeLayout } from './layout'
 import {
   type ResizeContext,
   type ResizeEmitted,
@@ -84,7 +84,6 @@ const resizeMachine = setup({
                   context.next,
                   cfg.origBoundingBox ?? cfg.origViewBox
                 )
-                origLayoutAtom.set(layout)
                 layoutAtom.set(layout)
                 return {
                   type: 'LAYOUT',

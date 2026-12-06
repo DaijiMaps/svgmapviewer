@@ -15,6 +15,7 @@ import { useShadowRoot } from '../dom'
 import { trunc2 } from '../utils'
 import { useLayoutStyleRef } from '../viewer/layout/style-layout'
 import { useZoomStyleRef } from '../viewer/layout/style-zoom'
+import { useScrollRef } from '../viewer/scroll/style'
 
 export function MiniMap(): ReactNode {
   useShadowRoot('minimap', <MiniMapRoot />, 'ui')
@@ -59,6 +60,7 @@ function MiniMapFrame(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useZoomStyleRef(ref, 'minimap-frame')
   useLayoutStyleRef(ref, 'minimap-frame')
+  useScrollRef(ref, 'minimap-frame')
   return <div ref={ref} className="minimap-frame" />
 }
 
@@ -101,6 +103,6 @@ path.area {
 }
 .minimap-frame {
   background-color: rgba(255, 0, 0, 0.2);
-  transform: scale(calc(1 / var(--zoom-zoom)));
+  transform: translate(calc((var(--scroll-x) - var(--scroll-orig-x)) / var(--zoom-zoom) / 2), calc((var(--scroll-y) - var(--scroll-orig-y)) / var(--zoom-zoom) / 2)) scale(calc(1 / var(--zoom-zoom)));
 }
 `

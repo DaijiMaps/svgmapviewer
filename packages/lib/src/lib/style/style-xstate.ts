@@ -24,7 +24,7 @@ import { updateSvgScaleStyleRefs } from '../viewer/layout/style-layout'
 import { updateLayoutStyleRefs } from '../viewer/layout/style-layout'
 import { updateZoomStyleRefs } from '../viewer/layout/style-zoom'
 import { updateZoomSyncStyleRefs } from '../viewer/layout/style-zoom-sync'
-import { getCurrentScroll } from '../viewer/scroll/scroll'
+import { getCurrentScroll, origScrollAtom } from '../viewer/scroll/scroll'
 import { updateAppearingStyleRefs } from './appearing'
 import type { StyleContext, StyleEvent, ZoomEvent } from './style-types'
 
@@ -107,6 +107,7 @@ const styleMachine = setup({
           layout: ({ event }) => event.layout,
         }),
         ({ event }) => layoutAtom.set(event.layout),
+        () => origScrollAtom.set(null),
         'updateSvgMatrix',
         'updateGeoMatrix',
         'updateDistanceRadius',
@@ -218,7 +219,7 @@ export function useStyleContext<T>(f: (s: StyleContext) => T): T {
 
 function handleExpire(): void {
   const currentScroll = getCurrentScroll()
-  styleSend({ type: 'STYLE.SCROLL', currentScroll })
+  if (currentScroll !== null) styleSend({ type: 'STYLE.SCROLL', currentScroll })
 }
 
 export function styleCbsStart(): void {

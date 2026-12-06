@@ -7,6 +7,7 @@ import { useStyleRef } from '../../style/ref'
 import { trunc2 } from '../../utils'
 //import { viewerSend } from '../viewer-xstate'
 import { fromSvgToContainer, fromSvgToContent } from './coord'
+import { origLayoutAtom } from './layout'
 import type { Layout } from './layout-types'
 
 const layoutStyleRefs: Map<string, HTMLElement | SVGElement> = new Map()
@@ -37,8 +38,10 @@ function matrixTrunc2(m: DOMMatrixReadOnly): DOMMatrixReadOnly {
 }
 
 export function updateLayoutStyleRefs(layout: Readonly<Layout>): void {
+  const origLayout = origLayoutAtom.get()
   const svgToContent = fromSvgToContent(layout)
   const svgToContainer = fromSvgToContainer(layout)
+  const origSvgToContainer = fromSvgToContainer(origLayout)
   Array.from(layoutStyleRefs, ([, e]) => {
     const p = e.style.setProperty.bind(e.style)
     //p(`--layout-container-width`, `${trunc2(layout.container.width)}px`)
@@ -50,6 +53,10 @@ export function updateLayoutStyleRefs(layout: Readonly<Layout>): void {
     p(
       `--layout-svg-to-container-matrix`,
       matrixTrunc2(svgToContainer).toString()
+    )
+    p(
+      `--layout-orig-svg-to-container-matrix`,
+      matrixTrunc2(origSvgToContainer).toString()
     )
   })
   Array.from(svgStyleRefs, ([, e]) => {

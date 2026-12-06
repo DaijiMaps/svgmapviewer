@@ -16,7 +16,7 @@ import { sendContextMenu } from './input/input'
 import { useZoomStyleRef } from './layout/style-zoom'
 import { useZoomSyncStyleRef } from './layout/style-zoom-sync'
 import { handleWheelZoom, useWheelHandler } from './mouse/wheel'
-import { useScrollRef } from './scroll/style'
+import { useScrollContainerRef } from './scroll/style'
 import { useTouchMoveZoomingLock } from './touch/event'
 import { copyTouchEvent } from './touch/touch'
 import {
@@ -34,7 +34,7 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
   useZoomStyleRef(ref, 'container')
   useZoomSyncStyleRef(ref, 'container')
   useAppearingStyleRef(ref, 'container')
-  useScrollRef(ref, 'container')
+  useScrollContainerRef(ref, 'container')
   useWheelHandler(ref, handleWheelZoom)
   return (
     <div
