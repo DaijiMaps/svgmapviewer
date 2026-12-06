@@ -5,6 +5,7 @@ import { notifyTouch, touchCbs } from '../../event/event-touch'
 import type { Wheel } from '../../event/event-touch-types'
 import type { VecVec } from '../../vec/prefixed'
 import { fastZoomAtom } from '../viewer-mode'
+import { scaleByDy } from './wheel'
 
 type WheelEvent_Start = { type: 'START' }
 type WheelEvent_Update = { type: 'UPDATE'; p: VecVec; dy: number }
@@ -19,17 +20,6 @@ type WheelEmit_ = WheelEmit_Start | WheelEmit_End | WheelEmit_ZoomSync
 interface WheelContext_ {
   s: null | number
   o: null | VecVec
-}
-
-const K = 0.001 // XXX
-
-function calcScale(
-  s: null | number,
-  o: null | VecVec,
-  dy: number
-): null | number {
-  if (s === null || o === null) return null
-  return s * Math.exp(-K * dy)
 }
 
 const wheelMachine = setup({
@@ -55,7 +45,7 @@ const wheelMachine = setup({
     }),
     calcScale: assign({
       s: ({ context: { s, o } }, { dy }: WheelEvent_Update) =>
-        calcScale(s, o, dy),
+        s === null || o === null ? s : scaleByDy(s, dy),
     }),
     doZoomSync: emit(({ context: { o: p, s } }) => ({
       type: 'ZOOM.SYNC',

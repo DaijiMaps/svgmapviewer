@@ -71,3 +71,11 @@ export function handleWheelZoom(
     ev.preventDefault()
   }
 }
+
+////
+
+const K = 0.001 // XXX
+
+export function scaleByDy(s: number, dy: number): null | number {
+  return s * Math.exp(-K * dy)
+}
