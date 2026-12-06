@@ -3,9 +3,8 @@ import { assign, createActor, emit, raise, setup } from 'xstate'
 import { getConfig } from '../../../config'
 import { boxEq, boxUnit } from '../../box/prefixed'
 import { notifyStyle } from '../../event/event-style'
-import { layoutAtom } from '../../style/style-xstate'
 import { getBodySize } from '../../utils'
-import { resizeLayout } from './layout'
+import { layoutAtom, origLayoutAtom, resizeLayout } from './layout'
 import {
   type ResizeContext,
   type ResizeEmitted,
@@ -80,13 +79,16 @@ const resizeMachine = setup({
               }),
               emit(({ context }) => {
                 const cfg = getConfig()
+                const layout = resizeLayout(
+                  cfg.fontSize,
+                  context.next,
+                  cfg.origBoundingBox ?? cfg.origViewBox
+                )
+                origLayoutAtom.set(layout)
+                layoutAtom.set(layout)
                 return {
                   type: 'LAYOUT',
-                  layout: resizeLayout(
-                    cfg.fontSize,
-                    context.next,
-                    cfg.origBoundingBox ?? cfg.origViewBox
-                  ),
+                  layout,
                   force: !context.first,
                 }
               }),

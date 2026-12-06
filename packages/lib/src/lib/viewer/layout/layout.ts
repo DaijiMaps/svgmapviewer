@@ -1,3 +1,4 @@
+import { createAtom, type Atom } from '@xstate/store'
 import { pipe } from 'effect'
 
 //import { type ReadonlyDeep } from 'type-fest'
@@ -49,6 +50,9 @@ export const emptyLayout: Layout = {
   config: emptyLayoutConfig,
 }
 
+export const origLayoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
+export const layoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
+
 //// configCoord
 //// makeLayout
 
@@ -68,6 +72,14 @@ export function resetLayout({ config, content }: Layout): Layout {
   }
 }
 
+export function initLayout(
+  fontSize: number,
+  container: BoxBox,
+  svg: BoxBox
+): Layout {
+  return makeLayout(configCoord(fontSize, container, svg))
+}
+
 export function resizeLayout(
   fontSize: number,
   container: BoxBox,
@@ -81,14 +93,15 @@ export function resizeLayout(
   // XXX
   // XXX
   //const { fontSize } = getComputedStyle(document.body)
-  return expandLayout1(makeLayout(configCoord(fontSize, container, svg)))
+  const origLayout = initLayout(fontSize, container, svg)
+  return expandLayoutSquare(origLayout)
 }
 
-//// expandLayout1
+//// expandLayoutSquare
 //// expandLayoutCenter
 //// expandLayout
 
-export function expandLayout1(layout: Layout): Layout {
+export function expandLayoutSquare(layout: Layout): Layout {
   const cursor = boxCenter(layout.scroll)
 
   // (expand to be squared) * (scale)

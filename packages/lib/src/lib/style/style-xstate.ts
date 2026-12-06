@@ -1,5 +1,4 @@
 import { useSelector } from '@xstate/react'
-import { createAtom, type Atom } from '@xstate/store'
 import { assign, createActor, raise, setup } from 'xstate'
 
 import { getConfig } from '../../config'
@@ -20,7 +19,7 @@ import {
 } from '../ui/Measure'
 import { vecZero } from '../vec/prefixed'
 import { fromSvgToScroll } from '../viewer/layout/coord'
-import { emptyLayout, type Layout } from '../viewer/layout/layout'
+import { emptyLayout, layoutAtom } from '../viewer/layout/layout'
 import { updateSvgScaleStyleRefs } from '../viewer/layout/style-layout'
 import { updateLayoutStyleRefs } from '../viewer/layout/style-layout'
 import { updateZoomStyleRefs } from '../viewer/layout/style-zoom'
@@ -28,8 +27,6 @@ import { updateZoomSyncStyleRefs } from '../viewer/layout/style-zoom-sync'
 import { getCurrentScroll } from '../viewer/scroll/scroll'
 import { updateAppearingStyleRefs } from './appearing'
 import type { StyleContext, StyleEvent, ZoomEvent } from './style-types'
-
-export const layoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
 
 const styleMachine = setup({
   types: {
