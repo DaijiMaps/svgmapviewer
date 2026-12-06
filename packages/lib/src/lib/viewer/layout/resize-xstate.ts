@@ -85,8 +85,7 @@ const resizeMachine = setup({
                   layout: resizeLayout(
                     cfg.fontSize,
                     context.next,
-                    cfg.origViewBox,
-                    cfg.origBoundingBox
+                    cfg.origBoundingBox ?? cfg.origViewBox
                   ),
                   force: !context.first,
                 }

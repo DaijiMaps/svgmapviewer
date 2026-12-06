@@ -71,8 +71,7 @@ export function resetLayout({ config, content }: Layout): Layout {
 export function resizeLayout(
   fontSize: number,
   container: BoxBox,
-  origViewBox: BoxBox,
-  origBoundingBox?: BoxBox
+  svg: BoxBox
 ): Layout {
   // XXX
   // XXX
@@ -82,7 +81,6 @@ export function resizeLayout(
   // XXX
   // XXX
   //const { fontSize } = getComputedStyle(document.body)
-  const svg = origBoundingBox ?? origViewBox
   return expandLayout1(makeLayout(configCoord(fontSize, container, svg)))
 }
 
