@@ -10,12 +10,15 @@ import {
   position_absolute_left_0_top_0,
   width_100vw_height_100svh,
   Z_INDEX_GUIDES,
+  ZOOM_DURATION_CONTAINER,
 } from '../css'
 import { useShadowRoot } from '../dom'
 import { trunc2 } from '../utils'
-import { useLayoutStyleRef } from '../viewer/layout/style-layout'
-import { useZoomStyleRef } from '../viewer/layout/style-zoom'
-import { useScrollRef } from '../viewer/scroll/style'
+import {
+  MINIMAP_SCALE,
+  useMiniMapFrameStyleRef,
+  useMiniMapStyleRef,
+} from '../viewer/layout/style-minimap'
 
 export function MiniMap(): ReactNode {
   useShadowRoot('minimap', <MiniMapRoot />, 'ui')
@@ -33,22 +36,24 @@ export function box2path({ x, y, width, height }: BoxBox): string {
 
 function MiniMapRoot(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  //const layout = useAtom(layoutAtom)
+  useMiniMapStyleRef(ref, 'minimap')
 
   const cfg = useConfig()
 
   return !shown(cfg) ? (
     <></>
   ) : (
-    <div ref={ref} className="ui-content minimap">
-      <div className="minimap-black" />
-      <svg
-        className="minimap-background"
-        viewBox={boxToViewBox2(cfg.origViewBox)}
-      >
-        <path className="area" d={cfg?.uiConfig?.miniMap?.areaPath} />
-      </svg>
-      <MiniMapFrame />
+    <div ref={ref} className="ui-content minimap closed">
+      <div className="minimap-box">
+        <div className="minimap-black" />
+        <svg
+          className="minimap-background"
+          viewBox={boxToViewBox2(cfg.origViewBox)}
+        >
+          <path className="area" d={cfg?.uiConfig?.miniMap?.areaPath} />
+        </svg>
+        <MiniMapFrame />
+      </div>
       <style>{style}</style>
     </div>
   )
@@ -56,11 +61,13 @@ function MiniMapRoot(): ReactNode {
 
 function MiniMapFrame(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  useZoomStyleRef(ref, 'minimap-frame')
-  useLayoutStyleRef(ref, 'minimap-frame')
-  useScrollRef(ref, 'minimap-frame')
+  useMiniMapFrameStyleRef(ref, 'minimap-frame')
   return <div ref={ref} className="minimap-frame" />
 }
+
+const SIZE_W = `${MINIMAP_SCALE * 100}vw`
+const SIZE_VH = `${MINIMAP_SCALE * 100}vh`
+const SIZE_SVH = `${MINIMAP_SCALE * 100}svh`
 
 const style = `
 .minimap {
@@ -72,11 +79,38 @@ const style = `
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease;
 }
-.minimap-background {
-  width: 50vw;
-  height: 50vh;
-  height: 50svh;
+.minimap.opened {
+  opacity: 1;
+  visibility: visible;
+}
+.minimap.closed {
+  opacity: 0;
+  visibility: hidden;
+}
+.minimap-box {
+  position: relative;
+  width: ${SIZE_W};
+  height: ${SIZE_VH};
+  height: ${SIZE_SVH};
+  overflow: hidden;
+  ${pointer_events_none}
+}
+.minimap-black,
+.minimap-background,
+.minimap-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  ${pointer_events_none}
+}
+.minimap-black {
+  background-color: rgba(0, 0, 0, 0.1);
 }
 path.background {
   fill: rgba(0, 0, 0, 0.1);
@@ -85,22 +119,23 @@ path.area {
   stroke: none;
   fill: rgba(255, 255, 255, 0.5);
 }
-.minimap-black,
 .minimap-frame {
-  position: absolute;
-  bottom: 0;
-  left: 25vw;
-  width: 50vw;
-  height: 50vh;
-  height: 50svh;
-  ${pointer_events_none}
-  transform-origin: center center;
+  box-sizing: border-box;
+  background-color: rgba(255, 0, 0, 0.35);
+  border: 2px solid rgba(255, 0, 0, 0.85);
+  transform-origin: 0 0;
+  transform: var(--minimap-matrix);
 }
-.minimap-black {
-  background-color: rgba(0, 0, 0, 0.1);
+.minimap-frame.zooming {
+  will-change: transform;
+  animation: minimap-zoom ${ZOOM_DURATION_CONTAINER}ms ease forwards;
 }
-.minimap-frame {
-  background-color: rgba(255, 0, 0, 0.2);
-  transform: translate(calc((var(--scroll-x) - var(--scroll-orig-x)) / var(--zoom-zoom) / 2), calc((var(--scroll-y) - var(--scroll-orig-y)) / var(--zoom-zoom) / 2)) scale(calc(1 / var(--zoom-zoom)));
+@keyframes minimap-zoom {
+  from {
+    transform: var(--minimap-p);
+  }
+  to {
+    transform: var(--minimap-q);
+  }
 }
 `

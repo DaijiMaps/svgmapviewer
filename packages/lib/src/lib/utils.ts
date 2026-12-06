@@ -74,6 +74,10 @@ export function trunc3(n: number): number {
   return Math.round(n * 1000) / 1000
 }
 
+export function trunc4(n: number): number {
+  return Math.round(n * 10000) / 10000
+}
+
 export function trunc7(n: number): number {
   return Math.round(n * 10000000) / 10000000
 }

@@ -143,7 +143,6 @@ export function syncScroll1(e: HTMLDivElement, b: BoxBox): boolean {
 
 ////
 
-export const origScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
 export const currentScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
 
 export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
@@ -163,7 +162,6 @@ export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
     timeStamp: ev.timeStamp,
   }
   currentScrollAtom.set(s)
-  if (origScrollAtom.get() === null) origScrollAtom.set(s)
 }
 
 export function getCurrentScroll(): null | CurrentScroll {

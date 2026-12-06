@@ -22,9 +22,15 @@ import { fromSvgToScroll } from '../viewer/layout/coord'
 import { emptyLayout, layoutAtom } from '../viewer/layout/layout'
 import { updateSvgScaleStyleRefs } from '../viewer/layout/style-layout'
 import { updateLayoutStyleRefs } from '../viewer/layout/style-layout'
+import {
+  updateMiniMapLayout,
+  updateMiniMapZoomEnd,
+  updateMiniMapZoomStart,
+  updateMiniMapZoomSync,
+} from '../viewer/layout/style-minimap'
 import { updateZoomStyleRefs } from '../viewer/layout/style-zoom'
 import { updateZoomSyncStyleRefs } from '../viewer/layout/style-zoom-sync'
-import { getCurrentScroll, origScrollAtom } from '../viewer/scroll/scroll'
+import { getCurrentScroll } from '../viewer/scroll/scroll'
 import { updateAppearingStyleRefs } from './appearing'
 import type { StyleContext, StyleEvent, ZoomEvent } from './style-types'
 
@@ -107,7 +113,6 @@ const styleMachine = setup({
           layout: ({ event }) => event.layout,
         }),
         ({ event }) => layoutAtom.set(event.layout),
-        () => origScrollAtom.set(null),
         'updateSvgMatrix',
         'updateGeoMatrix',
         'updateDistanceRadius',
@@ -117,6 +122,7 @@ const styleMachine = setup({
         ({ context }) => updateLayoutStyleRefs(context.layout),
         ({ context }) => updateSvgScaleStyleRefs(context.layout),
         ({ context }) => updateMapStyleRefs(context.layout, context.zoom),
+        ({ context }) => updateMiniMapLayout(context.layout),
       ],
     },
     'STYLE.ZOOM': {
@@ -177,6 +183,8 @@ const styleMachine = setup({
           actions: [
             ({ context: { zoom }, event: { animation } }) =>
               updateZoomStyleRefs(animation, zoom),
+            ({ event: { layout, animation } }) =>
+              updateMiniMapZoomStart(layout, animation),
           ],
           target: 'Animating',
         },
@@ -190,7 +198,10 @@ const styleMachine = setup({
     Animating: {
       on: {
         'STYLE.ANIMATION.END': {
-          actions: ({ context: { zoom } }) => updateZoomStyleRefs(null, zoom),
+          actions: [
+            ({ context: { zoom } }) => updateZoomStyleRefs(null, zoom),
+            () => updateMiniMapZoomEnd(),
+          ],
           target: 'Idle',
         },
       },
@@ -230,7 +241,11 @@ export function styleCbsStart(): void {
   })
   styleCbs.zoom.add(function (zoom: Readonly<ZoomInfo>) {
     styleSend({ type: 'STYLE.ZOOM', zoom: zoom.zoom })
-    styleSend({ type: 'STYLE.ANIMATION', animation: zoom.q })
+    styleSend({
+      type: 'STYLE.ANIMATION',
+      animation: zoom.q,
+      layout: zoom.layout,
+    })
   })
   styleCbs.zoomSync.add(function (zoomSync: Readonly<null | ZoomSync>) {
     if (zoomSync === null) {
@@ -238,6 +253,7 @@ export function styleCbsStart(): void {
     } else {
       updateZoomSyncStyleRefs(zoomSync.p, zoomSync.s)
     }
+    updateMiniMapZoomSync(zoomSync)
   })
   styleCbs.animationEnd.add(function () {
     styleSend({ type: 'STYLE.ANIMATION.END' })

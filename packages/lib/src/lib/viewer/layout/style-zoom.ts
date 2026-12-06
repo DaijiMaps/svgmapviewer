@@ -9,7 +9,6 @@ import { ZOOM_DURATION_CONTAINER } from '../../css'
 import { useStyleRef } from '../../style/ref'
 import { tag } from '../../style/tag'
 import { easeCubic, lerp } from '../../style/timing'
-import { fromSvgToContainer } from './coord'
 import { layoutAtom, origLayoutAtom } from './layout'
 //import { viewerSend } from '../viewer-xstate'
 
@@ -46,14 +45,15 @@ export function updateZoomStyleRefs(
 ): void {
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
-  const om = fromSvgToContainer(origLayout)
-  const m = fromSvgToContainer(layout)
-  const zoom = m.a / om.a
+  const zoom =
+    layout.svgScale > 0 && origLayout.svgScale > 0
+      ? origLayout.svgScale / layout.svgScale
+      : 1
   const o =
     animation === null || animation.origin === null
       ? `0% 0%`
       : `${animation.origin.x}px ${animation?.origin.y}px`
-  const rotating = animation?.to.b !== 0
+  const rotating = animation !== null && animation.to.b !== 0
   const za =
     rotating || animation === null
       ? null

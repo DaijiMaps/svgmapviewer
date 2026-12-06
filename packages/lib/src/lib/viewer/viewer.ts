@@ -160,6 +160,7 @@ export function endHome(context: Readonly<ViewerContext>): ViewerContext {
     ...context,
     cursor,
     layout,
+    zoom: 1,
   }
 }
 
