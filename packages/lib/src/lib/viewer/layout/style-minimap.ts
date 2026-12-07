@@ -20,11 +20,13 @@ import { currentScrollAtom } from '../scroll/scroll'
 import { layoutAtom, origLayoutAtom } from './layout'
 import type { LayoutCoord } from './layout-types'
 import {
+  calcBaseMatrix,
   calcMiniMapAnimMatrices,
   calcMiniMapMatrix,
   getLayoutZoom,
   isMiniMapZoomed,
   isValidZoom,
+  layoutMatrixAtom,
   matrixToString4,
   MINIMAP_SCALE,
 } from './minimap'
@@ -55,7 +57,7 @@ function syncCurrentMiniMap(): void {
   const domScroll = domScrollAtom.get()
   const z = isMiniMapZoomed(origLayout, layout)
   const m = calcMiniMapMatrix(
-    origLayout,
+    null, // use cache
     layout,
     domScroll,
     null,
@@ -86,7 +88,7 @@ export function updateMiniMapLayout(layout: Readonly<LayoutCoord>): void {
   const origLayout = origLayoutAtom.get()
   const z = isMiniMapZoomed(origLayout, layout)
   const m = calcMiniMapMatrix(
-    origLayout,
+    null, // use cache
     layout,
     null,
     null,
@@ -104,10 +106,9 @@ function updateMiniMapScroll(
       ? null
       : vecVec(currentScroll.scroll.x, currentScroll.scroll.y)
   domScrollAtom.set(domScroll)
-  const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
   const m = calcMiniMapMatrix(
-    origLayout,
+    null, // use cache
     layout,
     domScroll,
     null,
@@ -124,7 +125,7 @@ export function updateMiniMapZoomStart(
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
   const { p, q } = calcMiniMapAnimMatrices(
-    origLayout,
+    null, // use cache
     layout,
     animation,
     domScrollAtom.get(),
@@ -162,7 +163,7 @@ export function updateMiniMapZoomSync(
   const layout = layoutAtom.get()
   const z = isMiniMapZoomed(origLayout, layout, zoomSync)
   const m = calcMiniMapMatrix(
-    origLayout,
+    null, // use cache
     layout,
     domScrollAtom.get(),
     zoomSync,
@@ -180,5 +181,10 @@ export function minimapCbsStart(): void {
     configAtom.subscribe((cfg) =>
       miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
     )
+    layoutAtom.subscribe((layout: Readonly<LayoutCoord>) => {
+      const origLayout = origLayoutAtom.get()
+      const t = calcBaseMatrix(origLayout, layout)
+      layoutMatrixAtom.set(t)
+    })
   })
 }
