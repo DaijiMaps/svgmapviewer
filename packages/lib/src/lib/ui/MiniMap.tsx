@@ -1,10 +1,11 @@
+import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/functional-parameters */
 import { useRef, type ReactNode } from 'react'
 
 import { useConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
-import { boxToViewBox2, type BoxBox } from '../box/prefixed'
+import { boxToViewBox2 } from '../box/prefixed'
 import {
   pointer_events_none,
   position_absolute_left_0_top_0,
@@ -13,9 +14,8 @@ import {
   ZOOM_DURATION_CONTAINER,
 } from '../css'
 import { useShadowRoot } from '../dom'
-import { trunc2 } from '../utils'
-import { MINIMAP_SCALE } from '../viewer/layout/minimap'
 import {
+  miniMapScaleAtom,
   useMiniMapFrameStyleRef,
   useMiniMapStyleRef,
 } from '../viewer/layout/style-minimap'
@@ -29,16 +29,12 @@ export function MiniMap(): ReactNode {
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>
   cfg.uiConfig?.showMiniMap ?? true
 
-// XXX
-export function box2path({ x, y, width, height }: BoxBox): string {
-  return `M${trunc2(x)},${trunc2(y)} h${trunc2(width)} v${trunc2(height)} h-${trunc2(width)} z`
-}
-
 function MiniMapRoot(): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useMiniMapStyleRef(ref, 'minimap')
 
   const cfg = useConfig()
+  const miniMapScale = useAtom(miniMapScaleAtom)
 
   return !shown(cfg) ? (
     <></>
@@ -54,6 +50,7 @@ function MiniMapRoot(): ReactNode {
         </svg>
         <MiniMapFrame />
       </div>
+      <style>{`.minimap-box { --minimap-scale: ${miniMapScale}; `}</style>
       <style>{style}</style>
     </div>
   )
@@ -64,10 +61,6 @@ function MiniMapFrame(): ReactNode {
   useMiniMapFrameStyleRef(ref, 'minimap-frame')
   return <div ref={ref} className="minimap-frame" />
 }
-
-const SIZE_W = `${MINIMAP_SCALE * 100}vw`
-const SIZE_VH = `${MINIMAP_SCALE * 100}vh`
-const SIZE_SVH = `${MINIMAP_SCALE * 100}svh`
 
 const style = `
 .minimap {
@@ -93,9 +86,9 @@ const style = `
 }
 .minimap-box {
   position: relative;
-  width: ${SIZE_W};
-  height: ${SIZE_VH};
-  height: ${SIZE_SVH};
+  width: calc(var(--minimap-scale) * 100vw);
+  height: calc(var(--minimap-scale) * 100vh);
+  height: calc(var(--minimap-scale) * 100svh);
   overflow: hidden;
   ${pointer_events_none}
 }

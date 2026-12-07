@@ -237,6 +237,7 @@ export interface UiConfig {
 
 export interface MiniMapConfig {
   areaPath?: string
+  scale?: number
 }
 
 // OsmDataConfig

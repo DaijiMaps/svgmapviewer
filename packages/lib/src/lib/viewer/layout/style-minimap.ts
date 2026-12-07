@@ -4,6 +4,7 @@
 import { createAtom, type Atom } from '@xstate/store'
 import { type RefObject } from 'react'
 
+import { configAtom } from '../../../config'
 import type { AnimationMatrix, CurrentScroll, ZoomSync } from '../../../types'
 import { useStyleRef } from '../../style/ref'
 import { tag, tag2 } from '../../style/tag'
@@ -18,11 +19,13 @@ import {
   isMiniMapZoomed,
   isValidZoom,
   matrixToString4,
+  MINIMAP_SCALE,
 } from './minimap'
 
 const miniMapRefs: Map<string, HTMLElement> = new Map()
 const miniMapFrameRefs: Map<string, HTMLElement> = new Map()
-const domScrollAtom: Atom<null | VecVec> = createAtom<null | VecVec>(null)
+const domScrollAtom: Atom<null | VecVec> = createAtom(null)
+export const miniMapScaleAtom: Atom<number> = createAtom(MINIMAP_SCALE)
 
 ////
 
@@ -44,7 +47,15 @@ function syncCurrentMiniMap(): void {
   const layout = layoutAtom.get()
   const domScroll = domScrollAtom.get()
   applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout))
-  applyMiniMapMatrix(calcMiniMapMatrix(origLayout, layout, domScroll))
+  applyMiniMapMatrix(
+    calcMiniMapMatrix(
+      origLayout,
+      layout,
+      domScroll,
+      null,
+      miniMapScaleAtom.get()
+    )
+  )
 }
 
 ////
@@ -67,7 +78,9 @@ export function updateMiniMapLayout(layout: Readonly<LayoutCoord>): void {
   domScrollAtom.set(null)
   const origLayout = origLayoutAtom.get()
   applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout))
-  applyMiniMapMatrix(calcMiniMapMatrix(origLayout, layout, null))
+  applyMiniMapMatrix(
+    calcMiniMapMatrix(origLayout, layout, null, null, miniMapScaleAtom.get())
+  )
 }
 
 function updateMiniMapScroll(
@@ -80,7 +93,15 @@ function updateMiniMapScroll(
   domScrollAtom.set(domScroll)
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
-  applyMiniMapMatrix(calcMiniMapMatrix(origLayout, layout, domScroll))
+  applyMiniMapMatrix(
+    calcMiniMapMatrix(
+      origLayout,
+      layout,
+      domScroll,
+      null,
+      miniMapScaleAtom.get()
+    )
+  )
 }
 
 export function updateMiniMapZoomStart(
@@ -127,9 +148,18 @@ export function updateMiniMapZoomSync(
   const layout = layoutAtom.get()
   applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout, zoomSync))
   applyMiniMapMatrix(
-    calcMiniMapMatrix(origLayout, layout, domScrollAtom.get(), zoomSync)
+    calcMiniMapMatrix(
+      origLayout,
+      layout,
+      domScrollAtom.get(),
+      zoomSync,
+      miniMapScaleAtom.get()
+    )
   )
 }
 
 currentScrollAtom.subscribe(updateMiniMapScroll)
 domScrollAtom.subscribe(syncCurrentMiniMap)
+configAtom.subscribe((cfg) =>
+  miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
+)
