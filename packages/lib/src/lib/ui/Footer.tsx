@@ -8,7 +8,6 @@ import { useConfig } from '../../config'
 import { debugStringAtom } from '../../debug'
 import { openInfo } from '../../mode'
 import {
-  flex_column_center_center,
   position_absolute_left_0_bottom_0,
   timing_closing,
   timing_opening,
@@ -25,6 +24,7 @@ import {
 } from '../viewer/touch/touch-xstate'
 import { viewerModeAtom } from '../viewer/viewer-mode'
 import { useViewerValue } from '../viewer/viewer-xstate'
+import { MiniMap } from './MiniMap'
 import { useHeaderStyleRef } from './style'
 
 export function Footer(): ReactNode {
@@ -45,6 +45,7 @@ function FooterRoot(): ReactNode {
       {/*
       <Debug />
       */}
+      {(cfg?.uiConfig?.showMiniMap ?? false) && <MiniMap />}
       <p>
         <a onClick={() => openInfo()}>{cfg.copyright}</a>
       </p>
@@ -56,7 +57,13 @@ function FooterRoot(): ReactNode {
 const style = `
 .footer {
   ${position_absolute_left_0_bottom_0}
-  ${flex_column_center_center}
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
   padding: 0.4em;
   font-size: xx-small;
   pointer-events: none;

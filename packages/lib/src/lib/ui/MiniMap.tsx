@@ -1,19 +1,18 @@
+import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/functional-parameters */
 import { useRef, type ReactNode } from 'react'
-import { useAtom } from '@xstate/store-react'
 
 import { useConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
 import { boxToViewBox2 } from '../box/prefixed'
 import {
   pointer_events_none,
-  position_absolute_left_0_top_0,
   width_100vw_height_100svh,
   Z_INDEX_GUIDES,
   ZOOM_DURATION_CONTAINER,
 } from '../css'
-import { useShadowRoot } from '../dom'
+//import { useShadowRoot } from '../dom'
 import {
   miniMapScaleAtom,
   useMiniMapFrameStyleRef,
@@ -21,9 +20,13 @@ import {
 } from '../viewer/layout/style-minimap'
 
 export function MiniMap(): ReactNode {
-  useShadowRoot('minimap', <MiniMapRoot />, 'ui')
-
-  return <div id="minimap" />
+  //useShadowRoot('minimap', <MiniMapRoot />, 'ui')
+  //return <div id="minimap" />
+  return (
+    <div id="minimap">
+      <MiniMapRoot />
+    </div>
+  )
 }
 
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>
@@ -64,7 +67,9 @@ function MiniMapFrame(): ReactNode {
 
 const style = `
 .minimap {
-  ${position_absolute_left_0_top_0}
+  position: fixed;
+  left: 0;
+  bottom: 0;
   ${width_100vw_height_100svh}
   ${pointer_events_none}
   transform: translate(0%, 0%);
