@@ -22,7 +22,7 @@ import {
   calcMiniMapMatrix,
   isMiniMapZoomed,
   MINIMAP_SCALE,
-} from '../../src/lib/viewer/layout/style-minimap'
+} from '../../src/lib/viewer/layout/minimap'
 
 const container = box(0, 0, 1200, 1000)
 const origViewBox = box(0, 0, 100, 100)
