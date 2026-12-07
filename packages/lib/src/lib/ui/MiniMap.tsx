@@ -119,8 +119,8 @@ path.area {
 }
 .minimap-frame {
   box-sizing: border-box;
-  background-color: rgba(255, 0, 0, 0.35);
-  border: 2px solid rgba(255, 0, 0, 0.85);
+  background-color: rgba(255, 0, 0, 0.1);
+  border: 2px solid rgba(255, 0, 0, 0.9);
   transform-origin: 0 0;
   transform: var(--minimap-matrix);
 }

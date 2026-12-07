@@ -1,3 +1,4 @@
+/* eslint-disable functional/immutable-data */
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/no-return-void */
@@ -5,7 +6,13 @@ import { createAtom, type Atom } from '@xstate/store'
 import { type RefObject } from 'react'
 
 import { configAtom } from '../../../config'
-import type { AnimationMatrix, CurrentScroll, ZoomSync } from '../../../types'
+import type {
+  AnimationMatrix,
+  CurrentScroll,
+  SvgMapViewerConfig,
+  ZoomSync,
+} from '../../../types'
+import { globalCbs } from '../../event/event-global'
 import { useStyleRef } from '../../style/ref'
 import { tag, tag2 } from '../../style/tag'
 import { vecVec, type VecVec } from '../../vec/prefixed'
@@ -46,16 +53,16 @@ function syncCurrentMiniMap(): void {
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
   const domScroll = domScrollAtom.get()
-  applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout))
-  applyMiniMapMatrix(
-    calcMiniMapMatrix(
-      origLayout,
-      layout,
-      domScroll,
-      null,
-      miniMapScaleAtom.get()
-    )
+  const z = isMiniMapZoomed(origLayout, layout)
+  const m = calcMiniMapMatrix(
+    origLayout,
+    layout,
+    domScroll,
+    null,
+    miniMapScaleAtom.get()
   )
+  applyMiniMapVisibility(z)
+  applyMiniMapMatrix(m)
 }
 
 ////
@@ -77,10 +84,16 @@ export function useMiniMapFrameStyleRef(
 export function updateMiniMapLayout(layout: Readonly<LayoutCoord>): void {
   domScrollAtom.set(null)
   const origLayout = origLayoutAtom.get()
-  applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout))
-  applyMiniMapMatrix(
-    calcMiniMapMatrix(origLayout, layout, null, null, miniMapScaleAtom.get())
+  const z = isMiniMapZoomed(origLayout, layout)
+  const m = calcMiniMapMatrix(
+    origLayout,
+    layout,
+    null,
+    null,
+    miniMapScaleAtom.get()
   )
+  applyMiniMapVisibility(z)
+  applyMiniMapMatrix(m)
 }
 
 function updateMiniMapScroll(
@@ -93,15 +106,14 @@ function updateMiniMapScroll(
   domScrollAtom.set(domScroll)
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
-  applyMiniMapMatrix(
-    calcMiniMapMatrix(
-      origLayout,
-      layout,
-      domScroll,
-      null,
-      miniMapScaleAtom.get()
-    )
+  const m = calcMiniMapMatrix(
+    origLayout,
+    layout,
+    domScroll,
+    null,
+    miniMapScaleAtom.get()
   )
+  applyMiniMapMatrix(m)
 }
 
 export function updateMiniMapZoomStart(
@@ -129,7 +141,8 @@ export function updateMiniMapZoomStart(
   })
   const currZoom = getLayoutZoom(origLayout, layout)
   const targetZoom = getLayoutZoom(origLayout, targetLayout)
-  applyMiniMapVisibility(isValidZoom(currZoom, targetZoom))
+  const v = isValidZoom(currZoom, targetZoom)
+  applyMiniMapVisibility(v)
 }
 
 export function updateMiniMapZoomEnd(): void {
@@ -147,20 +160,25 @@ export function updateMiniMapZoomSync(
 ): void {
   const origLayout = origLayoutAtom.get()
   const layout = layoutAtom.get()
-  applyMiniMapVisibility(isMiniMapZoomed(origLayout, layout, zoomSync))
-  applyMiniMapMatrix(
-    calcMiniMapMatrix(
-      origLayout,
-      layout,
-      domScrollAtom.get(),
-      zoomSync,
-      miniMapScaleAtom.get()
-    )
+  const z = isMiniMapZoomed(origLayout, layout, zoomSync)
+  const m = calcMiniMapMatrix(
+    origLayout,
+    layout,
+    domScrollAtom.get(),
+    zoomSync,
+    miniMapScaleAtom.get()
   )
+  applyMiniMapVisibility(z)
+  applyMiniMapMatrix(m)
 }
 
-currentScrollAtom.subscribe(updateMiniMapScroll)
-domScrollAtom.subscribe(syncCurrentMiniMap)
-configAtom.subscribe((cfg) =>
-  miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
-)
+export function minimapCbsStart(): void {
+  globalCbs.init.add((cfg: Readonly<SvgMapViewerConfig>) => {
+    if (!(cfg?.uiConfig?.showMiniMap ?? false)) return
+    currentScrollAtom.subscribe(updateMiniMapScroll)
+    domScrollAtom.subscribe(syncCurrentMiniMap)
+    configAtom.subscribe((cfg) =>
+      miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
+    )
+  })
+}

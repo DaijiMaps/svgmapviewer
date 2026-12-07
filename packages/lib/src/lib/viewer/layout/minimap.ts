@@ -1,7 +1,8 @@
 import type { AnimationMatrix, ZoomSync } from '../../../types'
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { trunc2, trunc4 } from '../../utils'
-import { type VecVec } from '../../vec/prefixed'
+import { vecSub, type VecVec } from '../../vec/prefixed'
+import { animationMatrix } from './animation'
 import { fromSvgToContainer, invertScrollOffset } from './coord'
 import type { LayoutCoord } from './layout-types'
 
@@ -36,6 +37,18 @@ export function getLayoutZoom(
     : 1
 }
 
+function zoomMatrix(
+  m: DOMMatrixReadOnly,
+  { p, s }: Readonly<ZoomSync>
+): DOMMatrixReadOnly {
+  return m
+    .translate(p.x, p.y)
+    .scale(1 / s, 1 / s)
+    .translate(-p.x, -p.y)
+}
+
+////
+
 export function isMiniMapZoomed(
   origLayout: Readonly<LayoutCoord>,
   layout: Readonly<LayoutCoord>,
@@ -57,26 +70,15 @@ function calcBaseMatrix(
   if (!isValidLayout(origLayout) || !isValidLayout(layout)) {
     return matrix()
   }
-  const mOrig = fromSvgToContainer(origLayout)
-  const mCurr = fromSvgToContainer(layout)
-  const t = mOrig.multiply(mCurr.inverse())
+  const mp = fromSvgToContainer(origLayout)
+  const mq = fromSvgToContainer(layout)
+  const t = mp.multiply(mq.inverse())
   if (domScroll === null) {
     return t
   }
   const offset = invertScrollOffset(domScroll)
-  const dx = offset.x - layout.scroll.x
-  const dy = offset.y - layout.scroll.y
-  return t.translate(-dx, -dy)
-}
-
-function zoomMatrix(
-  m: DOMMatrixReadOnly,
-  { p, s }: Readonly<ZoomSync>
-): DOMMatrixReadOnly {
-  return m
-    .translate(p.x, p.y)
-    .scale(1 / s, 1 / s)
-    .translate(-p.x, -p.y)
+  const d = vecSub(offset, layout.scroll)
+  return t.translate(-d.x, -d.y)
 }
 
 export function calcMiniMapMatrix(
@@ -87,11 +89,11 @@ export function calcMiniMapMatrix(
   scale: number = MINIMAP_SCALE
 ): DOMMatrixReadOnly {
   const base = calcBaseMatrix(origLayout, layout, domScroll)
-  const sync =
+  const live =
     zoomSync !== null && zoomSync.s > 0 && Number.isFinite(zoomSync.s)
       ? zoomMatrix(base, zoomSync)
       : base
-  return scaleMiniMapMatrix(sync, scale)
+  return scaleMiniMapMatrix(live, scale)
 }
 
 export function calcMiniMapAnimMatrices(
@@ -101,17 +103,11 @@ export function calcMiniMapAnimMatrices(
   domScroll: Readonly<null | VecVec> = null,
   scale: number = MINIMAP_SCALE
 ): Readonly<{ p: DOMMatrixReadOnly; q: DOMMatrixReadOnly }> {
-  const tStart = calcBaseMatrix(origLayout, layout, domScroll)
-  const qEnd =
-    animation.origin !== null
-      ? matrix()
-          .translate(animation.origin.x, animation.origin.y)
-          .multiply(animation.to)
-          .translate(-animation.origin.x, -animation.origin.y)
-      : animation.to
-  const tEnd = tStart.multiply(qEnd.inverse())
+  const mp = calcBaseMatrix(origLayout, layout, domScroll)
+  const t = animationMatrix(animation)
+  const mq = mp.multiply(t.inverse())
   return {
-    p: scaleMiniMapMatrix(tStart, scale),
-    q: scaleMiniMapMatrix(tEnd, scale),
+    p: scaleMiniMapMatrix(mp, scale),
+    q: scaleMiniMapMatrix(mq, scale),
   }
 }

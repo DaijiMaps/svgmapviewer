@@ -4,14 +4,14 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import { getConfig } from '../../../config'
-import type { Dir } from '../../../types'
+import type { AnimationMatrix, Dir } from '../../../types'
 import { boxCenter, boxScaleAt } from '../../box/prefixed'
 import {
   dommatrixreadonly as matrix,
   dommatrixreadonlyTranslateOnly as matrixTranslateOnly,
   dommatrixreadonlyScaleAt as matrixScaleAt,
 } from '../../matrix/dommatrixreadonly'
-import { type VecVec as Vec } from '../../vec/prefixed'
+import { vecZero, type VecVec as Vec } from '../../vec/prefixed'
 import {
   type Animation,
   type AnimationMove,
@@ -155,6 +155,16 @@ export function animationDone(layout: Layout, a: null | Animation): Layout {
 
 function zoomToScale(z: Dir): number {
   return Math.pow(getConfig().zoomFactor, z)
+}
+
+////
+
+export function animationMatrix({
+  origin,
+  to,
+}: Readonly<AnimationMatrix>): DOMMatrixReadOnly {
+  const o = origin ?? vecZero
+  return matrix().translate(o.x, o.y).multiply(to).translate(-o.x, -o.y)
 }
 
 ////
