@@ -1,7 +1,7 @@
-import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/functional-parameters */
 import { useRef, type ReactNode } from 'react'
+import { useAtom } from '@xstate/store-react'
 
 import { useConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
