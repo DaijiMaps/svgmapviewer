@@ -1,5 +1,5 @@
-/* eslint-disable functional/functional-parameters */
 import { createAtom, type Atom } from '@xstate/store'
+/* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/immutable-data */
 /* eslint-disable functional/no-conditional-statements */
 /* eslint-disable functional/no-expression-statements */
@@ -37,7 +37,7 @@ function getContainer(): HTMLElement {
 
 function blockWheel(ev: Readonly<WheelEvent>): boolean {
   const e = ev.target
-  if (e instanceof HTMLDivElement && e.id === 'ui') return false
+  if (e instanceof HTMLDivElement && e.closest('#ui')) return false
   if (!(e instanceof HTMLDivElement)) throw new Error('unknown element!')
   if (wheeleventmaskAtom.get()) return true
   const c = getContainer()
@@ -46,13 +46,15 @@ function blockWheel(ev: Readonly<WheelEvent>): boolean {
     clientHeight: h,
     scrollWidth: sw,
     scrollHeight: sh,
+    scrollLeft: l,
+    scrollTop: t,
   } = c
-  const { scrollLeft: l, scrollTop: t } = e
-  if (w === sw || h === sh) return true
-  if (ev.deltaX < 0 && l === 0) return true
-  if (ev.deltaX > 0 && l + w === sw) return true
-  if (ev.deltaY < 0 && t === 0) return true
-  if (ev.deltaY > 0 && t + h === sh) return true
+  if (ev.deltaX !== 0 && w >= sw - 1) return true
+  if (ev.deltaY !== 0 && h >= sh - 1) return true
+  if (ev.deltaX < 0 && l <= 1) return true
+  if (ev.deltaX > 0 && l + w >= sw - 1) return true
+  if (ev.deltaY < 0 && t <= 1) return true
+  if (ev.deltaY > 0 && t + h >= sh - 1) return true
   return false
 }
 
