@@ -115,7 +115,8 @@ export function updateMiniMapZoomStart(
     origLayout,
     layout,
     animation,
-    domScrollAtom.get()
+    domScrollAtom.get(),
+    miniMapScaleAtom.get()
   )
   const pstr = matrixToString4(p)
   const qstr = matrixToString4(q)
