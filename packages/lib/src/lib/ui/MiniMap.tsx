@@ -14,8 +14,8 @@ import {
 } from '../css'
 import { useShadowRoot } from '../dom'
 import { trunc2 } from '../utils'
+import { MINIMAP_SCALE } from '../viewer/layout/minimap'
 import {
-  MINIMAP_SCALE,
   useMiniMapFrameStyleRef,
   useMiniMapStyleRef,
 } from '../viewer/layout/style-minimap'
