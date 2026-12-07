@@ -9,6 +9,7 @@ import { ZOOM_DURATION_CONTAINER } from '../../css'
 import { useStyleRef } from '../../style/ref'
 import { tag } from '../../style/tag'
 import { easeCubic, lerp } from '../../style/timing'
+import { layoutAtom, origLayoutAtom } from './layout'
 //import { viewerSend } from '../viewer-xstate'
 
 const zoomStyleRefs: Map<string, HTMLElement | SVGElement> = new Map()
@@ -39,13 +40,20 @@ const rotateAnimation = `container-rotate ${ZOOM_DURATION_CONTAINER}ms ease`
 
 export function updateZoomStyleRefs(
   animation: Readonly<null | AnimationMatrix>,
-  zoom: number
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _zoom: number
 ): void {
+  const origLayout = origLayoutAtom.get()
+  const layout = layoutAtom.get()
+  const zoom =
+    layout.svgScale > 0 && origLayout.svgScale > 0
+      ? origLayout.svgScale / layout.svgScale
+      : 1
   const o =
     animation === null || animation.origin === null
       ? `0% 0%`
       : `${animation.origin.x}px ${animation?.origin.y}px`
-  const rotating = animation?.to.b !== 0
+  const rotating = animation !== null && animation.to.b !== 0
   const za =
     rotating || animation === null
       ? null

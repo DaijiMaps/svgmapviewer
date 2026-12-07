@@ -1,3 +1,5 @@
+/* eslint-disable functional/no-expression-statements */
+import { createAtom, type Atom } from '@xstate/store'
 import { pipe } from 'effect'
 
 //import { type ReadonlyDeep } from 'type-fest'
@@ -19,12 +21,12 @@ import {
   type VecVec as Vec,
 } from '../../vec/prefixed'
 import {
+  configCoord,
   emptyLayoutCoord,
   fromSvgToContainer,
-  invertScrollOffset,
+  scrollToOffset,
   makeCoord,
 } from './coord'
-import { fit } from './fit'
 import {
   type Layout,
   type LayoutConfig,
@@ -49,28 +51,11 @@ export const emptyLayout: Layout = {
   config: emptyLayoutConfig,
 }
 
-//// configLayout
+export const origLayoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
+export const layoutAtom: Atom<Layout> = createAtom<Layout>(emptyLayout)
+
+//// configCoord
 //// makeLayout
-
-// `original' layout; fit to container (window)
-// == layout before expanded
-export function configLayout(
-  fontSize: number,
-  container: BoxBox,
-  svg: BoxBox,
-  svgContent?: BoxBox
-  // XXX svgContent?: BoxBox
-): LayoutConfig {
-  const { outer, scale: s } = fit(container, svgContent ?? svg)
-
-  return {
-    fontSize,
-    container,
-    outer: outer,
-    inner: svgContent ?? svg,
-    svgScale: s,
-  }
-}
 
 export function makeLayout(config: LayoutConfig): Layout {
   return {
@@ -88,11 +73,18 @@ export function resetLayout({ config, content }: Layout): Layout {
   }
 }
 
+export function initLayout(
+  fontSize: number,
+  container: BoxBox,
+  svg: BoxBox
+): Layout {
+  return makeLayout(configCoord(fontSize, container, svg))
+}
+
 export function resizeLayout(
   fontSize: number,
   container: BoxBox,
-  origViewBox: BoxBox,
-  origBoundingBox?: BoxBox
+  svg: BoxBox
 ): Layout {
   // XXX
   // XXX
@@ -102,16 +94,16 @@ export function resizeLayout(
   // XXX
   // XXX
   //const { fontSize } = getComputedStyle(document.body)
-  return expandLayout1(
-    makeLayout(configLayout(fontSize, container, origViewBox, origBoundingBox))
-  )
+  const origLayout = initLayout(fontSize, container, svg)
+  origLayoutAtom.set(origLayout)
+  return expandLayoutSquare(origLayout)
 }
 
-//// expandLayout1
+//// expandLayoutSquare
 //// expandLayoutCenter
 //// expandLayout
 
-export function expandLayout1(layout: Layout): Layout {
+export function expandLayoutSquare(layout: Layout): Layout {
   const cursor = boxCenter(layout.scroll)
 
   // (expand to be squared) * (scale)
@@ -223,7 +215,7 @@ export function recenterLayout(layout: Layout, start: Vec): Layout {
 // reflect DOM scroll value and recenter
 export function scrollLayout(layout: Layout, domscroll: Vec): Layout {
   const start: Vec = vecVec(layout.scroll.x, layout.scroll.y)
-  const stop: Vec = invertScrollOffset(domscroll)
+  const stop: Vec = scrollToOffset(domscroll)
   const move = vecSub(stop, start)
   return pipe(
     layout,

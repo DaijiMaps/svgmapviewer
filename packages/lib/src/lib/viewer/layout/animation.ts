@@ -4,14 +4,14 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import { getConfig } from '../../../config'
-import type { Dir } from '../../../types'
+import type { AnimationMatrix, Dir } from '../../../types'
 import { boxCenter, boxScaleAt } from '../../box/prefixed'
 import {
   dommatrixreadonly as matrix,
   dommatrixreadonlyTranslateOnly as matrixTranslateOnly,
   dommatrixreadonlyScaleAt as matrixScaleAt,
 } from '../../matrix/dommatrixreadonly'
-import { type VecVec as Vec } from '../../vec/prefixed'
+import { vecZero, type VecVec as Vec } from '../../vec/prefixed'
 import {
   type Animation,
   type AnimationMove,
@@ -48,7 +48,7 @@ export function calcAnimationZoom(req: null | AnimationReq): number {
   const { zoomFactor } = getConfig()
   if (req === null) return 1
   if (req.type === 'zoom') return Math.pow(zoomFactor, req.z)
-  if (req.type === 'zoom.sync') return Math.pow(zoomFactor, req.s)
+  if (req.type === 'zoom.sync') return req.s
   return 1
 }
 
@@ -155,6 +155,16 @@ export function animationDone(layout: Layout, a: null | Animation): Layout {
 
 function zoomToScale(z: Dir): number {
   return Math.pow(getConfig().zoomFactor, z)
+}
+
+////
+
+export function animationMatrix({
+  origin,
+  to,
+}: Readonly<AnimationMatrix>): DOMMatrixReadOnly {
+  const o = origin ?? vecZero
+  return matrix().translate(o.x, o.y).multiply(to).translate(-o.x, -o.y)
 }
 
 ////

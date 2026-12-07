@@ -6,26 +6,26 @@ import { boxBox, type BoxBox } from '../../box/prefixed'
 import { useStyleRef } from '../../style/ref'
 import { syncScroll1 } from './scroll'
 
-const scrollRefs: Map<string, HTMLDivElement> = new Map()
+const scrollContainerRefs: Map<string, HTMLDivElement> = new Map()
 
-export function useScrollRef(
+export function useScrollContainerRef(
   ref: Readonly<RefObject<HTMLDivElement | null>>,
   name: string
 ): void {
-  useStyleRef(scrollRefs, ref, name)
+  useStyleRef(scrollContainerRefs, ref, name)
 }
 
-export function updateScrollRefs1(
+export function updateScrollContainerRefs1(
   b: BoxBox,
   name: string
 ): boolean | undefined {
-  const e = scrollRefs.get(name)
+  const e = scrollContainerRefs.get(name)
   if (!e) return undefined
   return syncScroll1(e, b)
 }
 
-export function getScrollRefs1(name: string): BoxBox | undefined {
-  const e = scrollRefs.get(name)
+export function getScrollContainerRefs1(name: string): BoxBox | undefined {
+  const e = scrollContainerRefs.get(name)
   if (!e) return undefined
   const x = e.scrollLeft
   const y = e.scrollTop

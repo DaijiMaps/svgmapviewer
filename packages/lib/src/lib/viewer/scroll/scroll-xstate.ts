@@ -10,7 +10,7 @@ import {
   type ScrollEmitted,
   type ScrollEvent,
 } from './scroll-types'
-import { getScrollRefs1, updateScrollRefs1 } from './style'
+import { getScrollContainerRefs1, updateScrollContainerRefs1 } from './style'
 
 const scrollMachine = setup({
   types: {} as {
@@ -21,12 +21,12 @@ const scrollMachine = setup({
   actions: {
     getScroll: assign({
       scroll: ({ context }) => {
-        const b = getScrollRefs1('container')
+        const b = getScrollContainerRefs1('container')
         return b ?? context.scroll
       },
     }),
     syncScroll: (_, { pos }: { pos: BoxBox }) =>
-      updateScrollRefs1(pos, 'container'),
+      updateScrollContainerRefs1(pos, 'container'),
   },
   actors: {
     syncScrollLogic: fromPromise<boolean, null | BoxBox>(async ({ input }) => {
@@ -34,7 +34,7 @@ const scrollMachine = setup({
         throw new Error('input is null')
       }
       //const ok = syncScroll(input)
-      const ok = updateScrollRefs1(input, 'container')
+      const ok = updateScrollContainerRefs1(input, 'container')
       if (!ok) {
         throw new Error('syncScroll failed')
       }

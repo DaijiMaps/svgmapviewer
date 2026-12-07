@@ -136,6 +136,21 @@ export const properties = `
   inherits: false;
   initial-value: matrix(1, 0, 0, 1, 0, 0);
 }
+@property --minimap-p {
+  syntax: '*';
+  inherits: false;
+  initial-value: matrix(1, 0, 0, 1, 0, 0);
+}
+@property --minimap-matrix {
+  syntax: '*';
+  inherits: false;
+  initial-value: matrix(1, 0, 0, 1, 0, 0);
+}
+@property --minimap-q {
+  syntax: '*';
+  inherits: false;
+  initial-value: matrix(1, 0, 0, 1, 0, 0);
+}
 @property --poi-scale {
   syntax: '<number>';
   inherits: false;

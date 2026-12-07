@@ -19,11 +19,13 @@ import {
   //animationMove,
   animationZoomDir,
 } from '../../src/lib/viewer/layout/animation'
-import { fromSvgToContainer } from '../../src/lib/viewer/layout/coord'
 import {
-  configLayout,
+  configCoord,
+  fromSvgToContainer,
+} from '../../src/lib/viewer/layout/coord'
+import {
   emptyLayout,
-  expandLayout1,
+  expandLayoutSquare,
   //expandLayout,
   expandLayoutCenter,
   makeLayout,
@@ -47,7 +49,7 @@ import {
 const container: Box = box(0, 0, 1200, 1000)
 const origViewBox: Box = box(0, 0, 100, 100)
 
-const config = configLayout(16, container, origViewBox)
+const config = configCoord(16, container, origViewBox)
 const layout = makeLayout(config)
 const cursor = boxCenter(container)
 
@@ -82,7 +84,7 @@ test('zoom layout', () => {
 })
 
 test('expand center', () => {
-  const l1 = expandLayoutCenter(expandLayout1(layout), 1)
+  const l1 = expandLayoutCenter(expandLayoutSquare(layout), 1)
 
   expect(fixupLayout(l1)).toEqual(
     _fixupLayout({
@@ -94,7 +96,7 @@ test('expand center', () => {
 })
 
 test('expand 2', () => {
-  const l1 = pipe(layout, (l) => expandLayoutCenter(expandLayout1(l), 2))
+  const l1 = pipe(layout, (l) => expandLayoutCenter(expandLayoutSquare(l), 2))
   const l2 = pipe(l1, (l) => expandLayoutCenter(l, 1 / 2))
 
   expect(l1.scroll).toEqual(_box(box(-600, -700, 2400, 2400)))
@@ -113,8 +115,8 @@ test('expand 2', () => {
 const U = (() => {
   const container: Box = box(0, 0, 1, 1)
   const origViewBox: Box = box(0, 0, 1, 1)
-  const config = configLayout(16, container, origViewBox)
-  const layout = expandLayout1(makeLayout(config))
+  const config = configCoord(16, container, origViewBox)
+  const layout = expandLayoutSquare(makeLayout(config))
   const cursor = boxCenter(container)
   return {
     container,
