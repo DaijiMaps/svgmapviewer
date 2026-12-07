@@ -11,7 +11,7 @@ import type { LayoutCoord } from './layout-types'
 export const MINIMAP_SCALE = 0.25
 const ZOOM_EPS = 1.001
 
-export const layoutMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
+export const baseMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
   new DOMMatrixReadOnly()
 )
 
@@ -21,7 +21,7 @@ export function matrixToString4(m: DOMMatrixReadOnly): string {
   return `matrix(${trunc4(m.a)}, ${trunc4(m.b)}, ${trunc4(m.c)}, ${trunc4(m.d)}, ${trunc2(m.e)}, ${trunc2(m.f)})`
 }
 
-function scaleMiniMapMatrix(
+function scaleTranslation(
   m: DOMMatrixReadOnly,
   scale: number
 ): DOMMatrixReadOnly {
@@ -52,12 +52,14 @@ function zoomMatrix({ p, s }: Readonly<ZoomSync>): DOMMatrixReadOnly {
     .translate(-p.x, -p.y)
 }
 
-const zoomToScale = (zoomSync: Readonly<null | ZoomSync>) =>
+const zoomToScale = (zoomSync: Readonly<null | ZoomSync>): number =>
   zoomSync !== null && zoomSync.s > 0 && Number.isFinite(zoomSync.s)
     ? zoomSync.s
     : 1
 
-const zoomToMatrix = (zoomSync: Readonly<null | ZoomSync>) =>
+const zoomToMatrix = (
+  zoomSync: Readonly<null | ZoomSync>
+): DOMMatrixReadOnly =>
   zoomSync !== null && zoomSync.s > 0 && Number.isFinite(zoomSync.s)
     ? zoomMatrix(zoomSync)
     : matrix()
@@ -87,13 +89,19 @@ export function isMiniMapZoomed(
   return isValidZoom(base, live)
 }
 
-export function calcBaseMatrix(
+export function calcBaseMatrixCached(
   origLayout: Readonly<null | LayoutCoord>,
   layout: Readonly<LayoutCoord>
 ): DOMMatrixReadOnly {
-  if (origLayout === null) {
-    return layoutMatrixAtom.get() // use cache
-  }
+  return origLayout === null
+    ? baseMatrixAtom.get() // use cache
+    : calcBaseMatrix(origLayout, layout)
+}
+
+export function calcBaseMatrix(
+  origLayout: Readonly<LayoutCoord>,
+  layout: Readonly<LayoutCoord>
+): DOMMatrixReadOnly {
   if (!isValidLayout(origLayout) || !isValidLayout(layout)) {
     return matrix()
   }
@@ -107,7 +115,7 @@ function calcScrollMatrix(
   layout: Readonly<LayoutCoord>,
   domScroll: Readonly<null | VecVec> = null
 ): DOMMatrixReadOnly {
-  const t = calcBaseMatrix(origLayout, layout)
+  const t = calcBaseMatrixCached(origLayout, layout)
   const d = scrollToMatrix(layout.scroll, domScroll)
   return t.multiply(d)
 }
@@ -121,7 +129,7 @@ export function calcMiniMapMatrix(
 ): DOMMatrixReadOnly {
   const base = calcScrollMatrix(origLayout, layout, domScroll)
   const live = base.multiply(zoomToMatrix(zoomSync))
-  return scaleMiniMapMatrix(live, scale)
+  return scaleTranslation(live, scale)
 }
 
 export function calcMiniMapAnimMatrices(
@@ -135,7 +143,7 @@ export function calcMiniMapAnimMatrices(
   const t = animationMatrix(animation)
   const mq = mp.multiply(t.inverse())
   return {
-    p: scaleMiniMapMatrix(mp, scale),
-    q: scaleMiniMapMatrix(mq, scale),
+    p: scaleTranslation(mp, scale),
+    q: scaleTranslation(mq, scale),
   }
 }

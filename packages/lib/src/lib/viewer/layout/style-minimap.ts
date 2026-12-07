@@ -20,15 +20,15 @@ import { currentScrollAtom } from '../scroll/scroll'
 import { layoutAtom, origLayoutAtom } from './layout'
 import type { LayoutCoord } from './layout-types'
 import {
-  calcBaseMatrix,
   calcMiniMapAnimMatrices,
   calcMiniMapMatrix,
   getLayoutZoom,
   isMiniMapZoomed,
   isValidZoom,
-  layoutMatrixAtom,
+  baseMatrixAtom,
   matrixToString4,
   MINIMAP_SCALE,
+  calcBaseMatrixCached,
 } from './minimap'
 
 const miniMapRefs: Map<string, HTMLElement> = new Map()
@@ -183,8 +183,8 @@ export function minimapCbsStart(): void {
     )
     layoutAtom.subscribe((layout: Readonly<LayoutCoord>) => {
       const origLayout = origLayoutAtom.get()
-      const t = calcBaseMatrix(origLayout, layout)
-      layoutMatrixAtom.set(t)
+      const t = calcBaseMatrixCached(origLayout, layout)
+      baseMatrixAtom.set(t)
     })
   })
 }
