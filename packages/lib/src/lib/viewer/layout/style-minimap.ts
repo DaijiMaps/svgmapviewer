@@ -139,9 +139,9 @@ export function updateMiniMapZoomStart(
     p('--minimap-matrix', qstr)
     tag(e, 'zooming', true)
   })
-  const currZoom = getLayoutZoom(origLayout, layout)
-  const targetZoom = getLayoutZoom(origLayout, targetLayout)
-  const v = isValidZoom(currZoom, targetZoom)
+  const zp = getLayoutZoom(origLayout, layout)
+  const zq = getLayoutZoom(origLayout, targetLayout)
+  const v = isValidZoom(zp, zq)
   applyMiniMapVisibility(v)
 }
 

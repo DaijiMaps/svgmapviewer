@@ -24,7 +24,7 @@ import {
   configCoord,
   emptyLayoutCoord,
   fromSvgToContainer,
-  invertScrollOffset,
+  scrollToOffset,
   makeCoord,
 } from './coord'
 import {
@@ -215,7 +215,7 @@ export function recenterLayout(layout: Layout, start: Vec): Layout {
 // reflect DOM scroll value and recenter
 export function scrollLayout(layout: Layout, domscroll: Vec): Layout {
   const start: Vec = vecVec(layout.scroll.x, layout.scroll.y)
-  const stop: Vec = invertScrollOffset(domscroll)
+  const stop: Vec = scrollToOffset(domscroll)
   const move = vecSub(stop, start)
   return pipe(
     layout,

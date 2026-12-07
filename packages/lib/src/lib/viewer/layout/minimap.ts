@@ -3,7 +3,7 @@ import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { trunc2, trunc4 } from '../../utils'
 import { vecSub, type VecVec } from '../../vec/prefixed'
 import { animationMatrix } from './animation'
-import { fromSvgToContainer, invertScrollOffset } from './coord'
+import { fromSvgToContainer, scrollToOffset } from './coord'
 import type { LayoutCoord } from './layout-types'
 
 export const MINIMAP_SCALE = 0.25
@@ -72,11 +72,12 @@ function calcBaseMatrix(
   }
   const mp = fromSvgToContainer(origLayout)
   const mq = fromSvgToContainer(layout)
+  // XXX cache t
   const t = mp.multiply(mq.inverse())
   if (domScroll === null) {
     return t
   }
-  const offset = invertScrollOffset(domScroll)
+  const offset = scrollToOffset(domScroll)
   const d = vecSub(offset, layout.scroll)
   return t.translate(-d.x, -d.y)
 }

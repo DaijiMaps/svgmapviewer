@@ -127,7 +127,7 @@ export function fromSvgToContainer(
 }
 
 /** Convert between DOM scroll coordinates and layout scroll offsets (`-x`, `-y`). */
-export function invertScrollOffset({ x, y }: VecVec): VecVec {
+export function scrollToOffset({ x, y }: VecVec): VecVec {
   return vecVec(-x, -y)
 }
 

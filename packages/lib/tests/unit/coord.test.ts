@@ -11,7 +11,7 @@ import {
   emptyLayoutConfig,
   emptyLayoutCoord,
   fromSvgToContainer,
-  invertScrollOffset,
+  scrollToOffset,
   makeCoord,
 } from '../../src/lib/viewer/layout/coord'
 import {
@@ -88,11 +88,11 @@ test('matrix 2', () => {
   expect(o).toEqual(matrixObject(0.5, 0, 0, 0.5, 0, 0))
 })
 
-test('invertScrollOffset', () => {
-  expect(invertScrollOffset(vecVec(120, 340))).toEqual(vecVec(-120, -340))
-  expect(invertScrollOffset(invertScrollOffset(vecVec(120, 340)))).toEqual(
+test('scrollToOffset', () => {
+  expect(scrollToOffset(vecVec(120, 340))).toEqual(vecVec(-120, -340))
+  expect(scrollToOffset(scrollToOffset(vecVec(120, 340)))).toEqual(
     vecVec(120, 340)
   )
   // Does not leak width/height when passed a BoxBox-shaped object
-  expect(invertScrollOffset(boxBox(10, 20, 300, 400))).toEqual(vecVec(-10, -20))
+  expect(scrollToOffset(boxBox(10, 20, 300, 400))).toEqual(vecVec(-10, -20))
 })

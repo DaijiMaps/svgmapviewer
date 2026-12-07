@@ -8,7 +8,7 @@ import {
   animationRotate,
   animationZoom,
 } from '../../src/lib/viewer/layout/animation'
-import { invertScrollOffset } from '../../src/lib/viewer/layout/coord'
+import { scrollToOffset } from '../../src/lib/viewer/layout/coord'
 import {
   expandLayoutCenter,
   expandLayoutSquare,
@@ -72,7 +72,7 @@ test('calcMiniMapMatrix is identity at 1x and scales/translates accurately on zo
   expect(mapped.y).toBeCloseTo(fixed.y)
 
   // Pan right by +100px, down by +50px in DOM scroll while 2x zoomed
-  const baseDom = invertScrollOffset(zoomed.scroll)
+  const baseDom = scrollToOffset(zoomed.scroll)
   const domScroll = vec(baseDom.x + 100, baseDom.y + 50)
   const mp = calcMiniMapMatrix(origLayout, zoomed, domScroll)
   expect(mp.e - mz.e).toBeCloseTo(50 * MINIMAP_SCALE)
@@ -106,7 +106,7 @@ test('calcMiniMapAnimMatrices matches pre- and post-animation states for zoom, h
   expect(q.f).toBeCloseTo(expectedTo.f)
 
   // Pan off-center while zoomed, then Home animates back to 1x identity
-  const baseDom = invertScrollOffset(zoomed.scroll)
+  const baseDom = scrollToOffset(zoomed.scroll)
   const panned = scrollLayout(zoomed, vec(baseDom.x + 120, baseDom.y - 80))
   const animH = animationHome(panned, resetLayout(panned))
   const homeMats = calcMiniMapAnimMatrices(origLayout, panned, animH.q)
