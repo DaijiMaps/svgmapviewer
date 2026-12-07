@@ -36,10 +36,23 @@ function getContainer(): HTMLElement {
 }
 
 function blockWheel(ev: Readonly<WheelEvent>): boolean {
-  if (ev.target instanceof HTMLElement && ev.target.id === 'ui') return false
+  const e = ev.target
+  if (e instanceof HTMLDivElement && e.id === 'ui') return false
+  if (!(e instanceof HTMLDivElement)) throw new Error('unknown element!')
   if (wheeleventmaskAtom.get()) return true
   const c = getContainer()
-  if (c.clientWidth === c.scrollWidth) return true
+  const {
+    clientWidth: w,
+    clientHeight: h,
+    scrollWidth: sw,
+    scrollHeight: sh,
+  } = c
+  const { scrollLeft: l, scrollTop: t } = e
+  if (w === sw || h === sh) return true
+  if (ev.deltaX < 0 && l === 0) return true
+  if (ev.deltaX > 0 && l + w === sw) return true
+  if (ev.deltaY < 0 && t === 0) return true
+  if (ev.deltaY > 0 && t + h === sh) return true
   return false
 }
 
@@ -53,9 +66,13 @@ function blockTouchMove(ev: Readonly<TouchEvent>): boolean {
 function registerRootHandlers(e: Readonly<HTMLDivElement>): void {
   // XXX consume all wheel events
   // XXX to prevent Safari's horizontal scroll "history navigation"
-  e.addEventListener('wheel', function (ev) {
-    if (blockWheel(ev)) ev.preventDefault()
-  })
+  e.addEventListener(
+    'wheel',
+    function (ev) {
+      if (blockWheel(ev)) ev.preventDefault()
+    },
+    { passive: false }
+  )
   // XXX consume all contextmenu events
   e.addEventListener('contextmenu', function (ev) {
     ev.preventDefault()
