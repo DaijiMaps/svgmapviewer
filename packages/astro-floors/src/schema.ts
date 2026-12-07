@@ -78,11 +78,18 @@ export const mapCoordSchema = z.object({
   direct: z.boolean().optional(),
 })
 
+export const miniMapSchema = z.object({
+  areaPath: z.string().optional(),
+  scale: z.number().optional(),
+})
+
 export const uiConfigSchema = z.object({
   showGuides: z.boolean(),
   showRecenter: z.boolean().optional(),
   showRotate: z.boolean().optional(),
   fastZoom: z.boolean().optional(),
+  showMiniMap: z.boolean().optional(),
+  miniMap: miniMapSchema.optional(),
 })
 
 export const quizConfigSchema = z.discriminatedUnion('type', [

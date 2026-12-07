@@ -313,6 +313,21 @@
         },
         "fastZoom": {
           "type": "boolean"
+        },
+        "showMiniMap": {
+          "type": "boolean"
+        },
+        "miniMap": {
+          "type": "object",
+          "properties": {
+            "areaPath": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": ["showGuides"],
