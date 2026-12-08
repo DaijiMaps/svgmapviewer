@@ -1,20 +1,21 @@
-import { assign, createActor, emit, setup } from 'xstate'
+import { createAtom, type Atom } from '@xstate/store'
+import { createActor, emit, setup } from 'xstate'
 
 import type { Cb } from './cb'
 
 type Events = { readonly type: 'TICK' }
 type Emitted = { readonly type: 'EXPIRE' }
-type Context = { readonly ticked: boolean }
+
+const tickedAtom: Atom<boolean> = createAtom(false)
 
 const expireMachine = setup({
   types: {
     events: {} as Events,
     emitted: {} as Emitted,
-    context: {} as Context,
   },
   actions: {
-    clear: assign({ ticked: false }),
-    set: assign({ ticked: true }),
+    clear: () => tickedAtom.get() && tickedAtom.set(false),
+    set: () => tickedAtom.get() || tickedAtom.set(true),
     expire: emit({ type: 'EXPIRE' }),
   },
   delays: {
@@ -22,7 +23,6 @@ const expireMachine = setup({
   },
 }).createMachine({
   id: 'expire1',
-  context: { ticked: false },
   initial: 'Idle',
   states: {
     Idle: {
@@ -34,8 +34,8 @@ const expireMachine = setup({
       after: { DURATION: { actions: ['expire', 'clear'], target: 'Idle' } },
       on: {
         TICK: {
-          guard: ({ context }) => !context.ticked,
-          actions: { type: 'set', params: ({ event }) => event },
+          guard: () => !tickedAtom.get(),
+          actions: { type: 'set' },
           target: 'Active',
         },
       },
@@ -44,7 +44,7 @@ const expireMachine = setup({
       after: { DURATION: { target: 'Expired' } },
       on: {
         TICK: {
-          actions: { type: 'set', params: ({ event }) => event },
+          actions: { type: 'set' },
           target: 'Restarting',
         },
       },
