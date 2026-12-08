@@ -47,7 +47,32 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
       onTouchCancel={(ev) => touchSendTouchCancel(copyTouchEvent(ev))}
       onClick={sendClick}
       onContextMenu={sendContextMenu}
-      onScroll={sendScroll}
+      onScroll={(ev) => {
+        const scrollLeft = ref.current?.scrollLeft
+        const scrollTop = ref.current?.scrollTop
+        const scrollWidth = ref.current?.scrollWidth
+        const scrollHeight = ref.current?.scrollHeight
+        const clientWidth = ref.current?.clientWidth
+        const clientHeight = ref.current?.clientHeight
+        if (
+          scrollLeft === undefined ||
+          scrollTop === undefined ||
+          scrollWidth === undefined ||
+          scrollHeight === undefined ||
+          clientWidth === undefined ||
+          clientHeight === undefined
+        )
+          return
+        sendScroll({
+          ...ev,
+          scrollLeft,
+          scrollTop,
+          scrollWidth,
+          scrollHeight,
+          clientWidth,
+          clientHeight,
+        })
+      }}
       onAnimationEnd={(ev) => {
         sendAnimationEnd(ev)
         notifyStyle.animationEnd()

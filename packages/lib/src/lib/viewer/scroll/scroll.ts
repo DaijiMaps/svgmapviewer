@@ -146,18 +146,16 @@ export function syncScroll1(e: HTMLDivElement, b: BoxBox): boolean {
 export const currentScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
 
 export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
-  const e = ev.currentTarget
-  if (e === null || !(e instanceof HTMLElement)) return
   const s = {
     scroll: {
-      x: e.scrollLeft,
-      y: e.scrollTop,
-      width: e.scrollWidth,
-      height: e.scrollHeight,
+      x: ev.scrollLeft,
+      y: ev.scrollTop,
+      width: ev.scrollWidth,
+      height: ev.scrollHeight,
     },
     client: {
-      width: e.clientWidth,
-      height: e.clientHeight,
+      width: ev.clientWidth,
+      height: ev.clientHeight,
     },
     timeStamp: ev.timeStamp,
   }

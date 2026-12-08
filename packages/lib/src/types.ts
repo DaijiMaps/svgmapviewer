@@ -30,9 +30,17 @@ interface UiEvBase<E = EventTarget | null> {
   readonly preventDefault: () => void
 }
 
-export type UiEvScroll = UiEvBase
 export type UiEvWheel = UiEvBase
 export type UiEvAnimationEnd = UiEvBase
+
+export interface UiEvScroll extends UiEvBase {
+  readonly scrollLeft: number
+  readonly scrollTop: number
+  readonly scrollWidth: number
+  readonly scrollHeight: number
+  readonly clientWidth: number
+  readonly clientHeight: number
+}
 
 export type UiEvTouchPoint = Vec & {
   readonly id: number
