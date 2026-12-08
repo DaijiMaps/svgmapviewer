@@ -33,7 +33,8 @@ interface UiEvBase<E = EventTarget | null> {
 export type UiEvWheel = UiEvBase
 export type UiEvAnimationEnd = UiEvBase
 
-export interface UiEvScroll extends UiEvBase {
+export interface UiEvScroll {
+  readonly timeStamp: number
   readonly scrollLeft: number
   readonly scrollTop: number
   readonly scrollWidth: number
@@ -66,12 +67,6 @@ export type Z = -1 | 1
 export type Dir = -1 | 0 | 1
 
 export type Scroll = null | BoxBox
-
-export interface CurrentScroll {
-  readonly scroll: BoxBox
-  readonly client: Size
-  readonly timeStamp: number
-}
 
 export interface HV {
   readonly h: Dir // -1 | 0 | 1 = left, none, right

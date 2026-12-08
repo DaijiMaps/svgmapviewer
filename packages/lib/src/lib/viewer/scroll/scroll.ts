@@ -5,73 +5,9 @@
 /* eslint-disable functional/no-conditional-statements */
 import { createAtom, type Atom } from '@xstate/store'
 
-import { type CurrentScroll, type UiEvScroll } from '../../../types'
+import { type UiEvScroll } from '../../../types'
 import { type BoxBox } from '../../box/prefixed'
-import { tag } from '../../style/tag'
 import { scrollToOffset } from '../layout/coord'
-
-const SCROLL_TIMEOUT = 200
-
-const busies: Map<string, number> = new Map()
-const locks: Set<string> = new Set()
-
-export const scrollLockRefs: Map<string, HTMLElement | SVGElement> = new Map()
-
-export function busyScroll(): void {
-  const prevId = busies.get('S')
-  if (prevId) clearTimeout(prevId)
-  const id = setTimeout(() => {
-    busies.delete('S')
-    Array.from(scrollLockRefs, ([, e]) => tag(e, 'locked', false))
-  }, SCROLL_TIMEOUT)
-  busies.set('S', id)
-  Array.from(scrollLockRefs, ([, e]) => tag(e, 'locked', true))
-}
-
-export function unbusyScroll(): void {}
-
-export function isBusyScroll(): boolean {
-  return busies.has('S')
-}
-
-export function lockScroll(): boolean {
-  if (busies.has('S')) return false
-  //stopScroll()
-  locks.add('S')
-  return true
-}
-
-export function unlockScroll(): boolean {
-  if (!locks.has('S')) return false
-  locks.delete('S')
-  return true
-}
-
-export function isLockedScroll(): boolean {
-  return locks.has('S')
-}
-
-/*
-export function stopScroll(e: Readonly<HTMLElement>): void {
-  const x = e.scrollLeft
-  const y = e.scrollTop
-  e.style.position = 'fixed'
-  e.style.left = `-${x}px`
-  e.style.top = `-${y}px`
-  e.style.width = '100%'
-}
-*/
-
-/*
-export function stopScroll(e: Readonly<HTMLElement>): void {
-  const x = e.scrollLeft
-  const y = e.scrollTop
-  e.style.position = 'fixed'
-  e.style.left = `-${x}px`
-  e.style.top = `-${y}px`
-  e.style.width = '100%'
-}
-*/
 
 // XXX make this async
 // XXX call this from scroll-xstate as invoke (Promise)
@@ -143,25 +79,12 @@ export function syncScroll1(e: HTMLDivElement, b: BoxBox): boolean {
 
 ////
 
-export const currentScrollAtom: Atom<null | CurrentScroll> = createAtom(null)
+export const currentScrollAtom: Atom<null | UiEvScroll> = createAtom(null)
 
 export function setCurrentScroll(ev: Readonly<UiEvScroll>): void {
-  const s = {
-    scroll: {
-      x: ev.scrollLeft,
-      y: ev.scrollTop,
-      width: ev.scrollWidth,
-      height: ev.scrollHeight,
-    },
-    client: {
-      width: ev.clientWidth,
-      height: ev.clientHeight,
-    },
-    timeStamp: ev.timeStamp,
-  }
-  currentScrollAtom.set(s)
+  currentScrollAtom.set(ev)
 }
 
-export function getCurrentScroll(): null | CurrentScroll {
+export function getCurrentScroll(): null | UiEvScroll {
   return currentScrollAtom.get()
 }

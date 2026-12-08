@@ -7,8 +7,8 @@ import { type RefObject } from 'react'
 
 import type {
   AnimationMatrix,
-  CurrentScroll,
   SvgMapViewerConfig,
+  UiEvScroll,
   ZoomSync,
 } from '../../../types'
 import { globalCbs } from '../../event/event-global'
@@ -97,13 +97,8 @@ export function updateMiniMapLayout(layout: Readonly<LayoutCoord>): void {
   applyMiniMapMatrix(m)
 }
 
-function updateMiniMapScroll(
-  currentScroll: Readonly<null | CurrentScroll>
-): void {
-  const domScroll =
-    currentScroll === null
-      ? null
-      : vecVec(currentScroll.scroll.x, currentScroll.scroll.y)
+function updateMiniMapScroll(scr: Readonly<null | UiEvScroll>): void {
+  const domScroll = scr === null ? null : vecVec(scr.scrollLeft, scr.scrollTop)
   domScrollAtom.set(domScroll)
   const layout = layoutAtom.get()
   const m = calcMiniMapMatrix(

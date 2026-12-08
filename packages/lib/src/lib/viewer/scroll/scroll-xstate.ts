@@ -4,6 +4,7 @@ import { assign, createActor, emit, fromPromise, setup } from 'xstate'
 import { type BoxBox } from '../../box/prefixed'
 import { notifyScroll, scrollCbs } from '../../event/event-scroll'
 import { makeExpire, type Expire } from '../../expire-xstate'
+import { tag } from '../../style/tag'
 import { setCurrentScroll } from './scroll'
 import {
   type ScrollContext,
@@ -128,11 +129,20 @@ scrollActor.on('SCROLL.SYNCSYNC.DONE', ({ scroll }) =>
   notifyScroll.syncSyncDone(scroll)
 )
 
-const expire: Expire = makeExpire(500, notifyScroll.eventExpire)
+const expire: Expire = makeExpire(
+  200,
+  notifyScroll.eventExpire,
+  notifyScroll.busy
+)
+
+export const scrollLockRefs: Map<string, HTMLElement | SVGElement> = new Map()
 
 export function scrollCbsStart(): void {
   scrollCbs.eventTick.add(setCurrentScroll)
   scrollCbs.eventTick.add(expire.tick)
+  scrollCbs.busy.add((busy) =>
+    Array.from(scrollLockRefs, ([, e]) => tag(e, 'locked', busy))
+  )
   scrollCbs.get.add((): void => scrollSend({ type: 'GET' }))
   scrollCbs.sync.add((pos: Readonly<BoxBox>): void =>
     scrollSend({ type: 'SYNC', pos })

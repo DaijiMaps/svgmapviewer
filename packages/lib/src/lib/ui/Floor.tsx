@@ -8,7 +8,7 @@ import { background_white_opaque, floor_switch_duration } from '../css'
 import { useStyleRef } from '../style/ref'
 import { useFloors } from '../viewer/floors/floors-react'
 import { floorsSend } from '../viewer/floors/floors-xstate'
-import { scrollLockRefs } from '../viewer/scroll/scroll'
+import { scrollLockRefs } from '../viewer/scroll/scroll-xstate'
 
 export function Floors(): ReactNode {
   const ref = useRef(null)

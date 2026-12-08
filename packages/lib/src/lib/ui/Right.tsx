@@ -15,7 +15,7 @@ import {
 } from '../css'
 import { useShadowRoot } from '../dom'
 import { useStyleRef } from '../style/ref'
-import { scrollLockRefs } from '../viewer/scroll/scroll'
+import { scrollLockRefs } from '../viewer/scroll/scroll-xstate'
 import { Fullscreen } from './buttons/Fullscreen'
 import { Home } from './buttons/Home'
 import { Position } from './buttons/Position'

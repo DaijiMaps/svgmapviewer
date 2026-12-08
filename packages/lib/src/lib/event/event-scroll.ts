@@ -8,6 +8,7 @@ import type { ScrollCbs } from './event-scroll-types'
 export const scrollCbs: ScrollCbs = {
   eventTick: new Set(),
   eventExpire: new Set(),
+  busy: new Set(),
   get: new Set(),
   getDone: new Set(),
   sync: new Set(),
@@ -19,6 +20,7 @@ export const notifyScroll = {
   eventTick: (ev: Readonly<UiEvScroll>): void =>
     notifyCbs(scrollCbs.eventTick, ev),
   eventExpire: (): void => notifyCbs0(scrollCbs.eventExpire),
+  busy: (busy: Readonly<boolean>): void => notifyCbs(scrollCbs.busy, busy),
   get: (): void => notifyCbs0(scrollCbs.get),
   getDone: (scroll: Readonly<Scroll>): void =>
     notifyCbs(scrollCbs.getDone, scroll),

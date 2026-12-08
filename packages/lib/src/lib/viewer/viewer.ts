@@ -61,7 +61,7 @@ export function resetScroll(context: Readonly<ViewerContext>): ViewerContext {
   const layout =
     c == null
       ? context.layout
-      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
+      : scrollLayout(context.layout, vecVec(c.scrollLeft, c.scrollTop))
   return {
     ...context,
     layout,
@@ -226,7 +226,7 @@ export function searchStart(context: Readonly<ViewerContext>): ViewerEmitted {
   const l =
     c === null
       ? context.layout
-      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
+      : scrollLayout(context.layout, vecVec(c.scrollLeft, c.scrollTop))
   const m = fromSvgToContainer(l).inverse()
   // container -> svg
   const psvg = m.transformPoint(context.cursor)
@@ -243,7 +243,7 @@ export function searchEnd(
   const layout =
     c === null
       ? context.layout
-      : scrollLayout(context.layout, vecVec(c.scroll.x, c.scroll.y))
+      : scrollLayout(context.layout, vecVec(c.scrollLeft, c.scrollTop))
   return {
     type: 'SEARCH.END.DONE',
     res: res === null ? null : { ...res, layout },

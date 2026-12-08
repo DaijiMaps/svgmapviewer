@@ -3,8 +3,8 @@ import { assign, createActor, raise, setup } from 'xstate'
 
 import { getConfig } from '../../config'
 import {
-  type CurrentScroll,
   type ResizeInfo,
+  type UiEvScroll,
   type ZoomInfo,
   type ZoomSync,
 } from '../../types'
@@ -55,18 +55,21 @@ const styleMachine = setup({
       distanceRadius: ({ context: { layout } }) => findRadius(layout),
     }),
     updateScroll: assign({
-      geoPoint: ({ context }, { scroll, client }: CurrentScroll) => {
+      geoPoint: ({ context }, s: UiEvScroll) => {
         const m = context.geoMatrix
         const p = {
-          x: scroll.x + client.width / 2,
-          y: scroll.y + client.height / 2,
+          x: s.scrollLeft + s.clientWidth / 2,
+          y: s.scrollTop + s.clientHeight / 2,
         }
         return m.transformPoint(p)
       },
-      geoRange: ({ context }, { scroll, client }: CurrentScroll) => {
+      geoRange: ({ context }, scr: UiEvScroll) => {
         const m = context.geoMatrix
-        const s = { x: scroll.x, y: scroll.y }
-        const e = { x: scroll.x + client.width, y: scroll.y + client.height }
+        const s = { x: scr.scrollLeft, y: scr.scrollTop }
+        const e = {
+          x: scr.scrollLeft + scr.clientWidth,
+          y: scr.scrollTop + scr.clientHeight,
+        }
         const start = m.transformPoint(s)
         const end = m.transformPoint(e)
         return {

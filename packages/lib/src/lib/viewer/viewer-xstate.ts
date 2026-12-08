@@ -23,7 +23,6 @@ import { notifyUi, uiCbs } from '../event/event-ui'
 import { animationDone, calcAnimation, setZooming } from './layout/animation'
 import type { AnimationReq } from './layout/animation-types'
 import { emptyLayout } from './layout/layout'
-import { lockScroll, unlockScroll } from './scroll/scroll'
 import {
   clearAnimation,
   emitGetScroll,
@@ -145,7 +144,6 @@ const viewerMachine = setup({
 
     enterZooming: () => setZooming(true),
     exitZooming: () => setZooming(false),
-    unlockScroll: () => unlockScroll(),
   },
 }).createMachine({
   id: 'viewer',
@@ -223,13 +221,11 @@ const viewerMachine = setup({
           target: 'Resizing',
         },
         SEARCH: {
-          guard: () => lockScroll(),
           actions: { type: 'prepareSearch', params: ({ event }) => event },
           target: 'Searching',
         },
         SWITCH: {
           // switch only when viewer is idle!
-          guard: () => lockScroll(),
           actions: {
             type: 'emitSwitch',
             params: ({ event }) => event,
@@ -237,7 +233,6 @@ const viewerMachine = setup({
           target: 'Switching',
         },
         RECENTER: {
-          guard: () => lockScroll(),
           target: 'Recentering',
         },
         SCROLL: {
@@ -249,7 +244,6 @@ const viewerMachine = setup({
           target: 'Touching',
         },
         ZOOM: {
-          guard: () => lockScroll(),
           actions: {
             type: 'prepareZoom',
             params: ({ event }) => event,
@@ -257,12 +251,10 @@ const viewerMachine = setup({
           target: 'Zooming',
         },
         HOME: {
-          guard: () => lockScroll(),
           actions: 'prepareHome',
           target: 'Zooming',
         },
         ROTATE: {
-          guard: () => lockScroll(),
           actions: 'prepareRotate',
           target: 'Zooming',
         },
@@ -405,7 +397,6 @@ const viewerMachine = setup({
         Main: {
           on: {
             ZOOM: {
-              guard: () => lockScroll(),
               actions: {
                 type: 'prepareZoom',
                 params: ({ event }) => event,
@@ -477,7 +468,7 @@ const viewerMachine = setup({
       initial: 'Stopping',
       onDone: 'Idle',
       entry: 'enterZooming',
-      exit: ['exitZooming', 'unlockScroll'],
+      exit: ['exitZooming'],
       states: {
         // XXX
         // XXX stop scroll before really start zooming

@@ -64,7 +64,7 @@ export function Container(props: Readonly<PropsWithChildren>): ReactNode {
         )
           return
         sendScroll({
-          ...ev,
+          timeStamp: ev.timeStamp,
           scrollLeft,
           scrollTop,
           scrollWidth,

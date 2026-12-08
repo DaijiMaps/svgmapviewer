@@ -1,8 +1,4 @@
-import {
-  type AnimationMatrix,
-  type CurrentScroll,
-  type Range,
-} from '../../types'
+import { type AnimationMatrix, type Range, type UiEvScroll } from '../../types'
 import { type DistanceRadius } from '../distance-types'
 import { type VecVec } from '../vec/prefixed'
 import { type Layout, type LayoutCoord } from '../viewer/layout/layout'
@@ -13,7 +9,7 @@ export type LayoutEvent = {
   rendered: boolean
 }
 export type ZoomEvent = { type: 'STYLE.ZOOM'; zoom: number }
-export type ScrollEvent = { type: 'STYLE.SCROLL'; currentScroll: CurrentScroll } // p == pscroll
+export type ScrollEvent = { type: 'STYLE.SCROLL'; currentScroll: UiEvScroll } // p == pscroll
 export type AnimationEvent = {
   type: 'STYLE.ANIMATION'
   animation: null | AnimationMatrix

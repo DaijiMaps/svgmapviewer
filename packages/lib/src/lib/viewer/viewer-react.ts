@@ -1,6 +1,5 @@
 import type { UiEvAnimationEnd, UiEvMouse, UiEvScroll } from '../../types'
 import { notifyScroll } from '../event/event-scroll'
-import { busyScroll } from './scroll/scroll'
 import { touchLockAtom } from './touch/touch-xstate'
 import { viewerModeAtom } from './viewer-mode'
 import {
@@ -21,7 +20,6 @@ export function sendClick(ev: Readonly<UiEvMouse>): void {
 }
 export function sendScroll(ev: Readonly<UiEvScroll>): void {
   if (ev === null) return
-  busyScroll()
   notifyScroll.eventTick(ev)
 }
 export function sendAnimationEnd(ev: Readonly<UiEvAnimationEnd>): void {
