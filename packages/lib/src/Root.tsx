@@ -11,6 +11,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { keyboardSend } from './lib/viewer/input/keyboard-xstate'
 import { touchingAtom } from './lib/viewer/touch/touch-xstate'
+import { viewerModeAtom } from './lib/viewer/viewer-mode'
 import { wheeleventmaskAtom } from './lib/viewer/viewer-xstate'
 import { type SvgMapViewerConfig } from './types'
 
@@ -40,6 +41,7 @@ function blockWheel(ev: Readonly<WheelEvent>): boolean {
   if (e instanceof HTMLDivElement && e.closest('#ui')) return false
   if (!(e instanceof HTMLDivElement)) throw new Error('unknown element!')
   if (wheeleventmaskAtom.get()) return true
+  if (viewerModeAtom.get() !== 'panning') return false
   const c = getContainer()
   const {
     clientWidth: w,
