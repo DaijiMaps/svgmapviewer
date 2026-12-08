@@ -5,7 +5,6 @@
 import { createAtom, type Atom } from '@xstate/store'
 import { type RefObject } from 'react'
 
-import { configAtom } from '../../../config'
 import type {
   AnimationMatrix,
   CurrentScroll,
@@ -178,9 +177,7 @@ export function minimapCbsStart(): void {
     if (!(cfg?.uiConfig?.showMiniMap ?? false)) return
     currentScrollAtom.subscribe(updateMiniMapScroll)
     domScrollAtom.subscribe(syncCurrentMiniMap)
-    configAtom.subscribe((cfg) =>
-      miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
-    )
+    miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
     layoutAtom.subscribe((layout: Readonly<LayoutCoord>) => {
       const origLayout = origLayoutAtom.get()
       const t = calcBaseMatrixCached(origLayout, layout)

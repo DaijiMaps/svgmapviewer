@@ -108,21 +108,22 @@ const style = `
   ${pointer_events_none}
 }
 .minimap-black {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.25);
 }
 path.background {
   fill: rgba(0, 0, 0, 0.1);
 }
 path.area {
   stroke: none;
-  fill: rgba(255, 255, 255, 0.5);
+  fill: rgba(255, 255, 255, 0.75);
 }
 .minimap-frame {
   box-sizing: border-box;
   background-color: rgba(255, 0, 0, 0.1);
   border: 2px solid rgba(255, 0, 0, 0.9);
   transform-origin: 0 0;
-  transform: var(--minimap-matrix);
+  transform: var(--minimap-matrix) translate3d(0, 0, 0);
+  will-change: transform;
 }
 .minimap-frame.zooming {
   will-change: transform;
