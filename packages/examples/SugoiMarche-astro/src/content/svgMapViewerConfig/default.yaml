@@ -18,3 +18,7 @@ uiConfig:
   showRecenter: false
   showRotate: false
   fastZoom: true
+  showMiniMap: true
+  miniMap:
+    areaPath: M 105 345 30 270 20 225 165 210 190 145 170 95 130 50 170 10 260 30 340 80 365 155 370 265 330 335 215 380 Z
+    scale: 0.4
