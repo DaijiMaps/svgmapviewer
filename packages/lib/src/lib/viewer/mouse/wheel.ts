@@ -58,7 +58,7 @@ export function handleWheelZoom(
 ): void {
   if (!ev.ctrlKey) return
   if (ev.deltaX !== 0) {
-    floorsSend({ type: ev.deltaX > 0 ? 'LEVEL.DOWN' : 'LEVEL.UP' })
+    floorsSend({ type: ev.deltaX < 0 ? 'LEVEL.DOWN' : 'LEVEL.UP' })
     ev.preventDefault()
   }
   if (ev.deltaY !== 0) {

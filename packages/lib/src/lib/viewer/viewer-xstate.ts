@@ -225,7 +225,6 @@ const viewerMachine = setup({
           target: 'Searching',
         },
         SWITCH: {
-          // switch only when viewer is idle!
           actions: {
             type: 'emitSwitch',
             params: ({ event }) => event,
@@ -409,6 +408,13 @@ const viewerMachine = setup({
                 params: ({ event }) => event.zoomSync,
               },
             },
+            SWITCH: {
+              actions: {
+                type: 'emitSwitch',
+                params: ({ event }) => event,
+              },
+              target: 'Switching',
+            },
             'TOUCH.END': [
               {
                 guard: ({ event }) => event.zoomSync !== null,
@@ -422,6 +428,23 @@ const viewerMachine = setup({
                 target: '#Idle',
               },
             ],
+          },
+        },
+        Switching: {
+          initial: 'Animating',
+          onDone: 'Main',
+          states: {
+            Animating: {
+              on: {
+                'SWITCH.DONE': {
+                  actions: 'emitSwitchDone',
+                  target: 'Done',
+                },
+              },
+            },
+            Done: {
+              type: 'final',
+            },
           },
         },
       },
