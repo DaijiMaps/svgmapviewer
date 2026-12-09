@@ -92,7 +92,7 @@ export function updateCoordRefs(pgeo: VecVec): void {
   const ns = pgeo.y > 0 ? 'N' : 'S'
   const lon = `${ew} ${trunc7(Math.abs(pgeo.x))}`
   const lat = `${ns} ${trunc7(Math.abs(pgeo.y))}`
-  Array.from(coordRefs, ([name, e]) => {
+  coordRefs.forEach((e, name) => {
     if (name === 'lon') e.textContent = lon
     if (name === 'lat') e.textContent = lat
   })
@@ -284,7 +284,7 @@ export function updateDistanceRefs({
   svg,
   client,
 }: Readonly<DistanceRadius>): void {
-  Array.from(distanceRefs, ([, e]) => {
+  distanceRefs.forEach((e) => {
     // 1. update <p></p>
     Array.from(e.children, (child) => {
       const ss = child.getAttribute('data-idx')

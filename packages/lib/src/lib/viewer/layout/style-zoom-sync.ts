@@ -19,7 +19,7 @@ export function updateZoomSyncStyleRefs(
   o: null | VecVec,
   zoom: null | number
 ): void {
-  Array.from(zoomSyncStyleRefs, ([, e]) => {
+  zoomSyncStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--zoom-sync-origin`, o === null ? null : `${o.x}px ${o.y}px`)
     p(`--zoom-sync-transform`, zoom === null ? null : `scale(${zoom})`)

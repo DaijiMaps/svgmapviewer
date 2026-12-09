@@ -141,7 +141,7 @@ export function scrollCbsStart(): void {
   scrollCbs.eventTick.add(setCurrentScroll)
   scrollCbs.eventTick.add(expire.tick)
   scrollCbs.busy.add((busy) =>
-    Array.from(scrollLockRefs, ([, e]) => tag(e, 'locked', busy))
+    scrollLockRefs.forEach((e) => tag(e, 'locked', busy))
   )
   scrollCbs.get.add((): void => scrollSend({ type: 'GET' }))
   scrollCbs.sync.add((pos: Readonly<BoxBox>): void =>

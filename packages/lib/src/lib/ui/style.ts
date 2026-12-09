@@ -40,7 +40,7 @@ function updateCommonStyleRefs(
   refMap: Readonly<Map<string, HTMLDivElement>>,
   { open, animating }: OpenClose
 ): void {
-  Array.from(refMap, ([, e]) => {
+  refMap.forEach((e) => {
     tag2(e, 'opened', 'closed', open)
     tag(e, 'animating', animating)
   })
@@ -62,7 +62,7 @@ export function updateBalloonStyleRefs(
   oc: OpenClose
 ): void {
   const param = calcBalloonStyleParams(_p, _hv, _size, _leg, oc)
-  Array.from(balloonStyleRefs, ([, e]) => {
+  balloonStyleRefs.forEach((e) => {
     updateBalloonStyle(e, param)
   })
 }
@@ -91,13 +91,13 @@ export function updateBalloonPathStyleRefs({
   bg,
   fg,
 }: Readonly<BalloonPaths>): void {
-  Array.from(balloonSvgStyleRefs, ([, e]) => {
+  balloonSvgStyleRefs.forEach((e) => {
     e.setAttribute('viewBox', boxToViewBox2(viewBox))
     e.setAttribute('width', `${width}`)
     e.setAttribute('height', `${height}`)
   })
-  Array.from(balloonBgPathStyleRefs, ([, e]) => e.setAttribute('d', bg))
-  Array.from(balloonFgPathStyleRefs, ([, e]) => e.setAttribute('d', fg))
+  balloonBgPathStyleRefs.forEach((e) => e.setAttribute('d', bg))
+  balloonFgPathStyleRefs.forEach((e) => e.setAttribute('d', fg))
 }
 
 ////
@@ -116,7 +116,7 @@ export function updateDetailScrollStyleRefs({
   animating,
 }: OpenClose): void {
   if (open || animating) return
-  Array.from(detailScrollStyleRefs, ([, e]) => {
+  detailScrollStyleRefs.forEach((e) => {
     e.scroll(0, 0)
   })
 }

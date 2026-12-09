@@ -74,7 +74,7 @@ export function updateZoomStyleRefs(
   const transformOriginStyle = animation !== null ? o : null
   const animationStyle =
     ra !== null ? rotateAnimation : za !== null ? zoomAnimation : null
-  Array.from(zoomStyleRefs, ([, e]) => {
+  zoomStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     //tag(e, 'zooming', animation !== null)
     //if (rotating) tag(e, 'rotating', animation !== null)
@@ -96,14 +96,14 @@ export function updateZoomStyleRefs(
     p(`transform-origin`, transformOriginStyle)
     p(`animation`, animationStyle)
   })
-  Array.from(zoomSStyleRefs, ([, e]) => {
+  zoomSStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--zoom-s`, animation === null ? null : animation.to.a.toString())
     p(`--zoom-s-symbols`, animation === null ? null : animation.to.a.toString())
     tag(e, 'zooming', animation !== null)
     if (rotating) tag(e, 'rotating', animation !== null)
   })
-  Array.from(zoomCondStyleRefs, ([, e]) => {
+  zoomCondStyleRefs.forEach((e) => {
     tag(e, 'zooming', animation !== null)
     if (rotating) tag(e, 'rotating', animation !== null)
   })
@@ -173,7 +173,7 @@ function tickZoomStyleRefs(t: number, cbdata?: ZoomData): void {
 
 function tickZoomZoomStyleRefs(t: number, cbdata: ZoomData): void {
   const { tx, ty, s, sinv, z, zinv, k, kinv } = getCurrentZoomValues(cbdata, t)
-  Array.from(zoomStyleRefs, ([, e]) => {
+  zoomStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--zoom-tx`, `${tx}px`)
     p(`--zoom-ty`, `${ty}px`)
@@ -188,7 +188,7 @@ function tickZoomZoomStyleRefs(t: number, cbdata: ZoomData): void {
 
 function tickZoomRotateStyleRefs(t: number, cbdata: ZoomData): void {
   const { deg, deginv } = getCurrentRotateValues(cbdata, t)
-  Array.from(zoomStyleRefs, ([, e]) => {
+  zoomStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--zoom-deg`, `${deg}deg`)
     p(`--zoom-deg-inv`, `${deginv}deg`)
@@ -200,7 +200,7 @@ function tickZoomRotateStyleRefs(t: number, cbdata: ZoomData): void {
 function tickZoomSStyleRefs(t: number, cbdata?: ZoomData): void {
   if (!cbdata) return
   const { s } = getCurrentZoomValues(cbdata, t)
-  Array.from(zoomStyleRefs, ([, e]) => {
+  zoomStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--zoom-s`, `${s}`)
     //p(`--zoom-s-symbols`, `${s}`)

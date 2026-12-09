@@ -45,17 +45,17 @@ export const miniMapFrameStrokeWidthAtom: Atom<number> = createAtom(
 ////
 
 function applyMiniMapVisibility(visible: boolean): void {
-  Array.from(miniMapRefs, ([, e]) => {
+  miniMapRefs.forEach((e) => {
     tag2(e, 'opened', 'closed', visible)
   })
 }
 
 function applyMiniMapMatrix(m: DOMMatrixReadOnly): void {
   const s = matrixToString4(m)
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     e.style.setProperty('--minimap-matrix', s)
   })
-  Array.from(miniMapFramePathRefs, ([, e]) => {
+  miniMapFramePathRefs.forEach((e) => {
     e.style.setProperty('--minimap-s', `${m.a}`)
   })
 }
@@ -144,14 +144,14 @@ export function updateMiniMapZoomStart(
   )
   const pstr = matrixToString4(p)
   const qstr = matrixToString4(q)
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     const P = e.style.setProperty.bind(e.style)
     P('--minimap-p', pstr)
     P('--minimap-q', qstr)
     P('--minimap-matrix', qstr)
     tag(e, 'zooming', true)
   })
-  Array.from(miniMapFramePathRefs, ([, e]) => {
+  miniMapFramePathRefs.forEach((e) => {
     const P = e.style.setProperty.bind(e.style)
     P('--minimap-s-p', `${p.a}`)
     P('--minimap-s-q', `${q.a}`)
@@ -164,13 +164,13 @@ export function updateMiniMapZoomStart(
 }
 
 export function updateMiniMapZoomEnd(): void {
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     const P = e.style.setProperty.bind(e.style)
     P('--minimap-p', null)
     P('--minimap-q', null)
     tag(e, 'zooming', false)
   })
-  Array.from(miniMapFramePathRefs, ([, e]) => {
+  miniMapFramePathRefs.forEach((e) => {
     const P = e.style.setProperty.bind(e.style)
     P('--minimap-s-p', null)
     P('--minimap-s-q', null)

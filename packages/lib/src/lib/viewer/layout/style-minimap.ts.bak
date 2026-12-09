@@ -124,14 +124,14 @@ export function calcMiniMapAnimMatrices(
 }
 
 function applyMiniMapVisibility(visible: boolean): void {
-  Array.from(miniMapRefs, ([, e]) => {
+  miniMapRefs.forEach((e) => {
     tag2(e, 'opened', 'closed', visible)
   })
 }
 
 function applyMiniMapMatrix(m: DOMMatrixReadOnly): void {
   const s = formatMatrix(m)
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     e.style.setProperty('--minimap-matrix', s)
   })
 }
@@ -196,7 +196,7 @@ export function updateMiniMapZoomStart(
   )
   const fromStr = formatMatrix(from)
   const toStr = formatMatrix(to)
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p('--minimap-from', fromStr)
     p('--minimap-to', toStr)
@@ -206,7 +206,7 @@ export function updateMiniMapZoomStart(
 }
 
 export function updateMiniMapZoomEnd(): void {
-  Array.from(miniMapFrameRefs, ([, e]) => {
+  miniMapFrameRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p('--minimap-from', null)
     p('--minimap-to', null)

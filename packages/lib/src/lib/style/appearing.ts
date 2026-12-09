@@ -19,7 +19,7 @@ export function updateAppearingStyleRefs(
   shown: boolean,
   appearing: boolean
 ): void {
-  Array.from(appearingStyleRefs, ([, e]) => {
+  appearingStyleRefs.forEach((e) => {
     tag(e, 'shown', shown)
     tag(e, 'appearing', appearing)
   })

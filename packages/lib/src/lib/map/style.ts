@@ -23,7 +23,7 @@ export function updateMapStyleRefs(
 ): void {
   const k = getK(zoom)
   const sz = layout.config.fontSize * layout.svgScale * getK(zoom)
-  Array.from(mapStyleRefs, ([, e]) => {
+  mapStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--map-symbol-size`, `${sz / 72}`)
     p(`--map-symbol-size-k`, `${k}`)
@@ -55,7 +55,7 @@ function getCurrentSymbolSizeValues(
 function tickMapStyleRefs(t: number, cbdata?: SymbolSizeData): void {
   if (!cbdata) return
   const symbolSize = getCurrentSymbolSizeValues(cbdata, t)
-  Array.from(mapStyleRefs, ([, e]) => {
+  mapStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--map-symbol-size`, `${symbolSize}`)
   })

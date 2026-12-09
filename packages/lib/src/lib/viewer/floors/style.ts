@@ -79,12 +79,12 @@ function switchStyle(
 }
 
 export function updateFloorRefsInit(): void {
-  Array.from(floorRefs, ([name, e]) => initStyle(e, name))
+  floorRefs.forEach((e, name) => initStyle(e, name))
 }
 
 export function updateFloorRefsLoad(fidx: number): void {
   const re = new RegExp(`^.*-${fidx}$`)
-  Array.from(floorRefs, ([name, e]) => loadStyle(e, re.test(name), name))
+  floorRefs.forEach((e, name) => loadStyle(e, re.test(name), name))
 }
 
 export function updateFloorRefsSwitch(
@@ -92,7 +92,7 @@ export function updateFloorRefsSwitch(
   prevFidx: number | null
 ): void {
   const re = new RegExp(`^.*-${fidx}$`)
-  Array.from(floorRefs, ([name, e]) => {
+  floorRefs.forEach((e, name) => {
     const idx = Number(e.dataset['idx'] ?? -1)
     if (idx === -1) return
     switchStyle(

@@ -42,7 +42,7 @@ export function updateLayoutStyleRefs(layout: Readonly<Layout>): void {
   const svgToContent = fromSvgToContent(layout)
   const svgToContainer = fromSvgToContainer(layout)
   const origSvgToContainer = fromSvgToContainer(origLayout)
-  Array.from(layoutStyleRefs, ([, e]) => {
+  layoutStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     //p(`--layout-container-width`, `${trunc2(layout.container.width)}px`)
     //p(`--layout-container-height`, `${trunc2(layout.container.height)}px`)
@@ -59,7 +59,7 @@ export function updateLayoutStyleRefs(layout: Readonly<Layout>): void {
       matrixTrunc2(origSvgToContainer).toString()
     )
   })
-  Array.from(svgStyleRefs, ([, e]) => {
+  svgStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--layout-svg-x`, `${trunc2(layout.svg.x).toString()}px`)
     p(`--layout-svg-y`, `${trunc2(layout.svg.y).toString()}px`)
@@ -69,7 +69,7 @@ export function updateLayoutStyleRefs(layout: Readonly<Layout>): void {
 }
 
 export function updateSvgScaleStyleRefs(layout: Readonly<Layout>): void {
-  Array.from(svgScaleStyleRefs, ([, e]) => {
+  svgScaleStyleRefs.forEach((e) => {
     const p = e.style.setProperty.bind(e.style)
     p(`--layout-svgscale`, `${trunc2(layout.svgScale)}`)
     p(`--layout-fontsize`, `${trunc2(layout.config.fontSize)}`)
