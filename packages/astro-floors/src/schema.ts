@@ -81,6 +81,8 @@ export const mapCoordSchema = z.object({
 export const miniMapSchema = z.object({
   areaPath: z.string().optional(),
   scale: z.number().optional(),
+  zoomEps: z.number().optional(),
+  frameStrokeWidth: z.number().optional(),
 })
 
 export const uiConfigSchema = z.object({

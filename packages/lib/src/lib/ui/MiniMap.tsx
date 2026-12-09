@@ -1,32 +1,30 @@
 import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/functional-parameters */
-import { useRef, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 
 import { useConfig } from '../../config'
-import type { SvgMapViewerConfig } from '../../types'
-import { boxToViewBox2 } from '../box/prefixed'
+import type { OsmRenderMapProps, SvgMapViewerConfig } from '../../types'
+import { boxToViewBox2, type BoxBox } from '../box/prefixed'
 import {
   pointer_events_none,
   width_100vw_height_100svh,
   Z_INDEX_GUIDES,
   ZOOM_DURATION_CONTAINER,
 } from '../css'
-//import { useShadowRoot } from '../dom'
+import { useShadowRoot } from '../dom'
+import { layoutAtom } from '../viewer/layout/layout'
 import {
+  miniMapFrameStrokeWidthAtom,
   miniMapScaleAtom,
+  useMiniMapFramePathStyleRef,
   useMiniMapFrameStyleRef,
   useMiniMapStyleRef,
 } from '../viewer/layout/style-minimap'
 
 export function MiniMap(): ReactNode {
-  //useShadowRoot('minimap', <MiniMapRoot />, 'ui')
-  //return <div id="minimap" />
-  return (
-    <div id="minimap">
-      <MiniMapRoot />
-    </div>
-  )
+  useShadowRoot('minimap', <MiniMapRoot />, 'footer')
+  return <div id="minimap" />
 }
 
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>
@@ -37,7 +35,18 @@ function MiniMapRoot(): ReactNode {
   useMiniMapStyleRef(ref, 'minimap')
 
   const cfg = useConfig()
+  const layout = useAtom(layoutAtom)
   const miniMapScale = useAtom(miniMapScaleAtom)
+  const strokeWidth = useAtom(miniMapFrameStrokeWidthAtom)
+
+  const props: Readonly<OsmRenderMapProps> = {
+    data: cfg,
+    render: cfg,
+    carto: cfg.cartoConfig,
+    floors: cfg.floorsConfig,
+    suffix: `-minimap`,
+    fixed: true,
+  }
 
   return !shown(cfg) ? (
     <></>
@@ -51,7 +60,8 @@ function MiniMapRoot(): ReactNode {
         >
           <path className="area" d={cfg?.uiConfig?.miniMap?.areaPath} />
         </svg>
-        <MiniMapFrame />
+        <div className="minimap-background">{cfg.renderMap(props)}</div>
+        <MiniMapFrame container={layout.container} strokeWidth={strokeWidth} />
       </div>
       <style>{`.minimap-box { --minimap-scale: ${miniMapScale}; `}</style>
       <style>{style}</style>
@@ -59,10 +69,41 @@ function MiniMapRoot(): ReactNode {
   )
 }
 
-function MiniMapFrame(): ReactNode {
+const rectPath = ({ x, y, width, height }: BoxBox) =>
+  `M${x},${y} h${width} v${height} h${-width} z`
+
+function MiniMapFrame({
+  container,
+  strokeWidth,
+}: Readonly<{ container: BoxBox; strokeWidth: number }>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
+  const pathRef = useRef<SVGPathElement>(null)
   useMiniMapFrameStyleRef(ref, 'minimap-frame')
-  return <div ref={ref} className="minimap-frame" />
+  useMiniMapFramePathStyleRef(pathRef, 'minimap-frame-path')
+  const clipId = useId()
+
+  return (
+    <div ref={ref} className="minimap-frame">
+      <svg width="100%" height="100%" viewBox={boxToViewBox2(container)}>
+        <defs>
+          <clipPath id={clipId}>
+            <path d={rectPath(container)} />
+          </clipPath>
+        </defs>
+        <path
+          ref={pathRef}
+          d={rectPath(container)}
+          clipPath={`url(#${clipId})`}
+          fill="none"
+          style={{
+            strokeWidth: `calc(var(--minimap-frame-path-stroke-width) / var(--minimap-s))`,
+            stroke: 'red',
+          }}
+        />
+        <style>{`path { --minimap-frame-path-stroke-width: ${strokeWidth * 2}px`}</style>
+      </svg>
+    </div>
+  )
 }
 
 const style = `
@@ -97,6 +138,7 @@ const style = `
   overflow: hidden;
   ${pointer_events_none}
 }
+.content,
 .minimap-black,
 .minimap-background,
 .minimap-frame {
@@ -110,6 +152,9 @@ const style = `
 .minimap-black {
   background-color: rgba(0, 0, 0, 0.25);
 }
+.minimap-background {
+  opacity: 0.5;
+}
 path.background {
   fill: rgba(0, 0, 0, 0.1);
 }
@@ -119,22 +164,36 @@ path.area {
 }
 .minimap-frame {
   box-sizing: border-box;
-  background-color: rgba(255, 0, 0, 0.1);
-  border: 2px solid rgba(255, 0, 0, 0.9);
   transform-origin: 0 0;
   transform: var(--minimap-matrix) translate3d(0, 0, 0);
   will-change: transform;
 }
 .minimap-frame.zooming {
   will-change: transform;
-  animation: minimap-zoom ${ZOOM_DURATION_CONTAINER}ms ease forwards;
+  animation: minimap-frame-zoom ${ZOOM_DURATION_CONTAINER}ms ease forwards;
 }
-@keyframes minimap-zoom {
+.minimap-frame > svg > path {
+  stroke: rgba(255, 0, 0, 0.9);
+  fill: none;
+}
+.minimap-frame.zooming > svg > path {
+  will-change: stroke-width;
+  animation: minimap-frame-path-zoom ${ZOOM_DURATION_CONTAINER}ms ease forwards;
+}
+@keyframes minimap-frame-zoom {
   from {
     transform: var(--minimap-p);
   }
   to {
     transform: var(--minimap-q);
+  }
+}
+@keyframes minimap-frame-path-zoom {
+  from {
+    stroke-width: calc(var(--minimap-frame-path-stroke-width) / var(--minimap-s-p));
+  }
+  to {
+    stroke-width: calc(var(--minimap-frame-path-stroke-width) / var(--minimap-s-q));
   }
 }
 `

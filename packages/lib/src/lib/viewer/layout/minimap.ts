@@ -7,9 +7,11 @@ import { vecSub, type VecVec } from '../../vec/prefixed'
 import { animationMatrix } from './animation'
 import { fromSvgToContainer, scrollToOffset } from './coord'
 import type { LayoutCoord } from './layout-types'
+import { miniMapZoomEpsAtom } from './style-minimap'
 
 export const MINIMAP_SCALE = 0.25
-const ZOOM_EPS = 1.001
+export const MINIMAP_ZOOM_EPS = 2.001
+export const MINIMAP_FRAME_STROKE_WIDTH = 10
 
 export const baseMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
   new DOMMatrixReadOnly()
@@ -33,7 +35,8 @@ function isValidLayout(l: Readonly<LayoutCoord>): boolean {
 }
 
 export function isValidZoom(zp: number, zq: number): boolean {
-  return zp > ZOOM_EPS || zq > ZOOM_EPS
+  const eps = miniMapZoomEpsAtom.get()
+  return zp > eps || zq > eps
 }
 
 export function getLayoutZoom(

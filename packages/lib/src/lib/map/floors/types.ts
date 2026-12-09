@@ -7,9 +7,11 @@ export type FloorProps = Readonly<{
   names: readonly string[]
   onAnimationEnd?: Cb
   labels?: readonly LabelText[]
+  suffix?: string
 }>
 
 export type FloorLabelsProps = Readonly<{
   fidx: number
   labels?: readonly LabelText[]
+  suffix?: string
 }>

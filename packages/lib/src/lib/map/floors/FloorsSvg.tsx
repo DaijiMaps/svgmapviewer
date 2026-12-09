@@ -11,7 +11,7 @@ import {
   type LabelText,
   type OsmRenderMapProps,
 } from '../../../types'
-import type { BoxBox } from '../../box/prefixed'
+import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
 import { usePosition } from '../../position'
 import { useLayout2 } from '../../style/style-react'
@@ -29,13 +29,18 @@ import type { FloorProps } from './types'
 export function RenderFloorsSvg({
   floors,
   data: { origViewBox, mapCoord },
+  suffix,
+  fixed,
 }: Readonly<OsmRenderMapProps>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  useLayoutStyleRef(ref, 'map-floors-svg')
+  useLayoutStyleRef(ref, `map-floors-svg${suffix ?? ''}`)
   const ctx = useFloors()
   return (
-    <div ref={ref} className="content map-floors-svg">
-      <RenderFloorsSvgSvg>
+    <div
+      ref={ref}
+      className={`content map-floors-svg${suffix ?? ''} ${fixed ? 'fixed' : ''}`}
+    >
+      <RenderFloorsSvgSvg suffix={suffix ?? ''} fixed={fixed}>
         {floors?.floors.map((floor, idx) => (
           <Fragment key={idx}>
             <RenderFloorSvg
@@ -47,6 +52,7 @@ export function RenderFloorsSvg({
               ctx={ctx}
               m={mapCoord.matrix}
               meter2svg={mapCoord.meter2svg}
+              suffix={suffix ?? ''}
             />
           </Fragment>
         ))}
@@ -61,21 +67,30 @@ svg.content-svg {
   width: var(--layout-scroll-width);
   height: var(--layout-scroll-height);
 }
+svg.content-svg.fixed {
+  width: 100%;
+  height: 100%;
+}
 ${floor_appearing_animation}
 `
 
-function RenderFloorsSvgSvg(props: Readonly<PropsWithChildren>): ReactNode {
+function RenderFloorsSvgSvg(
+  props: Readonly<PropsWithChildren<{ suffix?: string; fixed?: boolean }>>
+): ReactNode {
   const ref = useRef(null)
   const { viewBox } = useLayout2()
-  useLayoutStyleRef(ref, `floors-svg`)
+  const cfg = useConfig()
+  useLayoutStyleRef(ref, `floors-svg${props.suffix}`)
 
   // only this part is re-rendered after zoom (viewbox change)
   return (
     <svg
       ref={ref}
-      id={MAP_SVG_FLOORS}
-      className="content-svg"
-      viewBox={viewBox}
+      id={`${MAP_SVG_FLOORS}${props.suffix}`}
+      className={`content-svg ${props.fixed ? 'fixed' : ''}`}
+      viewBox={
+        !(props.fixed ?? false) ? viewBox : boxToViewBox2(cfg.origViewBox)
+      }
     >
       {props.children}
     </svg>
@@ -89,6 +104,7 @@ function RenderFloorSvg({
   labelsMap,
   m,
   meter2svg,
+  suffix,
 }: Readonly<{
   fidx: number
   idx: number
@@ -98,9 +114,10 @@ function RenderFloorSvg({
   labelsMap?: FloorsConfig['labelsMap']
   m?: DOMMatrixReadOnly
   meter2svg?: number
+  suffix?: string
 }>): ReactNode {
   const ref = useRef(null)
-  useFloorRef(ref, `svg-${idx}`)
+  useFloorRef(ref, `svg${suffix ?? ''}-${idx}`)
   return (
     <g
       ref={ref}

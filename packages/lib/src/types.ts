@@ -174,6 +174,8 @@ export interface OsmRenderMapProps {
   readonly render: Readonly<OsmRenderConfig>
   readonly carto?: Readonly<OsmCartoConfig>
   readonly floors?: Readonly<FloorsConfig>
+  readonly suffix?: Readonly<string>
+  readonly fixed?: Readonly<boolean>
 }
 
 export type OsmRenderMap = (props: Readonly<OsmRenderMapProps>) => ReactNode
@@ -241,6 +243,8 @@ export interface UiConfig {
 export interface MiniMapConfig {
   areaPath?: string
   scale?: number
+  zoomEps?: number
+  frameStrokeWidth?: number
 }
 
 // OsmDataConfig

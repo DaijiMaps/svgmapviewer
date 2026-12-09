@@ -28,12 +28,19 @@ import {
   matrixToString4,
   MINIMAP_SCALE,
   calcBaseMatrixCached,
+  MINIMAP_ZOOM_EPS,
+  MINIMAP_FRAME_STROKE_WIDTH,
 } from './minimap'
 
 const miniMapRefs: Map<string, HTMLElement> = new Map()
 const miniMapFrameRefs: Map<string, HTMLElement> = new Map()
+const miniMapFramePathRefs = new Map<string, SVGPathElement>()
 const domScrollAtom: Atom<null | VecVec> = createAtom(null)
 export const miniMapScaleAtom: Atom<number> = createAtom(MINIMAP_SCALE)
+export const miniMapZoomEpsAtom: Atom<number> = createAtom(MINIMAP_ZOOM_EPS)
+export const miniMapFrameStrokeWidthAtom: Atom<number> = createAtom(
+  MINIMAP_FRAME_STROKE_WIDTH
+)
 
 ////
 
@@ -47,6 +54,9 @@ function applyMiniMapMatrix(m: DOMMatrixReadOnly): void {
   const s = matrixToString4(m)
   Array.from(miniMapFrameRefs, ([, e]) => {
     e.style.setProperty('--minimap-matrix', s)
+  })
+  Array.from(miniMapFramePathRefs, ([, e]) => {
+    e.style.setProperty('--minimap-s', `${m.a}`)
   })
 }
 
@@ -80,6 +90,13 @@ export function useMiniMapFrameStyleRef(
   name: string
 ): void {
   useStyleRef(miniMapFrameRefs, ref, name)
+}
+
+export function useMiniMapFramePathStyleRef<E extends SVGPathElement>(
+  ref: Readonly<RefObject<E | null>>,
+  name: string
+): void {
+  useStyleRef(miniMapFramePathRefs, ref, name)
 }
 
 export function updateMiniMapLayout(layout: Readonly<LayoutCoord>): void {
@@ -128,11 +145,17 @@ export function updateMiniMapZoomStart(
   const pstr = matrixToString4(p)
   const qstr = matrixToString4(q)
   Array.from(miniMapFrameRefs, ([, e]) => {
-    const p = e.style.setProperty.bind(e.style)
-    p('--minimap-p', pstr)
-    p('--minimap-q', qstr)
-    p('--minimap-matrix', qstr)
+    const P = e.style.setProperty.bind(e.style)
+    P('--minimap-p', pstr)
+    P('--minimap-q', qstr)
+    P('--minimap-matrix', qstr)
     tag(e, 'zooming', true)
+  })
+  Array.from(miniMapFramePathRefs, ([, e]) => {
+    const P = e.style.setProperty.bind(e.style)
+    P('--minimap-s-p', `${p.a}`)
+    P('--minimap-s-q', `${q.a}`)
+    P('--minimap-s', `${q.a}`)
   })
   const zp = getLayoutZoom(origLayout, layout)
   const zq = getLayoutZoom(origLayout, targetLayout)
@@ -142,10 +165,15 @@ export function updateMiniMapZoomStart(
 
 export function updateMiniMapZoomEnd(): void {
   Array.from(miniMapFrameRefs, ([, e]) => {
-    const p = e.style.setProperty.bind(e.style)
-    p('--minimap-p', null)
-    p('--minimap-q', null)
+    const P = e.style.setProperty.bind(e.style)
+    P('--minimap-p', null)
+    P('--minimap-q', null)
     tag(e, 'zooming', false)
+  })
+  Array.from(miniMapFramePathRefs, ([, e]) => {
+    const P = e.style.setProperty.bind(e.style)
+    P('--minimap-s-p', null)
+    P('--minimap-s-q', null)
   })
   syncCurrentMiniMap()
 }
@@ -172,7 +200,18 @@ export function minimapCbsStart(): void {
     if (!(cfg?.uiConfig?.showMiniMap ?? false)) return
     currentScrollAtom.subscribe(updateMiniMapScroll)
     domScrollAtom.subscribe(syncCurrentMiniMap)
-    miniMapScaleAtom.set(cfg?.uiConfig?.miniMap?.scale ?? MINIMAP_SCALE)
+    miniMapScaleAtom.set((prev) => {
+      const v = cfg?.uiConfig?.miniMap?.scale
+      return v === undefined ? prev : v
+    })
+    miniMapZoomEpsAtom.set((prev) => {
+      const v = cfg?.uiConfig?.miniMap?.zoomEps
+      return v === undefined ? prev : v
+    })
+    miniMapFrameStrokeWidthAtom.set((prev) => {
+      const v = cfg?.uiConfig?.miniMap?.frameStrokeWidth
+      return v === undefined ? prev : v
+    })
     layoutAtom.subscribe((layout: Readonly<LayoutCoord>) => {
       const origLayout = origLayoutAtom.get()
       const t = calcBaseMatrixCached(origLayout, layout)

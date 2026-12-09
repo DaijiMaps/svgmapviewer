@@ -8,9 +8,9 @@ import type { FloorLabelsProps } from './types'
 export function RenderFloorLabels(props: FloorLabelsProps): ReactNode {
   // eslint-disable-next-line functional/no-expression-statements
   useShadowRoot(
-    `map-floors-html-labels-${props.fidx}`,
+    `map-floors-html-labels-${props.fidx}${props.suffix}`,
     <RenderFloorLabelsRoot {...props} />,
-    'map-floors-html'
+    `map-floors-html${props.suffix}`
   )
   return <div id={`map-floors-html-labels-${props.fidx}`} />
 }
