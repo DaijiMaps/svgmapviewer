@@ -7,12 +7,16 @@ import { vecSub, type VecVec } from '../../vec/prefixed'
 import { animationMatrix } from './animation'
 import { fromSvgToContainer, scrollToOffset } from './coord'
 import type { LayoutCoord } from './layout-types'
-import { miniMapZoomEpsAtom } from './style-minimap'
 
 export const MINIMAP_SCALE = 0.25
 export const MINIMAP_ZOOM_EPS = 2.001
 export const MINIMAP_FRAME_STROKE_WIDTH = 10
 
+export const miniMapScaleAtom: Atom<number> = createAtom(MINIMAP_SCALE)
+export const miniMapZoomEpsAtom: Atom<number> = createAtom(MINIMAP_ZOOM_EPS)
+export const miniMapFrameStrokeWidthAtom: Atom<number> = createAtom(
+  MINIMAP_FRAME_STROKE_WIDTH
+)
 export const baseMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
   new DOMMatrixReadOnly()
 )

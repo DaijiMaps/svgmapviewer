@@ -21,6 +21,7 @@ import {
   calcMiniMapAnimMatrices,
   calcMiniMapMatrix,
   isMiniMapZoomed,
+  miniMapZoomEpsAtom,
   MINIMAP_SCALE,
 } from '../../src/lib/viewer/layout/minimap'
 
@@ -39,6 +40,7 @@ function zoomAt(
 }
 
 test('isMiniMapZoomed tracks zoom > 1 across discrete, fast-zoom, and rotation', () => {
+  miniMapZoomEpsAtom.set(1.001)
   expect(isMiniMapZoomed(origLayout, baseLayout)).toBe(false)
   expect(
     isMiniMapZoomed(origLayout, baseLayout, { p: vec(600, 500), s: 1.5 })

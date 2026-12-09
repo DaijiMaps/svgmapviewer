@@ -17,6 +17,8 @@ import { layoutAtom } from '../viewer/layout/layout'
 import {
   miniMapFrameStrokeWidthAtom,
   miniMapScaleAtom,
+} from '../viewer/layout/minimap'
+import {
   useMiniMapFramePathStyleRef,
   useMiniMapFrameStyleRef,
   useMiniMapStyleRef,

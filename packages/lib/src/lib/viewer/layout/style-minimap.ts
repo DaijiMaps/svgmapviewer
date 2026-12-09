@@ -26,21 +26,16 @@ import {
   isValidZoom,
   baseMatrixAtom,
   matrixToString4,
-  MINIMAP_SCALE,
   calcBaseMatrixCached,
-  MINIMAP_ZOOM_EPS,
-  MINIMAP_FRAME_STROKE_WIDTH,
+  miniMapScaleAtom,
+  miniMapZoomEpsAtom,
+  miniMapFrameStrokeWidthAtom,
 } from './minimap'
 
 const miniMapRefs: Map<string, HTMLElement> = new Map()
 const miniMapFrameRefs: Map<string, HTMLElement> = new Map()
 const miniMapFramePathRefs = new Map<string, SVGPathElement>()
 const domScrollAtom: Atom<null | VecVec> = createAtom(null)
-export const miniMapScaleAtom: Atom<number> = createAtom(MINIMAP_SCALE)
-export const miniMapZoomEpsAtom: Atom<number> = createAtom(MINIMAP_ZOOM_EPS)
-export const miniMapFrameStrokeWidthAtom: Atom<number> = createAtom(
-  MINIMAP_FRAME_STROKE_WIDTH
-)
 
 ////
 
