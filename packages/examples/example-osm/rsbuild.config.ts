@@ -1,9 +1,5 @@
-import path from 'node:path'
-
 import { defineConfig } from '@rsbuild/core'
 import { pluginReact } from '@rsbuild/plugin-react'
-
-const DIR = path.basename(__dirname)
 
 export default defineConfig({
   plugins: [pluginReact()],
@@ -18,8 +14,5 @@ export default defineConfig({
     entry: {
       index: './src/main.ts',
     },
-  },
-  output: {
-    assetPrefix: `/demos/${DIR}`,
   },
 })

@@ -1,14 +1,14 @@
 import { defineConfig, mergeRsbuildConfig } from '@rsbuild/core'
 import { pluginReact } from '@rsbuild/plugin-react'
 
-import appFloorsConfig from '../../app-floors/rsbuild-common.config'
-import appOsmConfig from '../../app-osm/rsbuild-common.config'
-import libConfig from '../../lib/rsbuild-common.config'
+import appFloorsConfig from '../../app-floors/rsbuild.config-local'
+import appOsmConfig from '../../app-osm/rsbuild.config-local'
+import libConfig from '../../lib/rsbuild.config-local'
 
 export default mergeRsbuildConfig(
+  libConfig,
   appFloorsConfig,
   appOsmConfig,
-  libConfig,
   defineConfig({
     plugins: [pluginReact()],
     server: {
