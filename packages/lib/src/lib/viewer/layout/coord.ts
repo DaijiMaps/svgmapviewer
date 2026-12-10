@@ -1,3 +1,5 @@
+import { Function } from 'effect'
+
 import { boxUnit, type BoxBox } from '../../box/prefixed'
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { vecVec, type VecVec } from '../../vec/prefixed'
@@ -132,3 +134,24 @@ export function scrollToOffset({ x, y }: VecVec): VecVec {
 }
 
 export { type LayoutCoord, type ScrollLayoutCoord, type SvgLayoutCoord }
+
+//// memoized versions
+
+type FromSvgToScroll_ = (
+  args: Readonly<{ m: Readonly<ContentLayoutCoord & SvgLayoutCoord> }>
+) => DOMMatrixReadOnly
+export const fromSvgToScroll_: FromSvgToScroll_ = Function.memoize(
+  ({ m }: Readonly<{ m: Readonly<ContentLayoutCoord & SvgLayoutCoord> }>) =>
+    fromSvgToScroll(m)
+)
+
+type FromSvgToContainer_ = (
+  args: Readonly<{ m: Readonly<LayoutCoord> }>
+) => DOMMatrixReadOnly
+export const fromSvgToContainer_: FromSvgToContainer_ = Function.memoize(
+  ({
+    m,
+  }: Readonly<{
+    m: Readonly<LayoutCoord>
+  }>) => fromSvgToContainer(m)
+)

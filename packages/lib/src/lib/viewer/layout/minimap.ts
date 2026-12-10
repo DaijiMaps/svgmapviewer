@@ -5,7 +5,7 @@ import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { trunc2, trunc4 } from '../../utils'
 import { vecSub, type VecVec } from '../../vec/prefixed'
 import { animationMatrix } from './animation'
-import { fromSvgToContainer, scrollToOffset } from './coord'
+import { fromSvgToContainer } from './coord'
 import type { LayoutCoord } from './layout-types'
 
 export const MINIMAP_SCALE = 0.25
@@ -18,6 +18,9 @@ export const miniMapFrameStrokeWidthAtom: Atom<number> = createAtom(
   MINIMAP_FRAME_STROKE_WIDTH
 )
 export const baseMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
+  new DOMMatrixReadOnly()
+)
+export const scrollMatrixAtom: Atom<DOMMatrixReadOnly> = createAtom(
   new DOMMatrixReadOnly()
 )
 
@@ -72,16 +75,12 @@ const zoomToMatrix = (
     : matrix()
 
 const scrollToMatrix = (
-  layout: Readonly<VecVec>,
-  domScroll: Readonly<null | VecVec>
+  scroll: Readonly<VecVec>,
+  currentScroll: Readonly<VecVec>
 ): DOMMatrixReadOnly => {
-  if (domScroll === null) {
-    return matrix()
-  } else {
-    const offset = scrollToOffset(domScroll)
-    const d = vecSub(offset, layout)
-    return matrix().translate(-d.x, -d.y)
-  }
+  const d = vecSub(currentScroll, scroll)
+  // (current) dom scroll -> layout scroll
+  return matrix().translate(-d.x, -d.y)
 }
 
 ////
@@ -114,6 +113,7 @@ export function calcBaseMatrix(
   }
   const mp = fromSvgToContainer(origLayout)
   const mq = fromSvgToContainer(layout)
+  // zoomed container -> svg -> orig (non-zoomed) container
   return mp.multiply(mq.inverse())
 }
 
@@ -123,8 +123,9 @@ function calcScrollMatrix(
   domScroll: Readonly<null | VecVec> = null
 ): DOMMatrixReadOnly {
   const t = calcBaseMatrixCached(origLayout, layout)
-  const d = scrollToMatrix(layout.scroll, domScroll)
-  return t.multiply(d)
+  return domScroll === null
+    ? t
+    : t.multiply(scrollToMatrix(layout.scroll, domScroll))
 }
 
 export function calcMiniMapMatrix(

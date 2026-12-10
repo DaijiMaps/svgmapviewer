@@ -136,17 +136,17 @@ export const properties = `
   inherits: false;
   initial-value: matrix(1, 0, 0, 1, 0, 0);
 }
-@property --minimap-p {
+@property --minimap-container-matrix-p {
   syntax: '*';
   inherits: false;
   initial-value: matrix(1, 0, 0, 1, 0, 0);
 }
-@property --minimap-matrix {
+@property --minimap-container-matrix {
   syntax: '*';
   inherits: false;
   initial-value: matrix(1, 0, 0, 1, 0, 0);
 }
-@property --minimap-q {
+@property --minimap-container-matrix-q {
   syntax: '*';
   inherits: false;
   initial-value: matrix(1, 0, 0, 1, 0, 0);

@@ -62,6 +62,16 @@ export function toViewBox2(box: Box): string {
   return toViewBox(map(box, trunc2))
 }
 
+//// fixup
+
+export function fixZero({ x, y, width, height }: Box): Box {
+  return { x: x + 0, y: y + 0, width: width + 0, height: height + 0 }
+}
+
+export function eq0(a: Box, b: Box): boolean {
+  return eq(fixZero(a), fixZero(b))
+}
+
 //// B
 
 export function mapF([tl, br]: B, f: (_v: V) => V): B {

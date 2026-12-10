@@ -8,13 +8,7 @@ import { type Box } from './types'
 //// expandAtOff
 
 export function expandAt(b: Box, s: number, cx: number, cy: number): Box {
-  const r = transform(b, scaleAt([s, s], [cx, cy]))
-  return {
-    x: -r.x,
-    y: -r.y,
-    width: b.width,
-    height: b.height,
-  }
+  return transform(b, scaleAt([s, s], [cx, cy]))
 }
 
 export function expandAtRatio(b: Box, s: number, rx: number, ry: number): Box {
