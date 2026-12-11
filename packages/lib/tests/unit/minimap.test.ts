@@ -75,7 +75,7 @@ test('calcMiniMapMatrix is identity at 1x and scales/translates accurately on zo
 
   // Pan right by +100px, down by +50px in DOM scroll while 2x zoomed
   const baseDom = scrollToOffset(zoomed.scroll)
-  const domScroll = vec(baseDom.x + 100, baseDom.y + 50)
+  const domScroll = scrollToOffset(vec(baseDom.x + 100, baseDom.y + 50))
   const mp = calcMiniMapMatrix(origLayout, zoomed, domScroll)
   expect(mp.e - mz.e).toBeCloseTo(50 * MINIMAP_SCALE)
   expect(mp.f - mz.f).toBeCloseTo(25 * MINIMAP_SCALE)
