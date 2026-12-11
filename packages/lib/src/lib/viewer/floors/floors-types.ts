@@ -2,6 +2,7 @@ import type { Floor, FloorsConfig } from '../../../types'
 import type { Cb } from '../../cb'
 
 export interface FloorsContext {
+  nfloors: number
   nurls: number
   urls: Set<string>
   fidx: number
