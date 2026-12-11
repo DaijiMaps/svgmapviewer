@@ -30,6 +30,7 @@ const floorsMachine = setup({
   actions: {
     // assign
     init: assign({
+      nfloors: (_, { fcfg }: Init) => fcfg.floors.length,
       nurls: (_, { fcfg }: Init) => floorUrls(fcfg).length,
       fidx: (_, { fcfg }: Init) => fcfg.initialFidx,
     }),
@@ -69,6 +70,7 @@ const floorsMachine = setup({
 }).createMachine({
   id: 'floors1',
   context: {
+    nfloors: 0,
     nurls: 0,
     urls: new Set(),
     fidx: 0,
@@ -119,6 +121,12 @@ const floorsMachine = setup({
         'Loading',
       ],
     },
+    Starting: {
+      always: [
+        { guard: ({ context }) => context.nfloors > 1, target: 'Idle' },
+        { target: 'Sleeping' },
+      ],
+    },
     Idle: {
       on: {
         CLICK: {
@@ -157,6 +165,7 @@ const floorsMachine = setup({
         },
       },
     },
+    Sleeping: {},
     Animating: {
       on: {
         'ANIMATION.END': {
@@ -170,7 +179,7 @@ const floorsMachine = setup({
         // XXX (receiving two without race is difficult/complex)
         'SELECT.DONE': {
           actions: ['selectDone', 'updateSwitch'],
-          target: 'Idle',
+          target: 'Starting',
         },
       },
     },
