@@ -7,5 +7,12 @@ svgmapviewer({
   root: 'root',
   title: 'Yugyoji',
   mapData,
-  uiConfig: { showGuides: true },
+  uiConfig: {
+    showGuides: true,
+    fastZoom: true,
+    showMiniMap: true,
+    miniMap: {
+      scale: 0.2,
+    },
+  },
 })

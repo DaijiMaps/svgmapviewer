@@ -14,4 +14,13 @@ svgmapviewer({
   floorsConfig,
 
   ...searchConfig,
+  uiConfig: {
+    showGuides: false,
+    fastZoom: true,
+    showMiniMap: true,
+    miniMap: {
+      areaPath: `m 10,0 h 150 v 100 h 50 V 300 H 60 V 250 H 10 Z`,
+      scale: 0.2,
+    },
+  },
 })

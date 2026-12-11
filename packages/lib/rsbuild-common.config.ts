@@ -6,7 +6,7 @@ type Pkg = {
   name: string
   version: string
   exports: Record<string, string>
-  repository: {
+  repository?: {
     url: string
   }
 }
@@ -32,6 +32,8 @@ export function makeAlias(pkg: Pkg, dirname: string): Alias {
 export function makeDefine(pkg: Pkg): Define {
   return {
     'process.env.VERSION': JSON.stringify(pkg.version),
-    'process.env.GITHUB': JSON.stringify(pkg.repository.url),
+    'process.env.GITHUB': pkg.repository
+      ? JSON.stringify(pkg.repository.url)
+      : undefined,
   }
 }

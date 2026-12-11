@@ -1,5 +1,4 @@
-import { defineConfig, mergeRsbuildConfig } from '@rsbuild/core'
-import { pluginReact } from '@rsbuild/plugin-react'
+import { mergeRsbuildConfig } from '@rsbuild/core'
 
 import appFloorsConfig from '../../app-floors/rsbuild-local.config'
 import appOsmConfig from '../../app-osm/rsbuild-local.config'
