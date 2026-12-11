@@ -20,5 +20,5 @@
 
     "types": []
   },
-  "include": ["*.config.ts", "*.config-*.ts"]
+  "include": ["*.config.ts"]
 }

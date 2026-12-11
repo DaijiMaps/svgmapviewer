@@ -9,7 +9,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "rsbuild",
-    "dev:local": "rsbuild --config rsbuild.config-local.ts",
+    "dev:local": "rsbuild --config rsbuild-local.config.ts",
     "build": "tsc -b && rsbuild build",
     "lint": "eslint . && oxlint --type-aware --type-check"
   },
