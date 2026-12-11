@@ -1,7 +1,10 @@
 import { pluginReact } from '@rsbuild/plugin-react'
 import { defineConfig } from '@rslib/core'
 
-import { define } from './rsbuild-common.config'
+import pkg from './package.json'
+import { makeDefine } from './rsbuild-common.config'
+
+const define = makeDefine(pkg)
 
 export default defineConfig({
   plugins: [pluginReact()],
