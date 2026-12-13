@@ -9,5 +9,5 @@ export function keyToDir(key: string): Vec {
 }
 
 export function keyToZoom(key: string): Dir | 0 {
-  return '=+iI'.indexOf(key) >= 0 ? 1 : '-_oO'.indexOf(key) >= 0 ? -1 : 0
+  return '=+iIzZ'.indexOf(key) >= 0 ? 1 : '-_oOxX'.indexOf(key) >= 0 ? -1 : 0
 }
