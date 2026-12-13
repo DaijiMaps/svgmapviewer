@@ -1,8 +1,8 @@
+import { createAtom, type Atom } from '@xstate/store'
+import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-expression-statements */
 /* eslint-disable functional/functional-parameters */
-import { createStore } from '@xstate/store'
-import { useSelector } from '@xstate/store-react'
 import { Array, pipe, Result, Number } from 'effect'
 import { useMemo } from 'react'
 
@@ -18,26 +18,17 @@ export interface Names {
   readonly sizes: readonly number[]
 }
 
-const namesStore = createStore({
-  context: {
-    names: [] as readonly POI[],
-  },
-  on: {
-    set: (_, { names }: Readonly<{ names: readonly POI[] }>) => ({
-      names,
-    }),
-  },
-})
+const namesAtom: Atom<readonly POI[]> = createAtom([])
 
 export function setNames(names: readonly POI[]): void {
-  namesStore.trigger.set({ names })
+  namesAtom.set(names)
 }
 
 // XXX
 // XXX
 // XXX
 export function useNames(): Readonly<Names> {
-  const mapNames = useSelector(namesStore, (state) => state.context.names)
+  const mapNames = useAtom(namesAtom)
 
   const pointNames = useMemo(() => {
     return mapNames.filter(
