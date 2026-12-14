@@ -18,7 +18,7 @@ import { useNameRanges, useNames } from './names'
 
 export function MapSvgLabels(props: Readonly<OsmRenderMapProps>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  useLayoutStyleRef(ref, 'map-html-root')
+  useLayoutStyleRef(ref, `map-html-root${props.suffix}`)
   useShadowRoot(MAP_SVG_LABELS_ROOT_ID, <MapSvgLabelsRoot {...props} />)
 
   return <div ref={ref} id={MAP_SVG_LABELS_ROOT_ID} className="content svg" />
@@ -182,12 +182,12 @@ ${opacities
   )
 }
 
-function MapSvgLabelsSvg(): ReactNode {
+function MapSvgLabelsSvg({ suffix }: Readonly<{ suffix?: string }>): ReactNode {
   const { scroll, svg } = useLayout()
 
   return (
     <svg
-      id={MAP_SVG_LABELS_CONTENT_ID}
+      id={MAP_SVG_LABELS_CONTENT_ID + (suffix ?? '')}
       className="content-svg"
       viewBox={boxToViewBox2(svg)}
       width={trunc2(scroll.width)}
@@ -202,7 +202,7 @@ function MapSvgLabelsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
   const { pointNames, areaNames } = useNames()
 
   return (
-    <svg id="map-svg-labels-defs">
+    <svg id={`map-svg-labels-defs` + (props.suffix ?? '')}>
       <defs>
         <g>
           {pointNames.map((poi, idx) => (

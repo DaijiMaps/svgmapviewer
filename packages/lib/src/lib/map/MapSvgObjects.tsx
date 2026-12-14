@@ -1,5 +1,5 @@
 /* eslint-disable functional/no-expression-statements */
-/* eslint-disable functional/functional-parameters */
+
 import { useRef, type ReactNode } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
@@ -16,10 +16,19 @@ import {
 
 export function MapSvgObjects(props: Readonly<OsmRenderMapProps>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  useLayoutStyleRef(ref, 'map-svg-objects-root')
-  useShadowRoot(MAP_SVG_OBJECTS_ROOT_ID, <MapSvgObjectsRoot {...props} />)
+  useLayoutStyleRef(ref, 'map-svg-objects-root' + (props.suffix ?? ''))
+  useShadowRoot(
+    MAP_SVG_OBJECTS_ROOT_ID + (props.suffix ?? ''),
+    <MapSvgObjectsRoot {...props} />
+  )
 
-  return <div ref={ref} id={MAP_SVG_OBJECTS_ROOT_ID} className="content svg" />
+  return (
+    <div
+      ref={ref}
+      id={MAP_SVG_OBJECTS_ROOT_ID + (props.suffix ?? '')}
+      className="content svg"
+    />
+  )
 }
 
 export function MapSvgObjectsRoot(
@@ -27,15 +36,15 @@ export function MapSvgObjectsRoot(
 ): ReactNode {
   return (
     <>
-      <MapSvgObjectsSvg />
+      <MapSvgObjectsSvg suffix={props.suffix} />
       <MapSvgObjectsDefs {...props} />
-      <style>{style}</style>
+      <style>{style(props.suffix)}</style>
     </>
   )
 }
 
-const style = `
-#${MAP_SVG_OBJECTS_CONTENT_ID},
+const style = (suffix?: string) => `
+#${MAP_SVG_OBJECTS_CONTENT_ID + (suffix ?? '')},
 #map1 {
   contain: content;
   pointer-events: none;
@@ -45,18 +54,20 @@ const style = `
 }
 `
 
-function MapSvgObjectsSvg(): ReactNode {
+function MapSvgObjectsSvg({
+  suffix,
+}: Readonly<{ suffix?: string }>): ReactNode {
   const { scroll, svg } = useLayout()
 
   return (
     <svg
-      id={MAP_SVG_OBJECTS_CONTENT_ID}
+      id={MAP_SVG_OBJECTS_CONTENT_ID + (suffix ?? '')}
       className="content-svg"
       viewBox={boxToViewBox2(svg)}
       width={trunc2(scroll.width)}
       height={trunc2(scroll.height)}
     >
-      <use href="#map-svg-objects1" />
+      <use href={'#map-svg-objects1' + (suffix ?? '')} />
     </svg>
   )
 }
@@ -65,9 +76,9 @@ function MapSvgObjectsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
   return props.data.mapCoord.matrix === undefined ? (
     <></>
   ) : (
-    <svg id="map-svg-objects-defs" viewBox="0 0 1 1">
+    <svg id={'map-svg-objects-defs' + (props.suffix ?? '')} viewBox="0 0 1 1">
       <defs>
-        <g id="map-svg-objects1">
+        <g id={'map-svg-objects1' + (props.suffix ?? '')}>
           <RenderMapObjects
             {...props}
             m={props.data.mapCoord.matrix}

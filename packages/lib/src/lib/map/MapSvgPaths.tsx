@@ -1,7 +1,8 @@
 /* eslint-disable functional/no-expression-statements */
-/* eslint-disable functional/functional-parameters */
+
 import { useRef, type ReactNode } from 'react'
 
+import { useConfig } from '../../config'
 import { type OsmRenderMapProps } from '../../types'
 import { boxToViewBox2 } from '../box/prefixed'
 import { RenderMapPaths } from '../carto'
@@ -16,45 +17,56 @@ import {
 
 export function MapSvgPaths(props: Readonly<OsmRenderMapProps>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
-  useLayoutStyleRef(ref, 'map-svg-paths-root')
-  useShadowRoot(MAP_SVG_PATHS_ROOT_ID, <MapSvgPathsRoot {...props} />)
+  useLayoutStyleRef(ref, 'map-svg-paths-root' + (props.suffix ?? ''))
+  useShadowRoot(
+    MAP_SVG_PATHS_ROOT_ID + (props.suffix ?? ''),
+    <MapSvgPathsRoot {...props} />,
+    props.suffix === '-minimap' ? 'minimap' : undefined
+  )
 
-  return <div ref={ref} id={MAP_SVG_PATHS_ROOT_ID} className="content svg" />
+  return (
+    <div
+      ref={ref}
+      id={MAP_SVG_PATHS_ROOT_ID + (props.suffix ?? '')}
+      className="content svg"
+    />
+  )
 }
 
 export function MapSvgPathsRoot(props: Readonly<OsmRenderMapProps>): ReactNode {
   return (
     <>
-      <MapSvgPathsSvg />
+      <MapSvgPathsSvg {...props} />
       <MapSvgPathsDefs {...props} />
-      <style>{style}</style>
+      <style>{style(props.suffix)}</style>
     </>
   )
 }
 
-const style = `
-#${MAP_SVG_PATHS_CONTENT_ID},
-#map1 {
+const style = (suffix?: string) => `
+#${MAP_SVG_PATHS_CONTENT_ID + (suffix ?? '')},
+#map1${suffix ?? ''} {
   contain: content;
   pointer-events: none;
 }
-#map-svg-paths-defs {
+#map-svg-paths-defs${suffix ?? ''} {
   display: none;
 }
 `
 
-function MapSvgPathsSvg(): ReactNode {
+function MapSvgPathsSvg(props: Readonly<OsmRenderMapProps>): ReactNode {
   const { scroll, svg } = useLayout()
+  const cfg = useConfig()
 
   return (
     <svg
-      id={MAP_SVG_PATHS_CONTENT_ID}
-      className="content-svg"
-      viewBox={boxToViewBox2(svg)}
-      width={trunc2(scroll.width)}
-      height={trunc2(scroll.height)}
+      id={MAP_SVG_PATHS_CONTENT_ID + (props.suffix ?? '')}
+      className={`content-svg ${props.fixed ? 'fixed' : ''}`}
+      viewBox={boxToViewBox2(props.fixed ? cfg.origViewBox : svg)}
+      width={props.fixed ? '100%' : trunc2(scroll.width)}
+      height={props.fixed ? '100%' : trunc2(scroll.height)}
     >
-      <use href="#map1" />
+      <use href={'#map1' + (props.suffix ?? '')} />
     </svg>
   )
 }
@@ -63,9 +75,9 @@ function MapSvgPathsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
   return props.data.mapCoord.matrix === undefined ? (
     <></>
   ) : (
-    <svg id="map-svg-paths-defs" viewBox="0 0 1 1">
+    <svg id={'map-svg-paths-defs' + (props.suffix ?? '')} viewBox="0 0 1 1">
       <defs>
-        <g id="map1" className="map">
+        <g id={'map1' + (props.suffix ?? '')} className="map">
           <RenderMapPaths
             {...props}
             m={props.data.mapCoord.matrix}
