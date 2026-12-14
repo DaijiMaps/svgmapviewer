@@ -1,4 +1,3 @@
-/* eslint-disable functional/functional-parameters */
 import { type ReactNode } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
@@ -34,11 +33,14 @@ export function RenderMapOsmDefault(
       {/*
       <MapSvgLabels {...props} />
       */}
-      <MapHtml {...props} />
+      {props.data.mapCoord.matrix &&
+        (props.simple === undefined || !props.simple) && (
+          <MapHtml {...props} coordMatrix={props.data.mapCoord.matrix} />
+        )}
     </>
   )
 }
 
-export function isMapOsmDefaultRendered(): boolean {
-  return isShadowRootRendered(MAP_SVG_PATHS_ROOT_ID)
+export function isMapOsmDefaultRendered(suffix?: string): boolean {
+  return isShadowRootRendered(MAP_SVG_PATHS_ROOT_ID + (suffix ?? ''))
 }

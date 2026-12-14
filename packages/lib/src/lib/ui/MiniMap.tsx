@@ -48,6 +48,7 @@ function MiniMapRoot(): ReactNode {
     floors: cfg.floorsConfig,
     suffix: `-minimap`,
     fixed: true,
+    simple: true,
   }
 
   return !shown(cfg) ? (

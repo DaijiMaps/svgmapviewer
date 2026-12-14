@@ -176,6 +176,7 @@ export interface OsmRenderMapProps {
   readonly floors?: Readonly<FloorsConfig>
   readonly suffix?: Readonly<string>
   readonly fixed?: Readonly<boolean>
+  readonly simple?: Readonly<boolean>
 }
 
 export type OsmRenderMap = (props: Readonly<OsmRenderMapProps>) => ReactNode
