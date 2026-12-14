@@ -34,7 +34,9 @@ export function RenderMapOsmDefault(
       {/*
       <MapSvgLabels {...props} />
       */}
-      <MapHtml {...props} />
+      {props.data.mapCoord.matrix && (
+        <MapHtml {...props} coordMatrix={props.data.mapCoord.matrix} />
+      )}
     </>
   )
 }

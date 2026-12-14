@@ -1,9 +1,9 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-expression-statements */
 
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps, type POI } from '../../types'
 import { MarkerAssets, SymbolAssets } from '../carto/assets'
 import { RenderMapMarkers2 } from '../carto/markers'
 import { RenderMapSymbols2 } from '../carto/symbols'
@@ -18,7 +18,9 @@ import { useZoomSStyleRef } from '../viewer/layout/style-zoom'
 import { MAP_HTML_CONTENT_ID, MAP_HTML_ROOT_ID } from './map-svg-react'
 import { useNames } from './names'
 
-export function MapHtml(props: Readonly<OsmRenderMapProps>): ReactNode {
+export function MapHtml(
+  props: Readonly<OsmRenderMapProps & { coordMatrix: DOMMatrixReadOnly }>
+): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutStyleRef(ref, 'map-html-root')
   useShadowRoot(MAP_HTML_ROOT_ID, <MapHtmlRoot {...props} />)
@@ -36,7 +38,9 @@ export function MapHtml(props: Readonly<OsmRenderMapProps>): ReactNode {
   )
 }
 
-function MapHtmlRoot(props: Readonly<OsmRenderMapProps>): ReactNode {
+function MapHtmlRoot(
+  props: Readonly<OsmRenderMapProps & { coordMatrix: DOMMatrixReadOnly }>
+): ReactNode {
   const ref = useRef(null)
   useZoomSStyleRef(ref, 'map-html')
   useLayoutStyleRef(ref, 'map-html')
@@ -164,46 +168,58 @@ svg {
 
 function MapHtmlPointNames(
   props: Readonly<
-    OsmRenderMapProps & {
+    OsmRenderMapProps & { coordMatrix: DOMMatrixReadOnly } & {
       stroke?: boolean
     }
   >
 ): ReactNode {
   const { pointNames } = useNames()
-  const m = props.data.mapCoord.matrix
 
-  return m === undefined ? (
-    <></>
-  ) : (
+  return (
     <>
       {pointNames
-        .map((p) => ({ ...p, coord: m.transformPoint(p.coord) }))
+        .map((p) => ({
+          ...p,
+          coord: props.coordMatrix.transformPoint(p.coord),
+        }))
         .map((poi, idx) => (
-          <div
-            key={idx}
-            className="label"
-            style={
-              {
-                '--poi-x': `${trunc2(poi.coord.x)}px`,
-                '--poi-y': `${trunc2(poi.coord.y)}px`,
-                display: idx % 2 === 0 ? null : 'none',
-              } as CSSProperties
-            }
-          >
-            {(typeof poi.name === 'string' ? [poi.name] : poi.name).map(
-              (s, idx2) => (
-                <p
-                  key={idx2}
-                  className={props.stroke ? 'stroke' : undefined}
-                  style={{ margin: 0, textAlign: 'center', width: '20em' }}
-                >
-                  {s}
-                </p>
-              )
-            )}
-          </div>
+          <Fragment key={idx}>
+            <PointName idx={idx} poi={poi} stroke={props.stroke} />
+          </Fragment>
         ))}
     </>
+  )
+}
+
+function PointName({
+  idx,
+  poi,
+  stroke,
+}: Readonly<{ idx: number; poi: POI; stroke?: boolean }>): ReactNode {
+  return (
+    <div
+      className="label"
+      data-idx={idx}
+      data-poi-x={trunc2(poi.coord.x)}
+      data-poi-y={trunc2(poi.coord.y)}
+      style={
+        {
+          '--poi-x': `${trunc2(poi.coord.x)}px`,
+          '--poi-y': `${trunc2(poi.coord.y)}px`,
+          display: idx % 2 === 0 ? null : 'none',
+        } as CSSProperties
+      }
+    >
+      {(typeof poi.name === 'string' ? [poi.name] : poi.name).map((s, idx2) => (
+        <p
+          key={idx2}
+          className={stroke ? 'stroke' : undefined}
+          style={{ margin: 0, textAlign: 'center', width: '20em' }}
+        >
+          {s}
+        </p>
+      ))}
+    </div>
   )
 }
 
