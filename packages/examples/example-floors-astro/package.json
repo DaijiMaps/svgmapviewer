@@ -1,6 +1,9 @@
 {
   "name": "svgmapviewer-example-floors-astro",
   "version": "0.5.4",
+  "files": [
+    "./dist"
+  ],
   "type": "module",
   "scripts": {
     "dev": "astro dev",

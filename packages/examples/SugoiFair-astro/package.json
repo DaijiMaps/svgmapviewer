@@ -1,6 +1,9 @@
 {
   "name": "svgmapviewer-example-sugoifair-astro",
   "version": "0.1.1",
+  "files": [
+    "./dist"
+  ],
   "type": "module",
   "scripts": {
     "dev": "astro dev",
