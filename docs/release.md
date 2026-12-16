@@ -7,8 +7,12 @@ pnpm commit
 2. Version packages
 
 pnpm changeset version
+pnpm add ...
+pnpm commit
+
 pnpm install
-pnpm build
+
+./scripts/build
 
 3. Publish
 
