@@ -1,5 +1,13 @@
 # svgmapviewer-template-floors-astro
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [4bec89e]
+  - svgmapviewer@0.11.0
+  - svgmapviewer-astro-floors@0.7.2
+
 ## 0.2.3
 
 ### Patch Changes

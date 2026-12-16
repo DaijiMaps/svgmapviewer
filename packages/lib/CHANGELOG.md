@@ -1,5 +1,11 @@
 # svgmapviewer
 
+## 0.11.0
+
+### Minor Changes
+
+- 4bec89e: support minimap
+
 ## 0.10.0
 
 ### Minor Changes
