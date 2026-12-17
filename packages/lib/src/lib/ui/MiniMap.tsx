@@ -63,7 +63,9 @@ function MiniMapRoot(): ReactNode {
         >
           <path className="area" d={cfg?.uiConfig?.miniMap?.areaPath} />
         </svg>
-        <div className="minimap-background">{cfg.renderMap(props)}</div>
+        <div className="minimap-background minimap-map">
+          {cfg.renderMap(props)}
+        </div>
         <MiniMapScroll layout={layout} strokeWidth={strokeWidth} />
         <MiniMapContainer layout={layout} strokeWidth={strokeWidth} />
       </div>
@@ -204,6 +206,9 @@ const style = `
 }
 .minimap-background {
   opacity: 0.5;
+}
+.minimap-map {
+  transform: translate3d(0, 0, 0);
 }
 path.background {
   fill: rgba(0, 0, 0, 0.1);
