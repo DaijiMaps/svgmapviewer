@@ -89,7 +89,9 @@ function RenderFloorsSvgSvg(
       id={`${MAP_SVG_FLOORS}${props.suffix ?? ''}`}
       className={`content-svg ${props.fixed ? 'fixed' : ''}`}
       viewBox={
-        !(props.fixed ?? false) ? viewBox : boxToViewBox2(cfg.origViewBox)
+        !(props.fixed ?? false)
+          ? viewBox
+          : boxToViewBox2(cfg.origBoundingBox ?? cfg.origViewBox)
       }
     >
       {props.children}

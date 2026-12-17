@@ -67,6 +67,7 @@ const style = `
   padding: 0.4em;
   font-size: xx-small;
   pointer-events: none;
+  box-sizing: border-box;
   & > h2,
   & > p {
     ${user_select_none}

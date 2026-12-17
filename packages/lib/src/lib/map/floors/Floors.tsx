@@ -9,7 +9,7 @@ export function RenderFloors(props: Readonly<OsmRenderMapProps>): ReactNode {
   return (
     <>
       <RenderFloorsSvg {...props} />
-      <RenderFloorsHtml {...props} />
+      {!(props.simple ?? false) && <RenderFloorsHtml {...props} />}
     </>
   )
 }
