@@ -19,13 +19,17 @@ export function RenderFloorsHtml(
   props: Readonly<OsmRenderMapProps>
 ): ReactNode {
   const ref = useRef(null)
-  useLayoutStyleRef(ref, `map-floors-html-content${props.suffix}`)
+  useLayoutStyleRef(ref, `map-floors-html-content${props.suffix ?? ''}`)
   useShadowRoot(
-    `map-floors-html${props.suffix}`,
+    `map-floors-html${props.suffix ?? ''}`,
     <RenderFloorsHtmlRoot {...props} />
   )
   return (
-    <div ref={ref} id={`map-floors-html${props.suffix}`} className="content" />
+    <div
+      ref={ref}
+      id={`map-floors-html${props.suffix ?? ''}`}
+      className="content"
+    />
   )
 }
 
@@ -42,7 +46,7 @@ function RenderFloorsHtmlContent(
   props: Readonly<OsmRenderMapProps>
 ): ReactNode {
   const ref = useRef(null)
-  useLayoutStyleRef(ref, `map-floors-html${props.suffix}`)
+  useLayoutStyleRef(ref, `map-floors-html${props.suffix ?? ''}`)
   return (
     <div ref={ref} className="map-floors-html">
       {props.floors?.floors.map((floor, fidx) => (

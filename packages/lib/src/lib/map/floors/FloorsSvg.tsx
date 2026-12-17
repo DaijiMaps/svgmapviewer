@@ -80,13 +80,13 @@ function RenderFloorsSvgSvg(
   const ref = useRef(null)
   const { viewBox } = useLayout2()
   const cfg = useConfig()
-  useLayoutStyleRef(ref, `floors-svg${props.suffix}`)
+  useLayoutStyleRef(ref, `floors-svg${props.suffix ?? ''}`)
 
   // only this part is re-rendered after zoom (viewbox change)
   return (
     <svg
       ref={ref}
-      id={`${MAP_SVG_FLOORS}${props.suffix}`}
+      id={`${MAP_SVG_FLOORS}${props.suffix ?? ''}`}
       className={`content-svg ${props.fixed ? 'fixed' : ''}`}
       viewBox={
         !(props.fixed ?? false) ? viewBox : boxToViewBox2(cfg.origViewBox)
