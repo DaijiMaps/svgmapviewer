@@ -70,7 +70,7 @@ def xdump(j, p):
 
 def split_floor_svg(floor: str, id: str) -> None:
     subprocess.run(
-        ["inkscape", "-j", "-i", id, "-o", f"{ASSETS_DIR}/floor-{floor}.svg", MAP_SVG]
+        ["inkscape", "-j", "-i", id, "-l", "-o", f"{ASSETS_DIR}/floor-{floor}.svg", MAP_SVG]
     )
 
 
