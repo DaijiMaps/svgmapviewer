@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import typing
 import xml.etree.ElementTree as ET
@@ -29,6 +30,9 @@ class LabelText(typing.TypedDict):
 
 
 ####
+
+
+DATA_DIR = os.getcwd()
 
 
 layer: None = None
@@ -117,9 +121,9 @@ def main() -> None:
 
     floors_labels_json = f"floors-labels-{layer}.json"
 
-    with open("viewbox.json", "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/viewbox.json", "r", encoding="utf-8") as fh:
         viewbox = json.load(fh)
-    with open(floors_labels_json, "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/{floors_labels_json}", "r", encoding="utf-8") as fh:
         texts = json.load(fh)
 
     write_svg()

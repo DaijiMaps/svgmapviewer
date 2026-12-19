@@ -9,16 +9,16 @@ import sys
 import typing
 
 
-DATA_DIR = "."
-ASSETS_DIR = "../assets"
+DATA_DIR = os.getcwd()
 
-MAP_SVG = f"{DATA_DIR}/map.svg"
-
+ASSETS_DIR = f"{DATA_DIR}/../assets"
 FLOORS_JSON = f"{DATA_DIR}/floors.json"
+MAP_SVG = f"{DATA_DIR}/map.svg"
 
 floors = {}
 
 use_prefix = False
+
 
 ####
 

@@ -2,7 +2,17 @@
 
 
 import json
+import os
 import sys
+
+
+####
+
+
+DATA_DIR = os.getcwd()
+
+
+####
 
 
 def pat_to_spans(pat: str) -> str:
@@ -15,7 +25,7 @@ def gen_labels(names_file: str) -> None:
     num_to_name = {}
     name_to_pat = {}
 
-    with open(f"split-patterns.txt", "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
         for line in fh.readlines():
             xs = line.strip().split('@@@')
             if len(xs) != 2:
@@ -27,7 +37,7 @@ def gen_labels(names_file: str) -> None:
             #print(f"PAT: {name} => {pat}")
             name_to_pat[name] = pat
 
-    with open(names_file, "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/{names_file}", "r", encoding="utf-8") as fh:
         for line in fh.readlines():
             words = line.strip().split(' ')
             num = words[0]
