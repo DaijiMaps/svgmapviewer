@@ -1,0 +1,762 @@
+{
+  "A1F-Content-(ViewBox)": {
+    "x": 0.0,
+    "y": 0.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Information-1": {
+    "x": 266.0,
+    "y": 540.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Information-2": {
+    "x": 26.0,
+    "y": 51.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-ToiletMen-1": {
+    "x": 236.0,
+    "y": 486.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-ToiletMen-2": {
+    "x": 36.0,
+    "y": 136.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-ToiletWomen-1": {
+    "x": 236.0,
+    "y": 466.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-ToiletWomen-2": {
+    "x": 36.0,
+    "y": 156.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-WheelChair-1": {
+    "x": 236.0,
+    "y": 476.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-WheelChair-2": {
+    "x": 36.0,
+    "y": 146.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-1": {
+    "x": 266.0,
+    "y": 511.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-2": {
+    "x": 256.0,
+    "y": 511.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-3": {
+    "x": 246.0,
+    "y": 511.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-4": {
+    "x": 36.0,
+    "y": 86.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-5": {
+    "x": 36.0,
+    "y": 96.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Elevator-6": {
+    "x": 36.0,
+    "y": 106.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Stairs-1": {
+    "x": 36.0,
+    "y": 26.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Stairs-2": {
+    "x": 26.0,
+    "y": 306.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Stairs-3": {
+    "x": 236.0,
+    "y": 566.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Stairs-4": {
+    "x": 26.0,
+    "y": 436.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Escalator-1": {
+    "x": 96.0,
+    "y": 106.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Escalator-2": {
+    "x": 136.0,
+    "y": 506.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Escalator-3": {
+    "x": 136.0,
+    "y": 496.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Facilities-Escalator-4": {
+    "x": 96.0,
+    "y": 396.0,
+    "area": null,
+    "rx": null,
+    "ry": null,
+    "rotate": null
+  },
+  "A1F-Shops-1-1": {
+    "x": 65.0,
+    "y": 40.0,
+    "area": 628.34,
+    "rx": 10.0,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-1-2": {
+    "x": 88.0,
+    "y": 40.0,
+    "area": 785.43,
+    "rx": 12.5,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-1-3": {
+    "x": 112.0,
+    "y": 40.0,
+    "area": 785.43,
+    "rx": 12.5,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-1-4": {
+    "x": 142.0,
+    "y": 40.0,
+    "area": 1099.6,
+    "rx": 17.5,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-2-1": {
+    "x": 68.0,
+    "y": 90.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-2-2": {
+    "x": 68.0,
+    "y": 112.0,
+    "area": 490.89,
+    "rx": 12.5,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-2-3": {
+    "x": 68.0,
+    "y": 135.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-3-1": {
+    "x": 140.0,
+    "y": 90.0,
+    "area": 628.34,
+    "rx": 20.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-3-2": {
+    "x": 140.0,
+    "y": 112.0,
+    "area": 785.43,
+    "rx": 20.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-3-3": {
+    "x": 140.0,
+    "y": 135.0,
+    "area": 628.34,
+    "rx": 20.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-4-1": {
+    "x": 50.0,
+    "y": 188.0,
+    "area": 1178.22,
+    "rx": 30.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-4-2": {
+    "x": 50.0,
+    "y": 212.0,
+    "area": 1178.22,
+    "rx": 30.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-4-3": {
+    "x": 50.0,
+    "y": 238.0,
+    "area": 1178.22,
+    "rx": 30.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-4-4": {
+    "x": 50.0,
+    "y": 262.0,
+    "area": 1178.22,
+    "rx": 30.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-4-5": {
+    "x": 50.0,
+    "y": 285.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-5-1": {
+    "x": 65.0,
+    "y": 315.0,
+    "area": 471.26,
+    "rx": 15.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-5-2": {
+    "x": 65.0,
+    "y": 338.0,
+    "area": 589.07,
+    "rx": 15.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-5-3": {
+    "x": 65.0,
+    "y": 362.0,
+    "area": 589.07,
+    "rx": 15.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-5-4": {
+    "x": 65.0,
+    "y": 388.0,
+    "area": 589.07,
+    "rx": 15.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-5-5": {
+    "x": 65.0,
+    "y": 412.0,
+    "area": 589.07,
+    "rx": 15.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-5-6": {
+    "x": 65.0,
+    "y": 435.0,
+    "area": 471.26,
+    "rx": 15.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-1": {
+    "x": 50.0,
+    "y": 465.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-2": {
+    "x": 50.0,
+    "y": 485.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-3": {
+    "x": 50.0,
+    "y": 505.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-4": {
+    "x": 50.0,
+    "y": 525.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-5": {
+    "x": 50.0,
+    "y": 545.0,
+    "area": 942.58,
+    "rx": 30.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-6-6": {
+    "x": 50.0,
+    "y": 568.0,
+    "area": 1178.22,
+    "rx": 30.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-7-1": {
+    "x": 128.0,
+    "y": 165.0,
+    "area": 235.63,
+    "rx": 7.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-2": {
+    "x": 132.0,
+    "y": 185.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-3": {
+    "x": 138.0,
+    "y": 205.0,
+    "area": 549.89,
+    "rx": 17.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-4": {
+    "x": 130.0,
+    "y": 225.0,
+    "area": 314.17,
+    "rx": 10.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-5": {
+    "x": 152.0,
+    "y": 225.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-6": {
+    "x": 130.0,
+    "y": 245.0,
+    "area": 314.17,
+    "rx": 10.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-7": {
+    "x": 158.0,
+    "y": 245.0,
+    "area": 549.8,
+    "rx": 17.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-8": {
+    "x": 135.0,
+    "y": 265.0,
+    "area": 471.26,
+    "rx": 15.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-9": {
+    "x": 162.0,
+    "y": 265.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-10": {
+    "x": 162.0,
+    "y": 285.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-7-11": {
+    "x": 135.0,
+    "y": 285.0,
+    "area": 471.26,
+    "rx": 15.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-1": {
+    "x": 148.0,
+    "y": 150.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-2": {
+    "x": 152.0,
+    "y": 160.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-3": {
+    "x": 158.0,
+    "y": 170.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-4": {
+    "x": 162.0,
+    "y": 180.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-5": {
+    "x": 168.0,
+    "y": 190.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-6": {
+    "x": 172.0,
+    "y": 200.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-7": {
+    "x": 178.0,
+    "y": 210.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-8": {
+    "x": 182.0,
+    "y": 220.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-9": {
+    "x": 188.0,
+    "y": 230.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-10": {
+    "x": 192.0,
+    "y": 240.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-11": {
+    "x": 198.0,
+    "y": 250.0,
+    "area": 196.36,
+    "rx": 12.5,
+    "ry": 5.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-12": {
+    "x": 198.0,
+    "y": 265.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-13": {
+    "x": 198.0,
+    "y": 285.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-14": {
+    "x": 198.0,
+    "y": 310.0,
+    "area": 589.07,
+    "rx": 12.5,
+    "ry": 15.0,
+    "rotate": null
+  },
+  "A1F-Shops-8-15": {
+    "x": 198.0,
+    "y": 338.0,
+    "area": 490.89,
+    "rx": 12.5,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-8-16": {
+    "x": 198.0,
+    "y": 362.0,
+    "area": 490.89,
+    "rx": 12.5,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-8-17": {
+    "x": 198.0,
+    "y": 388.0,
+    "area": 490.89,
+    "rx": 12.5,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-8-18": {
+    "x": 198.0,
+    "y": 412.0,
+    "area": 490.89,
+    "rx": 12.5,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-8-19": {
+    "x": 198.0,
+    "y": 435.0,
+    "area": 392.71,
+    "rx": 12.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-1": {
+    "x": 148.0,
+    "y": 315.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-2": {
+    "x": 148.0,
+    "y": 335.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-3": {
+    "x": 148.0,
+    "y": 355.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-4": {
+    "x": 148.0,
+    "y": 375.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-5": {
+    "x": 148.0,
+    "y": 395.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-6": {
+    "x": 148.0,
+    "y": 415.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-9-7": {
+    "x": 148.0,
+    "y": 435.0,
+    "area": 863.97,
+    "rx": 27.5,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-10-1": {
+    "x": 205.0,
+    "y": 465.0,
+    "area": 628.34,
+    "rx": 20.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-10-2": {
+    "x": 205.0,
+    "y": 488.0,
+    "area": 785.43,
+    "rx": 20.0,
+    "ry": 12.5,
+    "rotate": null
+  },
+  "A1F-Shops-10-3": {
+    "x": 205.0,
+    "y": 510.0,
+    "area": 628.34,
+    "rx": 20.0,
+    "ry": 10.0,
+    "rotate": null
+  },
+  "A1F-Shops-11-1": {
+    "x": 130.0,
+    "y": 560.0,
+    "area": 628.34,
+    "rx": 10.0,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-11-2": {
+    "x": 150.0,
+    "y": 560.0,
+    "area": 628.34,
+    "rx": 10.0,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-11-3": {
+    "x": 170.0,
+    "y": 560.0,
+    "area": 628.34,
+    "rx": 10.0,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-11-4": {
+    "x": 190.0,
+    "y": 560.0,
+    "area": 628.34,
+    "rx": 10.0,
+    "ry": 20.0,
+    "rotate": null
+  },
+  "A1F-Shops-11-5": {
+    "x": 212.0,
+    "y": 560.0,
+    "area": 785.43,
+    "rx": 12.5,
+    "ry": 20.0,
+    "rotate": null
+  }
+}

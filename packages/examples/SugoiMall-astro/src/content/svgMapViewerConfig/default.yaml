@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../node_modules/svgmapviewer-astro-floors/src/svgMapViewerConfigUser.schema.json
+root: root
+title: Sugoi Mall
+zoomFactor: 2
+backgroundColor: dimgray
+origViewBox:
+  x: 0
+  y: 0
+  width: 300
+  height: 600
+origBoundingBox:
+  x: 0
+  y: 0
+  width: 300
+  height: 600
+uiConfig:
+  showGuides: false
+  showMiniMap: true
