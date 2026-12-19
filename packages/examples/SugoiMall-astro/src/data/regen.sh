@@ -14,5 +14,4 @@ for f in names-*.txt; do
   $python gen-labels.py $f $prefix -f 16 -j -w >labels-nowrap-${floor}.json
   $python resolve-labels.py $prefix ${floor} $radius
 done
-$python split-floors.py
 $python collect-floors.py $prefix
