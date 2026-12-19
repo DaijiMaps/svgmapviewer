@@ -1,17 +1,16 @@
 . ./config.sh
 
-#python='python3'
-python='uv run'
+run='pnpm exec'
 
-$python gen-names.py $prefix
+$run gen_names $prefix
 for f in names-*.txt; do
   floor=$f
   floor=${floor%.txt}
   floor=${floor#names-}
-  $python gen-labels.py $f $prefix -f 16 >labels-${floor}.txt
-  $python gen-labels.py $f $prefix -f 16 -j >labels-${floor}.json
-  $python gen-labels.py $f $prefix -f 16 -w >labels-nowrap-${floor}.txt
-  $python gen-labels.py $f $prefix -f 16 -j -w >labels-nowrap-${floor}.json
-  $python resolve-labels.py $prefix ${floor} $radius
+  $run gen_labels $f $prefix -f 16 >labels-${floor}.txt
+  $run gen_labels $f $prefix -f 16 -j >labels-${floor}.json
+  $run gen_labels $f $prefix -f 16 -w >labels-nowrap-${floor}.txt
+  $run gen_labels $f $prefix -f 16 -j -w >labels-nowrap-${floor}.json
+  $run resolve_labels $prefix ${floor} $radius
 done
-$python collect-floors.py $prefix
+$run collect_floors $prefix
