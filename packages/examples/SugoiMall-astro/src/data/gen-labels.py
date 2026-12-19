@@ -1,1 +1,0 @@
-../../../../tools-floors/src/tools/gen-labels.py

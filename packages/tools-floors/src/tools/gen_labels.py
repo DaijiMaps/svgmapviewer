@@ -2,11 +2,13 @@
 
 
 import argparse
+from diskcache import Cache
 import html
 import io
 import json
 import math
 import re
+import os
 import subprocess
 import sys
 import typing
@@ -19,6 +21,9 @@ type BB = tuple[float, float, float, float]
 
 
 ####
+
+
+DATA_DIR = os.getcwd()
 
 
 FONT_SIZE = 16  # px
@@ -57,6 +62,9 @@ idx_to_dy: dict[int, float] = {}
 idx_to_area: dict[int, float] = {}
 
 
+cache = Cache('.gen-labels-cache')
+
+
 ####
 
 
@@ -83,10 +91,10 @@ def pat_to_spans(pat: str) -> str:
 # where split-patterns.txt has
 # グランドセイコー@@@グランド セイコー
 def gen_labels(names_txt: str) -> None:
-    num_to_name = {}
-    name_to_pat = {}
+    num_to_name: dict[str, str] = {}
+    name_to_pat: dict[str, str] = {}
 
-    with open("split-patterns.txt", "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
         for line in fh.readlines():
             xs = line.strip().split("@@@")
             if len(xs) != 2:
@@ -98,7 +106,7 @@ def gen_labels(names_txt: str) -> None:
             eprint(f"PAT: {name} => {pat}")
             name_to_pat[name] = pat
 
-    with open(names_txt, "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
         for line in fh.readlines():
             words = line.strip().split(" ")
             num = words[0] if use_prefix else " ".join(words)
@@ -133,7 +141,7 @@ def make_patterns(names_txt: str) -> None:
 
 
 def make_idxs(names_txt: str) -> None:
-    with open(names_txt, "r", encoding="utf-8") as fh:
+    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
         for idx, line in enumerate(fh.readlines()):
             numbered_name = line.strip()
             idx_to_numbered_name[idx] = numbered_name

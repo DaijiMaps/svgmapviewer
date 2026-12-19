@@ -28,6 +28,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/astro": "^2.0.5",
+    "svgmapviewer-tools-floors": "workspace:*",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "workbox-window": "^7.4.1"
