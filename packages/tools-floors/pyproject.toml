@@ -1,6 +1,8 @@
 [project]
 name = "svgmapviewer-tools-floors"
 version = "0.1.0"
+description = "tools for svgmapviewer floors SVGs"
+readme = "README.md"
 requires-python = ">=3.12"
 
 dependencies = [
@@ -17,5 +19,16 @@ dependencies = [
   "zstandard>=0.25.0",
 ]
 
+[project.scripts]
+collect_floors = "tools.collect_floors:main"
+gen_labels = "tools.gen_labels:main"
+gen_labels_svg = "tools.gen_labels_svg:main"
+gen_names = "tools.gen_names:main"
+get_names_fixup = "tools.get_names_fixup:main"
+resolve_labels = "tools.resolve_labels:main"
+
 [tool.ruff]
 exclude = ["inkex"]
+
+[tool.uv]
+package = true
