@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 
-
 import argparse
-from diskcache import Cache
 import html
 import io
 import json
 import math
-import re
 import os
+import re
 import subprocess
 import sys
 import typing
 
+from diskcache import Cache
 
 ####
 
@@ -62,7 +61,7 @@ idx_to_dy: dict[int, float] = {}
 idx_to_area: dict[int, float] = {}
 
 
-cache = Cache('.gen-labels-cache')
+cache = Cache(".gen-labels-cache")
 
 
 ####
@@ -76,7 +75,7 @@ def eprint(*args, **kwargs):
 
 def pat_to_spans(pat: str) -> str:
     words = pat.strip().split(" ")
-    spans = map(lambda w: w.replace("___", " "), words)
+    spans = (w.replace("___", " ") for w in words)
     return "///".join(spans)
 
 
@@ -95,7 +94,7 @@ def gen_labels(names_txt: str) -> None:
     name_to_pat: dict[str, str] = {}
 
     with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
-        for line in fh.readlines():
+        for line in fh:
             xs = line.strip().split("@@@")
             if len(xs) != 2:
                 continue
@@ -107,7 +106,7 @@ def gen_labels(names_txt: str) -> None:
             name_to_pat[name] = pat
 
     with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
-        for line in fh.readlines():
+        for line in fh:
             words = line.strip().split(" ")
             num = words[0] if use_prefix else " ".join(words)
             name = " ".join(words[1:])
@@ -133,7 +132,7 @@ def make_patterns(names_txt: str) -> None:
     gen_labels(names_txt)
 
     with open("/tmp/names-patterns.txt", "r", encoding="utf-8") as fh:
-        for line in fh.readlines():
+        for line in fh:
             (name, pat) = line.strip().split("@@@")
             spans = pat.split("///")
             name_to_pat[name] = pat
@@ -168,7 +167,7 @@ def get_num_spans(numbered_name: str) -> list[str]:
     heads = [numbered_words[0]] if use_prefix else []
     words = numbered_words[1:] if use_prefix else numbered_words
     name = " ".join(words)
-    spans = words if name not in name_to_spans else name_to_spans[name]
+    spans = name_to_spans.get(name, words)
     res = heads + spans
     if no_wrap:
         res = [" ".join(res)]
@@ -219,7 +218,7 @@ def get_bboxes() -> None:
         stderr=subprocess.PIPE,
         text=True,
     )
-    stdout, stderr = p.communicate()
+    stdout, _ = p.communicate()
 
     for line in stdout.strip().split("\n"):
         (id, x, y, w, h) = line.strip().split(",")
@@ -236,13 +235,13 @@ def get_bboxes() -> None:
 
 
 def calc_params() -> None:
-    (cx, cy, cw, ch) = boundingboxes["circle1"]
+    (_cx, cy, _cw, ch) = boundingboxes["circle1"]
     # ox = cx + cw / 2
     oy = cy + ch / 2
 
-    for idx in idx_to_boundingboxes:
+    for idx in idx_to_boundingboxes:  # noqa: PLC0206
         numbered_name = idx_to_numbered_name[idx]
-        (x, y, w, h) = idx_to_boundingboxes[idx]
+        (_x, y, w, h) = idx_to_boundingboxes[idx]
         a = w * h
         # r = w / h
 
@@ -252,7 +251,7 @@ def calc_params() -> None:
         total_sa: float = 0
         for word in spans:
             word_idx = word_to_idx[word]
-            (sx, sy, sw, sh) = word_idx_to_boundingboxes[word_idx]
+            (_sx, _sy, sw, sh) = word_idx_to_boundingboxes[word_idx]
             sa = sw * sh
             # print(f"{word}: sa = {sa}", file=sys.stderr)
             total_sa = total_sa + sa
@@ -289,8 +288,10 @@ def write_scaled_names_svg() -> None:
             fh.write(
                 f"<text id='text{idx}' text-anchor='middle' transform='scale({s}) translate(0, {round(-dy, 2)})'>\n"
             )
-            for i, word in enumerate(spans):
-                fh.write(f"<tspan x='0' y='{LINE_HEIGHT * i}em'>{word}</tspan>\n")
+            fh.writelines(
+                f"<tspan x='0' y='{LINE_HEIGHT * i}em'>{word}</tspan>\n"
+                for i, word in enumerate(spans)
+            )
             fh.write("</text>\n")
         write_svg_footer(fh)
 
@@ -306,10 +307,11 @@ class Label(typing.TypedDict):
 def write_scaled_names_txt() -> None:
     labels: list[Label] = []
     ys: list[str] = []
-    for idx in idx_to_numbered_name:
-        numbered_name = idx_to_numbered_name[idx]
+    for idx, numbered_name in idx_to_numbered_name.items():
         name = get_name(idx)
-        pat = name_to_pat[name] if name in name_to_pat else ""
+        if name is None:
+            continue
+        pat = name_to_pat.get(name, "")
         s = math.sqrt(idx_to_scale[idx])
         # XXX
         # XXX
@@ -376,7 +378,7 @@ def main() -> None:
     if args.prefix is not None:
         use_prefix = args.prefix
     if args.line_height is not None:
-        line_height = line_height
+        line_height = args.line_height
     if args.no_wrap is not None:
         eprint("no_wrap!")
         no_wrap = args.no_wrap

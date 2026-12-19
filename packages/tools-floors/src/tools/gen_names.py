@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import csv
 import json
-import re
 import os
-import sys
-import sys
-import typing
-
+import re
 
 ####
 
@@ -33,22 +28,21 @@ def collect_names_by_number(floor: str) -> None:
 
     # 1. make idx => name mapping
     with open(f"{DATA_DIR}/names-{floor}.txt", "r", encoding="utf-8") as fh:
-        for line in fh.readlines():
-            idx = line.split(' ')[0]
+        for line in fh:
+            idx = line.split(" ")[0]
             idx = int(idx)
             idx_to_names[idx] = line.strip()
 
     # 2. make idx => address mapping via number
     idx_to_addresses = {}
     with open(f"{DATA_DIR}/address-to-number.csv", "r", encoding="utf-8") as fh:
-        for line in fh.readlines():
-            (a, i) = line.strip().split(',')
+        for line in fh:
+            (a, i) = line.strip().split(",")
             idx_to_addresses[int(i)] = f"A{floor}-Shops-{a}"
 
     # 3. make name => address mapping via number (2)
     name_to_addresses = {}
-    for idx in idx_to_names:
-        name = idx_to_names[idx]
+    for idx, name in idx_to_names.items():
         if idx in idx_to_addresses:
             addresses = idx_to_addresses[idx]
             print(f"{name} => {addresses}")
@@ -56,14 +50,12 @@ def collect_names_by_number(floor: str) -> None:
 
 
 def collect_names_by_name(floor: str) -> None:
-    global name_to_addresses
-
     print(f"floor: ^A{floor}-.*$")
     v = re.compile(rf"^A{floor}-.*$")
 
     # 4. make name => address mapping directly
     with open(f"{DATA_DIR}/address-to-name.csv", "r", encoding="utf-8") as fh:
-        rows = csv.reader(fh, delimiter=',', quotechar='"')
+        rows = csv.reader(fh, delimiter=",", quotechar='"')
         for row in rows:
             a = row[0]
             n = row[1]
@@ -74,9 +66,9 @@ def collect_names_by_name(floor: str) -> None:
 
 
 def write_floor_names(floor: str) -> None:
-    #print(idx_to_names)
-    #print(idx_to_addresses)
-    #print(name_to_addresses)
+    # print(idx_to_names)
+    # print(idx_to_addresses)
+    # print(name_to_addresses)
 
     # 5. save name => address mapping
     with open(f"{DATA_DIR}/floors-names-{floor}.json", "w", encoding="utf-8") as fh:

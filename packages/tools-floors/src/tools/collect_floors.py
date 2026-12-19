@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import json
 import os
 import subprocess
 import sys
-import typing
+
+from tools.common import Address
+
+####
 
 
 DATA_DIR = os.getcwd()
@@ -18,19 +20,6 @@ MAP_SVG = f"{DATA_DIR}/map.svg"
 floors = {}
 
 use_prefix = False
-
-
-####
-
-
-class Coord(typing.TypedDict):
-    x: float
-    y: float
-
-
-class Address(typing.TypedDict):
-    fidx: int
-    coord: Coord
 
 
 ####
@@ -70,7 +59,8 @@ def xdump(j, p):
 
 def split_floor_svg(floor: str, id: str) -> None:
     subprocess.run(
-        ["inkscape", "-j", "-i", id, "-l", "-o", f"{ASSETS_DIR}/floor-{floor}.svg", MAP_SVG]
+        ["inkscape", "-j", "-i", id, "-l", "-o", f"{ASSETS_DIR}/floor-{floor}.svg", MAP_SVG],
+        check=False,
     )
 
 
@@ -139,7 +129,7 @@ def collect_names():
         for name, addrs in names.items():
             eprint(f"name: {name}")
             if use_prefix:
-                name = unprefix(name) # XXX
+                name = unprefix(name)  # XXX
             all_names.setdefault(name, []).extend(addrs)
 
     xdump(all_names, f"{DATA_DIR}/astro-names.json")
@@ -160,7 +150,6 @@ def main():
     eprint(f"use_prefix={use_prefix}")
 
     global floors
-    global floor_to_fidx
 
     eprint("collecting floors")
     floors = collect_floors()

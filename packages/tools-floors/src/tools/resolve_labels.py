@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 
-
 import argparse
 import json
 import math
 import os
 import sys
 import typing
-
 
 ####
 
@@ -95,10 +93,7 @@ def eprint(*args, **kwargs):
 
 
 def prepare():
-    global address_to_names
     global addresses
-    global name_to_params
-    global name_to_params_nowrap
     global names
     global params
 
@@ -207,8 +202,6 @@ def calc_transform(
 
 
 def proc_name(point: FloorAddress, name: str):
-    global texts
-
     params = name_to_params[name]
 
     (x, y, rotate, scale2, scale1, dy, long) = calc_transform(point, name)
@@ -229,8 +222,6 @@ def proc_name(point: FloorAddress, name: str):
 
 
 def proc() -> None:
-    global texts
-
     for astr, point in addresses.items():
         if astr not in address_to_names:
             continue
