@@ -151,26 +151,38 @@ def get_num_spans(numbered_name: str) -> list[str]:
     return res
 
 
-def make_tmp_svg() -> None:
+def make_tmp_svg(
+    idx_to_numbered_name: dict[int, str], opts: GenLabelOpts
+) -> dict[str, int]:
+    svg_texts: dict[int, list[str]] = {}
+    svg_tspans: dict[str, int] = {}
+
+    word_idx = 0
+    for idx, numbered_name in idx_to_numbered_name.items():
+        spans = get_num_spans(numbered_name)
+        if spans is None:
+            continue
+        svg_texts[idx] = spans
+        for word in spans:
+            svg_tspans[word] = word_idx
+            word_idx = word_idx + 1
+
     with open("/tmp/gen-labels-names.svg", "w", encoding="utf-8") as fh:
         write_svg_header(fh, opts.font_size)
-        word_idx = 0
-        for idx, numbered_name in ctx.idx_to_numbered_name.items():
-            spans = get_num_spans(numbered_name)
-            if spans is None:
-                continue
+        for idx, spans in svg_texts.items():
             fh.write(f"<text id='text{idx}' text-anchor='middle'>\n")
             for i, word in enumerate(spans):
+                word_idx = svg_tspans[word]
                 fh.write(
                     f"<tspan id='tspan{word_idx}' x='0' y='{LINE_HEIGHT * i}em'>{html.escape(word)}</tspan>\n"
                 )
-                ctx.word_to_idx[word] = word_idx
-                word_idx = word_idx + 1
             fh.write("</text>\n")
         write_svg_footer(fh)
 
+    return svg_tspans
 
-def get_bboxes() -> None:
+
+def get_bboxes() -> dict[str, BB]:
     p = subprocess.Popen(
         ["inkscape", "-S", "/tmp/gen-labels-names.svg"],
         stdout=subprocess.PIPE,
@@ -179,21 +191,33 @@ def get_bboxes() -> None:
     )
     stdout, _ = p.communicate()
 
+    res: dict[str, BB] = {}
+
     for line in stdout.strip().split("\n"):
         (id, x, y, w, h) = line.strip().split(",")
         bb: BB = (float(x), float(y), float(w), float(h))
-        ctx.id_to_bb[id] = bb
+        res[id] = bb
+
+    return res
 
 
-def calc_params() -> None:
+@cache.memoize()
+def calc_params1(
+    id_to_bb: dict[str, BB],
+    idx_to_numbered_name: dict[int, str],
+    word_to_idx: dict[str, int],
+    opts: GenLabelOpts,
+) -> dict[int, LabelParams]:
+    res = {}
     # XXX circle1
-    (_cx, cy, _cw, ch) = ctx.id_to_bb["circle1"]
+    (_cx, cy, _cw, ch) = id_to_bb["circle1"]
     # ox = cx + cw / 2
     oy = cy + ch / 2
 
     text_id_to_bb = {}
     word_idx_to_bb = {}
 
+    # eprint("id_to_bb", ctx.id_to_bb)
     for id, bb in ctx.id_to_bb.items():
         m = TEXT_ID_RE.match(id)
         if m is not None:
@@ -205,7 +229,7 @@ def calc_params() -> None:
             word_idx_to_bb[word_idx] = bb
 
     for idx, bb in text_id_to_bb.items():
-        numbered_name = ctx.idx_to_numbered_name[idx]
+        numbered_name = idx_to_numbered_name[idx]
         (_x, y, w, h) = bb
         a = w * h
         # r = w / h
@@ -213,7 +237,12 @@ def calc_params() -> None:
         spans = get_num_spans(numbered_name)
         if spans is None:
             continue
-        idxs = [ctx.word_to_idx[word] for word in spans]
+        # eprint("word_to_idx", word_to_idx)
+        # eprint("word_idx_to_bb", word_idx_to_bb)
+        idxs = [word_to_idx[word] for word in spans]
+        # for idx in idxs:
+        # if idx not in word_idx_to_bb:
+        # eprint(f"idx {idx} not found!")
         bbs = [word_idx_to_bb[idx] for idx in idxs]
         sas = [w * h for (_x, _y, w, h) in bbs]
         total_sa: float = sum(sas)
@@ -236,7 +265,25 @@ def calc_params() -> None:
         cy = (y - oy) + h / 2
 
         params = LabelParams(1 / s, cy, opts.circle_area)
-        ctx.idx_to_params[idx] = params
+        res[idx] = params
+
+    return res
+
+
+@cache.memoize()
+def get_bboxes1(
+    idx_to_numbered_name: dict[int, str], opts: GenLabelOpts
+) -> tuple[dict[str, int], dict[str, BB]]:
+    word_to_idx = make_tmp_svg(idx_to_numbered_name, opts)
+    id_to_bb = get_bboxes()
+    return (word_to_idx, id_to_bb)
+
+
+def calc_params() -> None:
+    (ctx.word_to_idx, ctx.id_to_bb) = get_bboxes1(ctx.idx_to_numbered_name, opts)
+    ctx.idx_to_params = calc_params1(
+        ctx.id_to_bb, ctx.idx_to_numbered_name, ctx.word_to_idx, opts
+    )
 
 
 def write_scaled_names_svg() -> None:
@@ -257,15 +304,19 @@ def write_scaled_names_svg() -> None:
         write_svg_footer(fh)
 
 
-def write_scaled_names_txt() -> None:
+@cache.memoize()
+def write_scaled_names_txt1(
+    idx_to_numbered_name: dict[int, str],
+    name_to_pat: dict[str, str],
+    idx_to_params: dict[int, LabelParams],
+) -> list[Label]:
     labels: list[Label] = []
-    ys: list[str] = []
-    for idx, numbered_name in ctx.idx_to_numbered_name.items():
+    for idx, numbered_name in idx_to_numbered_name.items():
         name = get_name(idx)
         if name is None:
             continue
-        pat = ctx.name_to_pat.get(name, "")
-        s = math.sqrt(ctx.idx_to_params[idx].scale)
+        pat = name_to_pat.get(name, "")
+        s = math.sqrt(idx_to_params[idx].scale)
         # XXX
         # XXX
         # XXX
@@ -273,8 +324,8 @@ def write_scaled_names_txt() -> None:
         # XXX
         # XXX
         # XXX
-        dy = ctx.idx_to_params[idx].dy
-        area = ctx.idx_to_params[idx].area
+        dy = idx_to_params[idx].dy
+        area = idx_to_params[idx].area
         label: Label = {
             "name": numbered_name,
             "pat": pat,
@@ -283,6 +334,16 @@ def write_scaled_names_txt() -> None:
             "area": round(area, 2),
         }
         labels.append(label)
+    return labels
+
+
+def write_scaled_names_txt() -> None:
+    labels: list[Label] = write_scaled_names_txt1(
+        ctx.idx_to_numbered_name,
+        ctx.name_to_pat,
+        ctx.idx_to_params,
+    )
+    ys: list[str] = []
     if not opts.output_json:
         for label in labels:
             # XXX area
@@ -298,8 +359,6 @@ def write_scaled_names_txt() -> None:
 def calc_bb(names_txt: str) -> None:
     make_patterns(names_txt)
     make_idxs(names_txt)
-    make_tmp_svg()
-    get_bboxes()
     calc_params()
     write_scaled_names_svg()
     write_scaled_names_txt()

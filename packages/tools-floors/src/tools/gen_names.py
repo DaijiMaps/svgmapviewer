@@ -6,6 +6,8 @@ import json
 import re
 from dataclasses import dataclass
 
+from diskcache import Cache
+
 from tools.config import DATA_DIR
 
 ####
@@ -27,8 +29,22 @@ class GenNamesCtx:
 opts = GenNamesOpts()
 ctx = GenNamesCtx({})
 
+cache = Cache(".gen-names-cache")
+
 
 ####
+
+
+def collect_names_by_number1(
+    idx_to_names: dict[int, str], idx_to_addresses: dict[int, str]
+) -> dict[str, list[str]]:
+    res = {}
+    for idx, name in idx_to_names.items():
+        if idx in idx_to_addresses:
+            addresses = idx_to_addresses[idx]
+            print(f"{name} => {addresses}")
+            res[name] = [addresses]
+    return res
 
 
 def collect_names_by_number(floor: str) -> None:
@@ -48,12 +64,7 @@ def collect_names_by_number(floor: str) -> None:
             (a, i) = line.strip().split(",")
             idx_to_addresses[int(i)] = f"A{floor}-Shops-{a}"
 
-    # 3. make name => address mapping via number (2)
-    for idx, name in idx_to_names.items():
-        if idx in idx_to_addresses:
-            addresses = idx_to_addresses[idx]
-            print(f"{name} => {addresses}")
-            ctx.name_to_addresses[name] = [addresses]
+    ctx.name_to_addresses = collect_names_by_number1(idx_to_names, idx_to_addresses)
 
 
 def collect_names_by_name(floor: str) -> None:
