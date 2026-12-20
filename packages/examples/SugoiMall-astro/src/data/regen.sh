@@ -12,5 +12,6 @@ for f in names-*.txt; do
   $run gen_labels $f $prefix -f 16 -w >labels-nowrap-${floor}.txt
   $run gen_labels $f $prefix -f 16 -j -w >labels-nowrap-${floor}.json
   $run resolve_labels $prefix ${floor} $radius
+  $run gen_labels_svg ${floor} -o floor-labels-${floor}.svg
 done
 $run collect_floors $prefix
