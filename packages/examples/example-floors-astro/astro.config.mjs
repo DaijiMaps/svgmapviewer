@@ -11,7 +11,7 @@ export default defineConfig({
     AstroPWAIntegration({
       manifest: false,
       registerType: 'autoUpdate',
-      workbox: {
+      generateSW: {
         globDirectory: 'dist',
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         globStrict: false,

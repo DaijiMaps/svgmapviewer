@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "mkdir -p dist && touch dist/sw.js && astro build",
     "regen": "tsx scripts/regen-schema.ts",
     "preview": "astro preview",
     "astro": "astro",
