@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-from tools.common import eprint
 import argparse
 import csv
 import json

@@ -15,11 +15,18 @@
   },
   "type": "module",
   "scripts": {},
+  "dependencies": {
+    "@effect/platform-node": "^0.108.4",
+    "effect": "^4.2.1"
+  },
   "devDependencies": {
-    "html-react-parser": "^6.1.13"
+    "@rsbuild/core": "^2.3.6",
+    "@types/node": "catalog:",
+    "html-react-parser": "^6.1.13",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2"
   },
   "lint-staged": {
-    "*.{ts,tsx}": "eslint --fix",
     "*": "oxfmt --write"
   },
   "packageManager": "pnpm@12.30.1"
