@@ -155,7 +155,6 @@ import { pipe } from 'effect'
 import { filter } from 'unist-util-filter'
 import { convert, is } from 'unist-util-is'
 import { map } from 'unist-util-map'
-import { x } from 'xastscript'
 var HIDDEN_GROUPS_RE =
   /(\(Background\)|\(Names\)|\(Unresolved Names\)|Shops|Facilities)/
 var testRemoveHiddenNodes = convert((n) => {
