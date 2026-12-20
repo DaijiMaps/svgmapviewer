@@ -14,6 +14,7 @@ export default defineConfig({
       workbox: {
         globDirectory: 'dist',
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+        globStrict: false,
         clientsClaim: true,
         skipWaiting: true,
       },

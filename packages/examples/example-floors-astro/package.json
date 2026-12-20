@@ -11,7 +11,8 @@
     "regen": "tsx scripts/regen-schema.ts",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -24,9 +25,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/astro": "^2.0.5",
+    "cf": "^1.2.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "workbox-window": "^7.4.1"

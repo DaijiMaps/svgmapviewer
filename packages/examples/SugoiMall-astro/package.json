@@ -27,10 +27,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/astro": "^2.0.5",
+    "cf": "^1.2.0",
     "svgmapviewer-tools-floors": "workspace:*",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "vite": "^7"
