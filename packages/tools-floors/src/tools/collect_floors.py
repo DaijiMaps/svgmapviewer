@@ -59,7 +59,16 @@ def xdump(j, p):
 
 def split_floor_svg(floor: str, id: str) -> None:
     subprocess.run(
-        ["inkscape", "-j", "-i", id, "-l", "-o", f"{ASSETS_DIR}/floor-{floor}.svg", MAP_SVG],
+        [
+            "inkscape",
+            "-j",
+            "-i",
+            id,
+            "-l",
+            "-o",
+            f"{ASSETS_DIR}/floor-{floor}.svg",
+            MAP_SVG,
+        ],
         check=False,
     )
 
@@ -94,10 +103,7 @@ def split_floors():
 def collect_addresses():
     floor_addresses = {}
     for floor in dict(floors):
-        try:
-            floor_addresses[floor] = xload(f"{DATA_DIR}/floors-addresses-{floor}.json")
-        except ():
-            continue
+        floor_addresses[floor] = xload(f"{DATA_DIR}/floors-addresses-{floor}.json")
     all_addresses = {}
     for floor, addresses in floor_addresses.items():
         fidx = floor_to_fidx[floor]
@@ -117,13 +123,10 @@ def collect_addresses():
 def collect_names():
     floor_names = {}
     for floor in dict(floors):
-        try:
-            path = f"{DATA_DIR}/floors-names-{floor}.json"
-            eprint(f"loading {path}")
-            floor_names[floor] = xload(path)
-            eprint(f"floor_names: {floor}: {floor_names[floor]}")
-        except ():
-            continue
+        path = f"{DATA_DIR}/floors-names-{floor}.json"
+        eprint(f"loading {path}")
+        floor_names[floor] = xload(path)
+        eprint(f"floor_names: {floor}: {floor_names[floor]}")
     all_names = {}
     for floor, names in floor_names.items():
         for name, addrs in names.items():
