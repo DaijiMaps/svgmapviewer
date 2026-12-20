@@ -3,13 +3,11 @@
 import argparse
 import csv
 import json
-import os
 import re
 
+from tools.config import DATA_DIR
+
 ####
-
-
-DATA_DIR = os.getcwd()
 
 
 use_prefix = False

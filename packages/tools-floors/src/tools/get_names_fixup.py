@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
 
-import os
 import sys
 
 from tools.common import make_spans, pat_to_spans, read_names, read_patterns
-
-####
-
-
-DATA_DIR = os.getcwd()
-
 
 ####
 

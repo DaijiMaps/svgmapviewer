@@ -5,16 +5,11 @@ import json
 import os
 import subprocess
 
-from tools.common import Address, eprint
+from tools.common import DATA_DIR, Address, eprint
+from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
 
 ####
 
-
-DATA_DIR = os.getcwd()
-
-ASSETS_DIR = f"{DATA_DIR}/../assets"
-FLOORS_JSON = f"{DATA_DIR}/floors.json"
-MAP_SVG = f"{DATA_DIR}/map.svg"
 
 floors = {}
 

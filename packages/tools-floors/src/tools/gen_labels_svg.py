@@ -2,16 +2,13 @@
 
 import argparse
 import json
-import os
 import subprocess
 import xml.etree.ElementTree as ET
 
 from tools.common import Box, LabelText
+from tools.config import DATA_DIR
 
 ####
-
-
-DATA_DIR = os.getcwd()
 
 
 layer: None = None

@@ -3,24 +3,19 @@
 import argparse
 import json
 import math
-import os
 import sys
 
 from tools.common import FloorAddress, LabelParams, LabelText, LabelTspan
-
-####
-
-
-DATA_DIR = os.getcwd()
-
-LAYER_DEFAULT = "Main"
-LINE_HEIGHT = 1.25
-LONG_ARATIO_THRESHOLD = 4
-FONT_FAMILY = "'Noto Sans', sans-serif"
-FONT_SIZE = 16
-FONT_WEIGHT = 200
-AREA_RATIO = 0.25
-
+from tools.config import (
+    AREA_RATIO,
+    DATA_DIR,
+    FONT_FAMILY,
+    FONT_SIZE,
+    FONT_WEIGHT,
+    LAYER_DEFAULT,
+    LINE_HEIGHT,
+    LONG_ARATIO_THRESHOLD,
+)
 
 ####
 

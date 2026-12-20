@@ -1,12 +1,7 @@
-import os
 import sys
 import typing
 
-####
-
-
-DATA_DIR = os.getcwd()
-
+from tools.config import DATA_DIR
 
 ####
 
@@ -65,6 +60,9 @@ class Label(typing.TypedDict):
     area: float
 
 
+type BB = tuple[float, float, float, float]
+
+
 ####
 
 
@@ -91,7 +89,7 @@ def read_patterns() -> dict[str, str]:
             pat = xs[1]
             if name == pat:
                 continue
-            eprint(f"PAT: {name} => {pat}")
+            # eprint(f"PAT: {name} => {pat}")
             name_to_pat[name] = pat_to_spans(pat)
     return name_to_pat
 
