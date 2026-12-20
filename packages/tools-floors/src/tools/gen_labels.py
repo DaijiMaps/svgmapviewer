@@ -5,7 +5,6 @@ import html
 import io
 import json
 import math
-import os
 import re
 import subprocess
 import sys
@@ -21,7 +20,7 @@ from tools.common import (
     read_names,
     read_patterns,
 )
-from tools.config import FONT_SIZE, LINE_HEIGHT
+from tools.config import DATA_DIR, FONT_SIZE, LINE_HEIGHT
 from tools.svg import write_svg_footer, write_svg_header
 
 ####
@@ -38,24 +37,27 @@ class GenLabelOpts:
 
 
 @dataclass
+class LabelParams:
+    scale: float
+    dy: float
+    area: float
+
+
+@dataclass
 class GenLabelCtx:
     name_to_pat: dict[str, str]
     name_to_spans: dict[str, list[str]]
 
     names: dict[str, list[str]]
 
-    boundingboxes: dict[str, BB]
+    id_to_bb: dict[str, BB]
     idx_to_numbered_name: dict[int, str]
-    idx_to_boundingboxes: dict[int, BB]
-    idx_to_scale: dict[int, float]
-    idx_to_dy: dict[int, float]
-    idx_to_area: dict[int, float]
+    idx_to_params: dict[int, LabelParams]
+
+    word_to_idx: dict[str, int]
 
 
 ####
-
-
-DATA_DIR = os.getcwd()
 
 
 TEXT_ID_LINE_RE = re.compile("text[0-9]+,")  # inkscape -S output
@@ -68,18 +70,7 @@ TSPAN_ID_RE = re.compile("tspan([0-9]+)")
 
 
 opts = GenLabelOpts(1, FONT_SIZE, LINE_HEIGHT, False, False, False)
-
-ctx = GenLabelCtx(
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-)
+ctx = GenLabelCtx({}, {}, {}, {}, {}, {}, {})
 
 cache = Cache(".gen-labels-cache")
 
@@ -160,10 +151,6 @@ def get_num_spans(numbered_name: str) -> list[str]:
     return res
 
 
-word_to_idx = {}
-word_idx_to_boundingboxes: dict[int, BB] = {}
-
-
 def make_tmp_svg() -> None:
     with open("/tmp/gen-labels-names.svg", "w", encoding="utf-8") as fh:
         write_svg_header(fh, opts.font_size)
@@ -177,7 +164,7 @@ def make_tmp_svg() -> None:
                 fh.write(
                     f"<tspan id='tspan{word_idx}' x='0' y='{LINE_HEIGHT * i}em'>{html.escape(word)}</tspan>\n"
                 )
-                word_to_idx[word] = word_idx
+                ctx.word_to_idx[word] = word_idx
                 word_idx = word_idx + 1
             fh.write("</text>\n")
         write_svg_footer(fh)
@@ -194,40 +181,43 @@ def get_bboxes() -> None:
 
     for line in stdout.strip().split("\n"):
         (id, x, y, w, h) = line.strip().split(",")
-        bb = (float(x), float(y), float(w), float(h))
-        ctx.boundingboxes[id] = bb
-        m = TEXT_ID_RE.match(id)
-        if m is not None:
-            idx = int(m[1])
-            ctx.idx_to_boundingboxes[idx] = bb
-        m = TSPAN_ID_RE.match(id)
-        if m is not None:
-            word_idx = int(m[1])
-            word_idx_to_boundingboxes[word_idx] = bb
+        bb: BB = (float(x), float(y), float(w), float(h))
+        ctx.id_to_bb[id] = bb
 
 
 def calc_params() -> None:
-    (_cx, cy, _cw, ch) = ctx.boundingboxes["circle1"]
+    # XXX circle1
+    (_cx, cy, _cw, ch) = ctx.id_to_bb["circle1"]
     # ox = cx + cw / 2
     oy = cy + ch / 2
 
-    for idx in ctx.idx_to_boundingboxes:
+    text_id_to_bb = {}
+    word_idx_to_bb = {}
+
+    for id, bb in ctx.id_to_bb.items():
+        m = TEXT_ID_RE.match(id)
+        if m is not None:
+            idx = int(m[1])
+            text_id_to_bb[idx] = bb
+        m = TSPAN_ID_RE.match(id)
+        if m is not None:
+            word_idx = int(m[1])
+            word_idx_to_bb[word_idx] = bb
+
+    for idx, bb in text_id_to_bb.items():
         numbered_name = ctx.idx_to_numbered_name[idx]
-        (_x, y, w, h) = ctx.idx_to_boundingboxes[idx]
+        (_x, y, w, h) = bb
         a = w * h
         # r = w / h
 
         spans = get_num_spans(numbered_name)
         if spans is None:
             continue
-        total_sa: float = 0
-        for word in spans:
-            word_idx = word_to_idx[word]
-            (_sx, _sy, sw, sh) = word_idx_to_boundingboxes[word_idx]
-            sa = sw * sh
-            # print(f"{word}: sa = {sa}", file=sys.stderr)
-            total_sa = total_sa + sa
-            # sr = sw / sh
+        idxs = [ctx.word_to_idx[word] for word in spans]
+        bbs = [word_idx_to_bb[idx] for idx in idxs]
+        sas = [w * h for (_x, _y, w, h) in bbs]
+        total_sa: float = sum(sas)
+        eprint(f"{numbered_name} -> {total_sa}")
 
         # print(f"{numbered_name}: a = {a}; sa = {total_sa}", file=sys.stderr)
         if total_sa != 0:
@@ -245,9 +235,8 @@ def calc_params() -> None:
         # cx = (x - ox) + w / 2
         cy = (y - oy) + h / 2
 
-        ctx.idx_to_scale[idx] = 1 / s
-        ctx.idx_to_dy[idx] = cy
-        ctx.idx_to_area[idx] = opts.circle_area
+        params = LabelParams(1 / s, cy, opts.circle_area)
+        ctx.idx_to_params[idx] = params
 
 
 def write_scaled_names_svg() -> None:
@@ -255,8 +244,8 @@ def write_scaled_names_svg() -> None:
         write_svg_header(fh, opts.font_size)
         for idx, numbered_name in ctx.idx_to_numbered_name.items():
             spans = get_num_spans(numbered_name)
-            s = math.sqrt(ctx.idx_to_scale[idx])
-            dy = ctx.idx_to_dy[idx]
+            s = math.sqrt(ctx.idx_to_params[idx].scale)
+            dy = ctx.idx_to_params[idx].dy
             fh.write(
                 f"<text id='text{idx}' text-anchor='middle' transform='scale({s}) translate(0, {round(-dy, 2)})'>\n"
             )
@@ -276,7 +265,7 @@ def write_scaled_names_txt() -> None:
         if name is None:
             continue
         pat = ctx.name_to_pat.get(name, "")
-        s = math.sqrt(ctx.idx_to_scale[idx])
+        s = math.sqrt(ctx.idx_to_params[idx].scale)
         # XXX
         # XXX
         # XXX
@@ -284,8 +273,8 @@ def write_scaled_names_txt() -> None:
         # XXX
         # XXX
         # XXX
-        dy = ctx.idx_to_dy[idx]
-        area = ctx.idx_to_area[idx]
+        dy = ctx.idx_to_params[idx].dy
+        area = ctx.idx_to_params[idx].area
         label: Label = {
             "name": numbered_name,
             "pat": pat,

@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 
 from tools.common import Box, LabelText
 from tools.config import DATA_DIR
@@ -11,11 +12,24 @@ from tools.config import DATA_DIR
 ####
 
 
-layer: None = None
-viewbox: None | Box = None
-texts: list[LabelText] = []
-do_expand_texts: bool = False
-output_file: str = "output_file.svg"
+@dataclass
+class GenLabelsSvgOpts:
+    layer: None = None
+    viewbox: None | Box = None
+    do_expand_texts: bool = False
+    output_file: str = "output_file.svg"
+
+
+@dataclass
+class GenLabelsSvgCtx:
+    texts: list[LabelText]
+
+
+####
+
+
+opts = GenLabelsSvgOpts()
+ctx = GenLabelsSvgCtx([])
 
 
 ####
@@ -40,7 +54,7 @@ def write_svg(viewbox: Box) -> None:
         },
     )
 
-    for idx, text in enumerate(texts):
+    for idx, text in enumerate(ctx.texts):
         a = text["attrs"]
         x = a["x"]
         y = a["y"]
@@ -74,28 +88,22 @@ def write_svg(viewbox: Box) -> None:
             )
             tspan_.text = tspan["text"]
 
-    tmp_file = output_file
-    if do_expand_texts:
-        tmp_file = output_file + ".tmp"
+    tmp_file = opts.output_file
+    if opts.do_expand_texts:
+        tmp_file = opts.output_file + ".tmp"
 
     tree = ET.ElementTree(svg)
     ET.indent(tree, space="  ")
     tree.write(tmp_file, encoding="utf-8", xml_declaration=True)
 
-    if do_expand_texts:
-        expand_texts(tmp_file, output_file)
+    if opts.do_expand_texts:
+        expand_texts(tmp_file, opts.output_file)
 
 
 ####
 
 
 def main() -> None:
-    global layer
-    global viewbox
-    global texts
-    global output_file
-    global do_expand_texts
-
     p = argparse.ArgumentParser()
     p.add_argument(
         "-o", "--output-file", type=str, help='output file (e.g. "output_file.svg")'
@@ -105,9 +113,9 @@ def main() -> None:
     args = p.parse_args()
 
     if args.output_file is not None:
-        output_file = args.output_file
+        opts.output_file = args.output_file
     if args.expand_texts is not None:
-        do_expand_texts = args.expand_texts
+        opts.do_expand_texts = args.expand_texts
     layer = args.layer
 
     floors_labels_json = f"floors-labels-{layer}.json"
@@ -115,7 +123,7 @@ def main() -> None:
     with open(f"{DATA_DIR}/viewbox.json", "r", encoding="utf-8") as fh:
         viewbox = json.load(fh)
     with open(f"{DATA_DIR}/{floors_labels_json}", "r", encoding="utf-8") as fh:
-        texts = json.load(fh)
+        ctx.texts = json.load(fh)
 
     if viewbox is None:
         return

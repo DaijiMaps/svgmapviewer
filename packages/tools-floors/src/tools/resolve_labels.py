@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import sys
+from dataclasses import dataclass
 
 from tools.common import FloorAddress, LabelParams, LabelText, LabelTspan
 from tools.config import (
@@ -20,65 +21,64 @@ from tools.config import (
 ####
 
 
-layer = LAYER_DEFAULT
-line_height = LINE_HEIGHT
-font_family = FONT_FAMILY
-font_size = FONT_SIZE
-font_weight = FONT_WEIGHT
-area_ratio = AREA_RATIO
-use_prefix = False
+@dataclass
+class ResolveLabelsOpts:
+    layer = LAYER_DEFAULT
+    line_height = LINE_HEIGHT
+    font_family = FONT_FAMILY
+    font_size = FONT_SIZE
+    font_weight = FONT_WEIGHT
+    area_ratio = AREA_RATIO
+    use_prefix = False
+    labels_json = f"labels-{LAYER_DEFAULT}.json"
+    labels_nowrap_json = f"labels-nowrap-{LAYER_DEFAULT}.json"
+    floors_addresses_json = f"floors-addresses-{LAYER_DEFAULT}.json"
+    floors_names_json = f"floors-names-{LAYER_DEFAULT}.json"
+    floors_labels_json = f"floors-labels-{LAYER_DEFAULT}.json"
 
 
-params: list[LabelParams] = []
-addresses: dict[str, FloorAddress] = {}
-names: dict[str, list[str]] = {}
-address_to_names: dict[str, list[str]] = {}
-name_to_params: dict[str, LabelParams] = {}
-name_to_params_nowrap: dict[str, LabelParams] = {}
+@dataclass
+class ResolveLabelsCtx:
+    params: list[LabelParams]
+    addresses: dict[str, FloorAddress]
+    names: dict[str, list[str]]
+    address_to_names: dict[str, list[str]]
+    name_to_params: dict[str, LabelParams]
+    name_to_params_nowrap: dict[str, LabelParams]
+    texts: list[LabelText]
 
-texts: list[LabelText] = []
+
+####
 
 
-layer = "B1F"
-labels_json = f"labels-{layer}.json"
-labels_nowrap_json = f"labels-nowrap-{layer}.json"
-floors_addresses_json = f"floors-addresses-{layer}.json"
-floors_names_json = f"floors-names-{layer}.json"
-floors_labels_json = f"floors-labels-{layer}.json"
+opts = ResolveLabelsOpts()
+ctx = ResolveLabelsCtx([], {}, {}, {}, {}, {}, [])
 
 
 ####
 
 
 def prepare():
-    global addresses
-    global names
-    global params
-
-    with open(f"{DATA_DIR}/{labels_json}", "r", encoding="utf-8") as fh:
-        # global params
+    with open(f"{DATA_DIR}/{opts.labels_json}", "r", encoding="utf-8") as fh:
         params = json.load(fh)
         for param in params:
             name = param["name"]
-            name_to_params[name] = param
+            ctx.name_to_params[name] = param
 
-    with open(f"{DATA_DIR}/{labels_nowrap_json}", "r", encoding="utf-8") as fh:
-        # global params
+    with open(f"{DATA_DIR}/{opts.labels_nowrap_json}", "r", encoding="utf-8") as fh:
         params = json.load(fh)
         for param in params:
             name = param["name"]
-            name_to_params_nowrap[name] = param
+            ctx.name_to_params_nowrap[name] = param
 
-    with open(f"{DATA_DIR}/{floors_addresses_json}", "r", encoding="utf-8") as fh:
-        # global addresses
-        addresses = json.load(fh)
+    with open(f"{DATA_DIR}/{opts.floors_addresses_json}", "r", encoding="utf-8") as fh:
+        ctx.addresses = json.load(fh)
 
-    with open(f"{DATA_DIR}/{floors_names_json}", "r", encoding="utf-8") as fh:
-        # global addresses
+    with open(f"{DATA_DIR}/{opts.floors_names_json}", "r", encoding="utf-8") as fh:
         names = json.load(fh)
         for name, astrs in names.items():
             for astr in astrs:
-                address_to_names.setdefault(astr, []).append(name)
+                ctx.address_to_names.setdefault(astr, []).append(name)
 
 
 def make_label_text(
@@ -95,16 +95,16 @@ def make_label_text(
         tspan: LabelTspan = {
             "attrs": {
                 "x": "0",
-                "y": f"{line_height * idx}em",
+                "y": f"{opts.line_height * idx}em",
             },
             "text": word,
         }
         tspans.append(tspan)
     text: LabelText = {
         "attrs": {
-            "font-family": f"{font_family}",
-            "font-weight": f"{font_weight}",
-            "font-size": f"{font_size}px",
+            "font-family": f"{opts.font_family}",
+            "font-weight": f"{opts.font_weight}",
+            "font-size": f"{opts.font_size}px",
             "text-anchor": "middle",
             "x": str(x),
             "y": str(y),
@@ -145,14 +145,14 @@ def calc_transform(
     aratio = rx / ry if rx > ry else ry / rx
     long = aratio > LONG_ARATIO_THRESHOLD
 
-    params = name_to_params[name] if not long else name_to_params_nowrap[name]
+    params = ctx.name_to_params[name] if not long else ctx.name_to_params_nowrap[name]
     src = params["area"]
     s = params["s"]
     dy = params["dy"]
 
     rotate = 0 if ry / rx < 1.01 else 90
 
-    scale2 = dst * area_ratio / src
+    scale2 = dst * opts.area_ratio / src
     scale = round(math.sqrt(scale2), 4)
 
     # return (f"translate({x}, {y}) rotate({rotate}) scale({scale}) scale({s}) translate(0, {-dy})", long)
@@ -160,15 +160,15 @@ def calc_transform(
 
 
 def proc_name(point: FloorAddress, name: str):
-    params = name_to_params[name]
+    params = ctx.name_to_params[name]
 
     (x, y, rotate, scale2, scale1, dy, long) = calc_transform(point, name)
     words = name.strip().split(" ")
-    num: list[str] = [words[0]] if use_prefix else []
+    num: list[str] = [words[0]] if opts.use_prefix else []
     pat = params["pat"]
     if len(pat) > 0:
         words = pat.strip().split("///")
-        if use_prefix:
+        if opts.use_prefix:
             words = num + words
 
     text = (
@@ -176,14 +176,14 @@ def proc_name(point: FloorAddress, name: str):
         if not long
         else make_label_text_long(words, x, y, rotate, scale2, scale1, dy)
     )
-    texts.append(text)
+    ctx.texts.append(text)
 
 
 def proc() -> None:
-    for astr, point in addresses.items():
-        if astr not in address_to_names:
+    for astr, point in ctx.addresses.items():
+        if astr not in ctx.address_to_names:
             continue
-        names = address_to_names[astr]
+        names = ctx.address_to_names[astr]
         # XXX
         # XXX
         # XXX
@@ -195,14 +195,6 @@ def proc() -> None:
 
 
 def main() -> None:
-    global area_ratio
-    global font_family
-    global font_size
-    global font_weight
-    global layer
-    global line_height
-    global use_prefix
-
     p = argparse.ArgumentParser()
     p.add_argument("layer", type=str, help='layer (e.g. "1F")')
     p.add_argument("-a", "--area-ratio", type=float)
@@ -214,35 +206,29 @@ def main() -> None:
     args = p.parse_args()
 
     if args.area_ratio is not None:
-        area_ratio = args.area_ratio
+        opts.area_ratio = args.area_ratio
     if args.font_family is not None:
-        font_family = args.font_family
+        opts.font_family = args.font_family
     if args.font_size is not None:
-        font_size = args.font_size
+        opts.font_size = args.font_size
     if args.font_weight is not None:
-        font_weight = args.font_weight
+        opts.font_weight = args.font_weight
     if args.line_height is not None:
-        line_height = args.line_height
+        opts.line_height = args.line_height
     if args.use_prefix is not None:
-        use_prefix = args.use_prefix
+        opts.use_prefix = args.use_prefix
     layer = args.layer
 
-    global labels_json
-    global labels_nowrap_json
-    global floors_addresses_json
-    global floors_names_json
-    global floors_labels_json
-
-    labels_json = f"labels-{layer}.json"
-    labels_nowrap_json = f"labels-nowrap-{layer}.json"
-    floors_addresses_json = f"floors-addresses-{layer}.json"
-    floors_names_json = f"floors-names-{layer}.json"
-    floors_labels_json = f"floors-labels-{layer}.json"
+    opts.labels_json = f"labels-{layer}.json"
+    opts.labels_nowrap_json = f"labels-nowrap-{layer}.json"
+    opts.floors_addresses_json = f"floors-addresses-{layer}.json"
+    opts.floors_names_json = f"floors-names-{layer}.json"
+    opts.floors_labels_json = f"floors-labels-{layer}.json"
 
     prepare()
     proc()
-    with open(f"{DATA_DIR}/{floors_labels_json}", "w", encoding="utf-8") as fh:
-        json.dump(texts, fh, ensure_ascii=False, indent=2)
+    with open(f"{DATA_DIR}/{opts.floors_labels_json}", "w", encoding="utf-8") as fh:
+        json.dump(ctx.texts, fh, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":

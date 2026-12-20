@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import subprocess
+from dataclasses import dataclass
 
 from tools.common import DATA_DIR, Address, eprint
 from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
@@ -11,16 +12,29 @@ from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
 ####
 
 
-floors = {}
+@dataclass
+class CollectFloorsOpts:
+    use_prefix = False
 
-use_prefix = False
+
+@dataclass
+class CollectFloorsCtx:
+    floors: dict[str, dict[str, str]]
+    floor_to_fidx: dict[str, int]
+
+
+####
+
+
+opts = CollectFloorsOpts()
+ctx = CollectFloorsCtx({}, {})
 
 
 ####
 
 
 def unprefix(name: str) -> str:
-    if use_prefix:
+    if opts.use_prefix:
         words = name.strip().split(" ")
         return " ".join(words[1:])
     else:
@@ -70,8 +84,6 @@ def fixup_floor_svg(floor: str) -> None:
 
 ####
 
-floor_to_fidx = {}
-
 
 def collect_floors():
     return xload(FLOORS_JSON)
@@ -79,7 +91,7 @@ def collect_floors():
 
 def split_floors():
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    for k, v in floors.items():
+    for k, v in ctx.floors.items():
         eprint(f"splitting floors: {k}: {v}")
         eprint(f"k={k} v={v}")
         id = v["contentId"]
@@ -90,11 +102,11 @@ def split_floors():
 # astro src/content/addresses.json
 def collect_addresses():
     floor_addresses = {}
-    for floor in dict(floors):
+    for floor in dict(ctx.floors):
         floor_addresses[floor] = xload(f"{DATA_DIR}/floors-addresses-{floor}.json")
     all_addresses = {}
     for floor, addresses in floor_addresses.items():
-        fidx = floor_to_fidx[floor]
+        fidx = ctx.floor_to_fidx[floor]
         for address, data in addresses.items():
             a: Address = {
                 "fidx": fidx,
@@ -110,7 +122,7 @@ def collect_addresses():
 # astro src/content/names.json
 def collect_names():
     floor_names = {}
-    for floor in dict(floors):
+    for floor in dict(ctx.floors):
         path = f"{DATA_DIR}/floors-names-{floor}.json"
         eprint(f"loading {path}")
         floor_names[floor] = xload(path)
@@ -119,7 +131,7 @@ def collect_names():
     for floor, names in floor_names.items():
         for name, addrs in names.items():
             eprint(f"name: {name}")
-            if use_prefix:
+            if opts.use_prefix:
                 name = unprefix(name)  # XXX
             all_names.setdefault(name, []).extend(addrs)
 
@@ -130,24 +142,20 @@ def collect_names():
 
 
 def main():
-    global use_prefix
-
     p = argparse.ArgumentParser()
     p.add_argument("-p", "--use-prefix", action="store_true")
     args = p.parse_args()
 
     if args.use_prefix is not None:
-        use_prefix = args.use_prefix
-    eprint(f"use_prefix={use_prefix}")
-
-    global floors
+        opts.use_prefix = args.use_prefix
+    eprint(f"use_prefix={opts.use_prefix}")
 
     eprint("collecting floors")
-    floors = collect_floors()
-    eprint(f"floors: {floors}")
-    for idx, name in enumerate(floors):
+    ctx.floors = collect_floors()
+    eprint(f"floors: {ctx.floors}")
+    for idx, name in enumerate(ctx.floors):
         eprint(f"floor: {idx}:{name}")
-        floor_to_fidx[name] = idx
+        ctx.floor_to_fidx[name] = idx
     split_floors()
     collect_addresses()
     collect_names()
