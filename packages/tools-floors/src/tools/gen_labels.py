@@ -79,6 +79,52 @@ def pat_to_spans(pat: str) -> str:
     return "///".join(spans)
 
 
+def read_patterns() -> dict[str, str]:
+    name_to_pat: dict[str, str] = {}
+
+    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
+        for line in fh:
+            xs = line.strip().split("@@@")
+            if len(xs) != 2:
+                continue
+            name = xs[0]
+            pat = xs[1]
+            if name == pat:
+                continue
+            eprint(f"PAT: {name} => {pat}")
+            name_to_pat[name] = pat_to_spans(pat)
+    return name_to_pat
+
+
+def read_names(names_txt: str) -> dict[str, str]:
+    num_to_name: dict[str, str] = {}
+    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
+        for line in fh:
+            words = line.strip().split(" ")
+            num = words[0] if use_prefix else " ".join(words)
+            name = " ".join(words[1:])
+            eprint(f"NUM: {num} => {name}")
+            num_to_name[num] = name
+    return num_to_name
+
+
+def make_spans(
+    num_to_name: dict[str, str], name_to_pat: dict[str, str]
+) -> dict[str, str]:
+    name_to_spans: dict[str, str] = {}
+    names = {}
+    for name in num_to_name.values():
+        # print(f"name={name}")
+        if name in names:
+            continue
+        names[name] = 1
+        if name in name_to_pat:
+            pat = name_to_pat[name]
+            # fh.write(f"{name}@@@{pat_to_spans(pat)}\n")
+            name_to_spans[name] = pat
+    return name_to_spans
+
+
 # read names and output patterns that needs fixups
 #
 # INPUT:
@@ -92,37 +138,14 @@ def pat_to_spans(pat: str) -> str:
 def gen_labels(names_txt: str) -> None:
     num_to_name: dict[str, str] = {}
     name_to_pat: dict[str, str] = {}
+    name_to_spans: dict[str, str] = {}
 
-    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
-        for line in fh:
-            xs = line.strip().split("@@@")
-            if len(xs) != 2:
-                continue
-            name = xs[0]
-            pat = xs[1]
-            if name == pat:
-                continue
-            eprint(f"PAT: {name} => {pat}")
-            name_to_pat[name] = pat
-
-    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
-        for line in fh:
-            words = line.strip().split(" ")
-            num = words[0] if use_prefix else " ".join(words)
-            name = " ".join(words[1:])
-            eprint(f"NUM: {num} => {name}")
-            num_to_name[num] = name
+    name_to_pat = read_patterns()
+    num_to_name = read_names(names_txt)
+    name_to_spans = make_spans(num_to_name, name_to_pat)
 
     with open("/tmp/names-patterns.txt", "w", encoding="utf-8") as fh:
-        names = {}
-        for num, name in num_to_name.items():
-            # print(f"name={name}")
-            if name in names:
-                continue
-            names[name] = 1
-            if name in name_to_pat:
-                pat = name_to_pat[name]
-                fh.write(f"{name}@@@{pat_to_spans(pat)}\n")
+        fh.writelines(f"{name}@@@{spans}\n" for name, spans in name_to_spans.items())
 
 
 ####
