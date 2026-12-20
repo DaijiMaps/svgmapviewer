@@ -16,11 +16,11 @@
   "type": "module",
   "scripts": {},
   "devDependencies": {
-    "html-react-parser": "^6.1.10"
+    "html-react-parser": "^6.1.13"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint --fix",
     "*": "oxfmt --write"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.30.1"
 }
