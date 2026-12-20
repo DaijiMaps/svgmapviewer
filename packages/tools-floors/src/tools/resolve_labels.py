@@ -55,12 +55,6 @@ floors_labels_json = f"floors-labels-{layer}.json"
 ####
 
 
-def eprint(*args, **kwargs):
-    """Prints strings and objects directly to stderr."""
-    kwargs["file"] = sys.stderr
-    print(*args, **kwargs)
-
-
 def prepare():
     global addresses
     global names

@@ -4,9 +4,8 @@ import argparse
 import json
 import os
 import subprocess
-import sys
 
-from tools.common import Address
+from tools.common import Address, eprint
 
 ####
 
@@ -23,12 +22,6 @@ use_prefix = False
 
 
 ####
-
-
-def eprint(*args, **kwargs):
-    """Prints strings and objects directly to stderr."""
-    kwargs["file"] = sys.stderr
-    print(*args, **kwargs)
 
 
 def unprefix(name: str) -> str:

@@ -1,4 +1,12 @@
+import os
+import sys
 import typing
+
+####
+
+
+DATA_DIR = os.getcwd()
+
 
 ####
 
@@ -47,3 +55,71 @@ class LabelTspan(typing.TypedDict):
 class LabelText(typing.TypedDict):
     attrs: dict[str, str]
     children: list[LabelTspan]
+
+
+class Label(typing.TypedDict):
+    name: str
+    pat: str
+    s: float
+    dy: float
+    area: float
+
+
+####
+
+
+def eprint(*args, **kwargs):
+    """Prints strings and objects directly to stderr."""
+    kwargs["file"] = sys.stderr
+    print(*args, **kwargs)
+
+
+def pat_to_spans(pat: str) -> str:
+    words = pat.strip().split(" ")
+    spans = (w.replace("___", " ") for w in words)
+    return "///".join(spans)
+
+
+def read_patterns() -> dict[str, str]:
+    name_to_pat: dict[str, str] = {}
+    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
+        for line in fh:
+            xs = line.strip().split("@@@")
+            if len(xs) != 2:
+                continue
+            name = xs[0]
+            pat = xs[1]
+            if name == pat:
+                continue
+            eprint(f"PAT: {name} => {pat}")
+            name_to_pat[name] = pat_to_spans(pat)
+    return name_to_pat
+
+
+def read_names(names_txt: str, use_prefix: bool) -> dict[str, str]:
+    num_to_name: dict[str, str] = {}
+    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
+        for line in fh:
+            words = line.strip().split(" ")
+            num = words[0] if use_prefix else " ".join(words)
+            name = " ".join(words[1:])
+            # eprint(f"NUM: {num} => {name}")
+            num_to_name[num] = name
+    return num_to_name
+
+
+def make_spans(
+    num_to_name: dict[str, str], name_to_pat: dict[str, str]
+) -> dict[str, str]:
+    name_to_spans: dict[str, str] = {}
+    names = {}
+    for name in num_to_name.values():
+        # print(f"name={name}")
+        if name in names:
+            continue
+        names[name] = 1
+        if name in name_to_pat:
+            pat = name_to_pat[name]
+            # fh.write(f"{name}@@@{pat_to_spans(pat)}\n")
+            name_to_spans[name] = pat
+    return name_to_spans
