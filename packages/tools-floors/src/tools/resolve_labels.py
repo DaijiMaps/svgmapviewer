@@ -30,8 +30,8 @@ class ResolveLabelsOpts:
     font_weight = FONT_WEIGHT
     area_ratio = AREA_RATIO
     use_prefix = False
-    labels_json = f"labels-{LAYER_DEFAULT}.json"
-    labels_nowrap_json = f"labels-nowrap-{LAYER_DEFAULT}.json"
+    labels_json = f".labels-{LAYER_DEFAULT}.json"
+    labels_nowrap_json = f".labels-nowrap-{LAYER_DEFAULT}.json"
     floors_addresses_json = f"floors-addresses-{LAYER_DEFAULT}.json"
     floors_names_json = f"floors-names-{LAYER_DEFAULT}.json"
     floors_labels_json = f"floors-labels-{LAYER_DEFAULT}.json"
@@ -219,8 +219,8 @@ def main() -> None:
         opts.use_prefix = args.use_prefix
     layer = args.layer
 
-    opts.labels_json = f"labels-{layer}.json"
-    opts.labels_nowrap_json = f"labels-nowrap-{layer}.json"
+    opts.labels_json = f".labels-{layer}.json"
+    opts.labels_nowrap_json = f".labels-nowrap-{layer}.json"
     opts.floors_addresses_json = f"floors-addresses-{layer}.json"
     opts.floors_names_json = f"floors-names-{layer}.json"
     opts.floors_labels_json = f"floors-labels-{layer}.json"

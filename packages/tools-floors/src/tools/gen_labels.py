@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 from diskcache import Cache
 
@@ -31,6 +32,7 @@ class GenLabelOpts:
     circle_area: float
     font_size: float
     line_height: float
+    output_file: None | str
     output_json: bool
     use_prefix: bool
     no_wrap: bool
@@ -69,7 +71,7 @@ TSPAN_ID_RE = re.compile("tspan([0-9]+)")
 ####
 
 
-opts = GenLabelOpts(1, FONT_SIZE, LINE_HEIGHT, False, False, False)
+opts = GenLabelOpts(1, FONT_SIZE, LINE_HEIGHT, None, False, False, False)
 ctx = GenLabelCtx({}, {}, {}, {}, {}, {}, {})
 
 cache = Cache(".gen-labels-cache")
@@ -89,13 +91,9 @@ cache = Cache(".gen-labels-cache")
 # where split-patterns.txt has
 # グランドセイコー@@@グランド セイコー
 def gen_labels(names_txt: str) -> None:
-    num_to_name: dict[str, str] = {}
-    name_to_pat: dict[str, str] = {}
-    name_to_spans: dict[str, str] = {}
-
-    name_to_pat = read_patterns()
-    num_to_name = read_names(names_txt, opts.use_prefix)
-    name_to_spans = make_spans(num_to_name, name_to_pat)
+    name_to_pat: dict[str, str] = read_patterns()
+    num_to_name: dict[str, str] = read_names(names_txt, opts.use_prefix)
+    name_to_spans: dict[str, str] = make_spans(num_to_name, name_to_pat)
 
     with open("/tmp/names-patterns.txt", "w", encoding="utf-8") as fh:
         fh.writelines(f"{name}@@@{spans}\n" for name, spans in name_to_spans.items())
@@ -337,7 +335,7 @@ def write_scaled_names_txt1(
     return labels
 
 
-def write_scaled_names_txt() -> None:
+def write_scaled_names_json() -> None:
     labels: list[Label] = write_scaled_names_txt1(
         ctx.idx_to_numbered_name,
         ctx.name_to_pat,
@@ -351,17 +349,21 @@ def write_scaled_names_txt() -> None:
             ys.append("@@@".join(xs))
         print("\n".join(ys))
     else:
-        if isinstance(sys.stdout, io.TextIOWrapper):
-            sys.stdout.reconfigure(encoding="utf-8")
-        json.dump(labels, sys.stdout, ensure_ascii=False, indent=2)
+        if opts.output_file is None:
+            if isinstance(sys.stdout, io.TextIOWrapper):
+                sys.stdout.reconfigure(encoding="utf-8")
+            json.dump(labels, sys.stdout, ensure_ascii=False, indent=2)
+        else:
+            with open(f"{opts.output_file}", "w", encoding="utf-8") as fh:
+                json.dump(labels, fh, ensure_ascii=False, indent=2)
 
 
 def calc_bb(names_txt: str) -> None:
     make_patterns(names_txt)
     make_idxs(names_txt)
     calc_params()
-    write_scaled_names_svg()
-    write_scaled_names_txt()
+    # write_scaled_names_svg()
+    write_scaled_names_json()
 
 
 ####
@@ -373,6 +375,7 @@ def main() -> None:
     p.add_argument("-f", "--font-size", type=float)
     p.add_argument("-j", "--json", action="store_true")
     p.add_argument("-l", "--line-height", type=float)
+    p.add_argument("-o", "--output-file", type=str)
     p.add_argument("-p", "--prefix", action="store_true")
     p.add_argument("-w", "--no-wrap", action="store_true")
     args = p.parse_args()
@@ -381,6 +384,8 @@ def main() -> None:
         opts.font_size = args.font_size
     if args.json is not None:
         opts.output_json = args.json
+    if args.output_file is not None:
+        opts.output_file = Path.resolve(args.output_file)
     if args.prefix is not None:
         opts.use_prefix = args.prefix
     if args.line_height is not None:
