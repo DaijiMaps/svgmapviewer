@@ -375,7 +375,7 @@ def main() -> None:
     p.add_argument("-f", "--font-size", type=float)
     p.add_argument("-j", "--json", action="store_true")
     p.add_argument("-l", "--line-height", type=float)
-    p.add_argument("-o", "--output-file", type=str)
+    p.add_argument("-o", "--output-file", type=Path)
     p.add_argument("-p", "--prefix", action="store_true")
     p.add_argument("-w", "--no-wrap", action="store_true")
     args = p.parse_args()
