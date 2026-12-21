@@ -2,70 +2,29 @@
 <svg
    version="1.1"
    id="svg1"
-   sodipodi:docname="map.svg"
    width="300"
    height="600"
-   inkscape:version="1.4.4 (1:1.4.4+202605061436+dcaf3e7d9e)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="5.10347"
-     inkscape:cx="133.635"
-     inkscape:cy="517.1"
-     inkscape:window-width="2560"
-     inkscape:window-height="1363"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="g6"
-     showgrid="true">
-    <inkscape:grid
-       id="grid1"
-       units="px"
-       originx="0"
-       originy="0"
-       spacingx="5"
-       spacingy="5"
-       empcolor="#0099e5"
-       empopacity="0.302"
-       color="#0099e5"
-       opacity="0.149"
-       empspacing="5"
-       enabled="true"
-       visible="true" />
-  </sodipodi:namedview>
   <defs
      id="defs1">
     <linearGradient
-       id="swatch131"
-       inkscape:swatch="solid">
+       id="swatch131">
       <stop
          style="stop-color:#ffff00;stop-opacity:1;"
          offset="0"
          id="stop131" />
     </linearGradient>
     <linearGradient
-       id="swatch130"
-       inkscape:swatch="solid">
+       id="swatch130">
       <stop
          style="stop-color:#808000;stop-opacity:1;"
          offset="0"
          id="stop130" />
     </linearGradient>
     <linearGradient
-       id="swatch129"
-       inkscape:swatch="solid">
+       id="swatch129">
       <stop
          style="stop-color:#808000;stop-opacity:1;"
          offset="0"
@@ -285,30 +244,21 @@
     </symbol>
   </defs>
   <g
-     inkscape:groupmode="layer"
      id="g17"
-     inkscape:label="3F"
      style="display:none">
     <g
-       inkscape:groupmode="layer"
-       id="g14"
-       inkscape:label="Content">
+       id="g14">
       <g
-         inkscape:groupmode="layer"
-         id="g10"
-         inkscape:label="Background" />
+         id="g10" />
       <g
-         inkscape:groupmode="layer"
-         id="g13"
-         inkscape:label="Shops" />
+         id="g13" />
       <rect
          style="fill:none;stroke-linecap:square;stroke-linejoin:bevel"
          id="use8"
          width="300"
          height="600"
          x="0"
-         y="0"
-         inkscape:label="(ViewBox)" />
+         y="0" />
     </g>
   </g>
 </svg>

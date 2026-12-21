@@ -2,70 +2,29 @@
 <svg
    version="1.1"
    id="svg1"
-   sodipodi:docname="map.svg"
    width="300"
    height="600"
-   inkscape:version="1.4.4 (1:1.4.4+202605061436+dcaf3e7d9e)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview1"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="5.10347"
-     inkscape:cx="133.635"
-     inkscape:cy="517.1"
-     inkscape:window-width="2560"
-     inkscape:window-height="1363"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="g6"
-     showgrid="true">
-    <inkscape:grid
-       id="grid1"
-       units="px"
-       originx="0"
-       originy="0"
-       spacingx="5"
-       spacingy="5"
-       empcolor="#0099e5"
-       empopacity="0.302"
-       color="#0099e5"
-       opacity="0.149"
-       empspacing="5"
-       enabled="true"
-       visible="true" />
-  </sodipodi:namedview>
   <defs
      id="defs1">
     <linearGradient
-       id="swatch131"
-       inkscape:swatch="solid">
+       id="swatch131">
       <stop
          style="stop-color:#ffff00;stop-opacity:1;"
          offset="0"
          id="stop131" />
     </linearGradient>
     <linearGradient
-       id="swatch130"
-       inkscape:swatch="solid">
+       id="swatch130">
       <stop
          style="stop-color:#808000;stop-opacity:1;"
          offset="0"
          id="stop130" />
     </linearGradient>
     <linearGradient
-       id="swatch129"
-       inkscape:swatch="solid">
+       id="swatch129">
       <stop
          style="stop-color:#808000;stop-opacity:1;"
          offset="0"
@@ -284,7 +243,6 @@
          id="circle49" />
     </symbol>
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#swatch129"
        id="linearGradient129"
        x1="17.5"
@@ -294,84 +252,63 @@
        gradientUnits="userSpaceOnUse" />
   </defs>
   <g
-     inkscape:groupmode="layer"
-     id="layer2"
-     inkscape:label="1F">
+     id="layer2">
     <g
-       inkscape:groupmode="layer"
-       id="layer3"
-       inkscape:label="Content">
+       id="layer3">
       <g
-         inkscape:groupmode="layer"
-         id="layer4"
-         inkscape:label="Background">
+         id="layer4">
         <g
-           id="g11"
-           inkscape:label="1">
+           id="g11">
           <path
              style="fill:#eee8aa;stroke:none;stroke-width:5;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none"
              d="m 20,20 h 140 v 130 l 50,100 v 150 h 70 V 580 H 20 Z"
-             id="path1"
-             sodipodi:nodetypes="ccccccccc"
-             inkscape:label="1" />
+             id="path1" />
         </g>
         <g
-           id="g134"
-           inkscape:label="2">
+           id="g134">
           <path
              id="path136"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="M 125,20 V 60 M 100,20 V 60 M 75,20 v 40"
-             inkscape:label="1" />
+             d="M 125,20 V 60 M 100,20 V 60 M 75,20 v 40" />
           <path
              id="path138"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="M 55,125 H 80 M 55,100 h 25"
-             inkscape:label="2" />
+             d="M 55,125 H 80 M 55,100 h 25" />
           <path
              id="path143"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="M 20,275 H 80 M 20,250 H 80 M 20,225 H 80 M 20,200 H 80 M 20,175 h 60"
-             inkscape:label="3" />
+             d="M 20,275 H 80 M 20,250 H 80 M 20,225 H 80 M 20,200 H 80 M 20,175 h 60" />
           <path
              id="path148"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="M 50,425 H 80 M 50,400 H 80 M 50,375 H 80 M 50,350 H 80 M 50,325 h 30"
-             inkscape:label="4" />
+             d="M 50,425 H 80 M 50,400 H 80 M 50,375 H 80 M 50,350 H 80 M 50,325 h 30" />
           <path
              id="path149-29"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="M 20,555 H 80 M 20,535 H 80 M 20,515 H 80 M 20,495 H 80 M 20,475 h 60"
-             inkscape:label="5" />
+             d="M 20,555 H 80 M 20,535 H 80 M 20,515 H 80 M 20,495 H 80 M 20,475 h 60" />
           <path
              id="path169"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="m 185,425 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-30 h 25 m -25,-20 h 25 m -25,-20 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -40,-10 h 40 m -40,-20 h 40 m -40,-25 h 40"
-             inkscape:label="6" />
+             d="m 185,425 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-25 h 25 m -25,-30 h 25 m -25,-20 h 25 m -25,-20 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -30,-10 h 25 m -40,-10 h 40 m -40,-20 h 40 m -40,-25 h 40" />
           <path
              id="path177"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="m 150,255 v 40 m -10,-80 v 40 m -20,20 h 55 m -55,-20 h 55 m -55,-20 h 50 m -50,-20 h 40 m -40,-20 h 30 m -30,-20 h 20"
-             inkscape:label="7" />
+             d="m 150,255 v 40 m -10,-80 v 40 m -20,20 h 55 m -55,-20 h 55 m -55,-20 h 50 m -50,-20 h 40 m -40,-20 h 30 m -30,-20 h 20" />
           <path
              id="path178-6"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="m 120,425 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55"
-             inkscape:label="8" />
+             d="m 120,425 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55 m -55,-20 h 55" />
           <path
              id="path179"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="m 185,500 h 40 m -40,-25 h 40"
-             inkscape:label="9" />
+             d="m 185,500 h 40 m -40,-25 h 40" />
           <path
              id="path181-4"
              style="fill:none;stroke:#ffffff;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
-             d="m 200,540 v 40 m -20,-40 v 40 m -20,-40 v 40 m -20,-40 v 40"
-             inkscape:label="10" />
+             d="m 200,540 v 40 m -20,-40 v 40 m -20,-40 v 40 m -20,-40 v 40" />
         </g>
         <g
            id="g19"
-           inkscape:label="3"
            style="display:inline">
           <rect
              style="fill:#808000;stroke:none;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
@@ -379,922 +316,774 @@
              width="30"
              height="70"
              x="20"
-             y="80"
-             inkscape:label="1" />
+             y="80" />
           <rect
              style="fill:#808000;stroke:none;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect16"
              width="30"
              height="40"
              x="20"
-             y="20"
-             inkscape:label="2" />
+             y="20" />
           <rect
              style="fill:#808000;stroke:none;stroke-width:30;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect17"
              width="50"
              height="40"
              x="230"
-             y="540"
-             inkscape:label="3" />
+             y="540" />
           <rect
              style="fill:#808000;stroke:none;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect18"
              width="70"
              height="50"
              x="210"
-             y="400"
-             inkscape:label="4" />
+             y="400" />
           <rect
              style="fill:#808000;stroke:none;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect19"
              width="50"
              height="70"
              x="230"
-             y="450"
-             inkscape:label="5" />
+             y="450" />
           <rect
              style="fill:#808000;stroke:none;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect20"
              width="30"
              height="150"
              x="20"
-             y="300"
-             inkscape:label="6" />
+             y="300" />
         </g>
         <g
            id="g25"
-           inkscape:label="4"
            style="display:inline">
           <path
              style="display:inline;fill:none;stroke:url(#linearGradient129);stroke-width:4;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none"
              d="m 20,20 h 140 v 130 l 50,100 v 150 h 70 V 580 H 20 Z"
-             id="path5"
-             sodipodi:nodetypes="ccccccccc"
-             inkscape:label="1" />
+             id="path5" />
         </g>
         <g
            id="g12"
-           inkscape:label="5"
            style="display:inline">
           <path
              style="fill:none;stroke:#ffffff;stroke-width:20;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 160,70 H 20"
-             id="path2"
-             sodipodi:nodetypes="cc"
-             inkscape:label="1" />
+             id="path2" />
           <path
              style="fill:none;stroke:#ffffff;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 100,70 V 580"
-             id="path2-8"
-             sodipodi:nodetypes="cc"
-             inkscape:label="2" />
+             id="path2-8" />
           <path
              style="fill:none;stroke:#ffffff;stroke-width:20;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 90,530 H 280"
-             id="path3"
-             sodipodi:nodetypes="cc"
-             inkscape:label="3" />
+             id="path3" />
           <path
              style="fill:none;stroke:#ffffff;stroke-width:10;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 180,530 V 250 L 130,150 H 50 V 30 H 40"
-             id="path4"
-             sodipodi:nodetypes="ccccc"
-             inkscape:label="4" />
+             id="path4" />
           <path
              style="fill:none;stroke:#ffffff;stroke-width:10;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 240,570 H 230 V 450 H 30 v -10"
-             id="path12"
-             sodipodi:nodetypes="cccc"
-             inkscape:label="5" />
+             id="path12" />
           <path
              style="fill:none;stroke:#ffffff;stroke-width:10;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              d="M 180,300 H 30 v 10"
-             id="path13"
-             sodipodi:nodetypes="cc"
-             inkscape:label="6" />
+             id="path13" />
           <rect
              style="fill:#ffffff;stroke:none;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none"
              id="rect13"
              width="80"
              height="80"
              x="100"
-             y="450"
-             inkscape:label="7" />
+             y="450" />
         </g>
         <g
            id="g37"
-           inkscape:label="6"
            style="display:inline">
           <path
              id="path39"
              style="fill:none;stroke:#808000;stroke-width:0.5;stroke-dasharray:none"
-             d="m 100,90 v 40 M 95,90 h 10 v 40 H 95 Z"
-             inkscape:label="1" />
+             d="m 100,90 v 40 M 95,90 h 10 v 40 H 95 Z" />
           <path
              id="path40"
              style="fill:none;stroke:#808000;stroke-width:0.5;stroke-dasharray:none"
-             d="m 120,510 h 40 m -40,-5 h 40 v 10 h -40 z"
-             inkscape:label="2" />
+             d="m 120,510 h 40 m -40,-5 h 40 v 10 h -40 z" />
           <path
              id="path41"
              style="fill:none;stroke:#808000;stroke-width:0.5;stroke-dasharray:none"
-             d="m 120,500 h 40 m -40,-5 h 40 v 10 h -40 z"
-             inkscape:label="3" />
+             d="m 120,500 h 40 m -40,-5 h 40 v 10 h -40 z" />
           <path
              id="path39-7"
              style="fill:none;stroke:#808000;stroke-width:0.5;stroke-dasharray:none"
-             d="m 100,380 v 40 m -5,-40 h 10 v 40 H 95 Z"
-             inkscape:label="4" />
+             d="m 100,380 v 40 m -5,-40 h 10 v 40 H 95 Z" />
         </g>
       </g>
       <g
          id="g20"
-         inkscape:groupmode="layer"
-         inkscape:label="Facilities"
          style="display:inline">
         <g
-           id="g23"
-           inkscape:label="Information">
+           id="g23">
           <use
              xlink:href="#AigaSymbols.svg:Information_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1"
-             transform="matrix(0.125,0,0,0.125,266,540)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,266,540)" />
           <use
              xlink:href="#AigaSymbols.svg:Information_Inv"
              style="fill:#000000;stroke:#000000"
              id="use33"
-             transform="matrix(0.125,0,0,0.125,25.5,51.1)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,25.5,51.1)" />
         </g>
         <g
-           id="g22"
-           inkscape:label="ToiletMen">
+           id="g22">
           <use
              xlink:href="#AigaSymbols.svg:ToiletsMen_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-6"
-             transform="matrix(0.125,0,0,0.125,236,486)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,236,486)" />
           <use
              xlink:href="#AigaSymbols.svg:ToiletsMen_Inv"
              style="fill:#000000;stroke:#000000"
              id="use30"
-             transform="matrix(0.125,0,0,0.125,35.5,136)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,35.5,136)" />
         </g>
         <g
-           id="g21"
-           inkscape:label="ToiletWomen">
+           id="g21">
           <use
              xlink:href="#AigaSymbols.svg:ToiletsWomen_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-4"
-             transform="matrix(0.125,0,0,0.125,236,466)"
-             inkscape:transform-center-x="7.03"
-             inkscape:transform-center-y="-7.48"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,236,466)" />
           <use
              xlink:href="#AigaSymbols.svg:ToiletsWomen_Inv"
              style="fill:#000000;stroke:#000000"
              id="use31"
-             transform="matrix(0.125,0,0,0.125,35.5,156)"
-             inkscape:transform-center-x="7.03"
-             inkscape:transform-center-y="-7.48"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,35.5,156)" />
         </g>
         <g
-           id="g18"
-           inkscape:label="WheelChair">
+           id="g18">
           <use
              xlink:href="#AigaSymbols.svg:WheelChair_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-69"
-             transform="matrix(0.125,0,0,0.125,236,476)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,236,476)" />
           <use
              xlink:href="#AigaSymbols.svg:WheelChair_Inv"
              style="fill:#000000;stroke:#000000"
              id="use32"
-             transform="matrix(0.125,0,0,0.125,35.5,146)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,35.5,146)" />
         </g>
         <g
-           id="g24"
-           inkscape:label="Elevator">
+           id="g24">
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-2"
-             transform="matrix(0.125,0,0,0.125,266,511)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,266,511)" />
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use25"
-             transform="matrix(0.125,0,0,0.125,256,511)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,256,511)" />
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use26"
-             transform="matrix(0.125,0,0,0.125,246,511)"
-             inkscape:label="3" />
+             transform="matrix(0.125,0,0,0.125,246,511)" />
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use27"
-             transform="matrix(0.125,0,0,0.125,35.5,85.5)"
-             inkscape:label="4" />
+             transform="matrix(0.125,0,0,0.125,35.5,85.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use28"
-             transform="matrix(0.125,0,0,0.125,35.5,95.5)"
-             inkscape:label="5" />
+             transform="matrix(0.125,0,0,0.125,35.5,95.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Elevator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use29"
-             transform="matrix(0.125,0,0,0.125,35.5,106)"
-             inkscape:label="6" />
+             transform="matrix(0.125,0,0,0.125,35.5,106)" />
         </g>
         <g
-           id="g33"
-           inkscape:label="Stairs">
+           id="g33">
           <use
              xlink:href="#AigaSymbols.svg:Stairs_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-7"
-             transform="matrix(0.125,0,0,0.125,35.5,25.5)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,35.5,25.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Stairs_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-7-9"
-             transform="matrix(0.125,0,0,0.125,25.5,306)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,25.5,306)" />
           <use
              xlink:href="#AigaSymbols.svg:Stairs_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-7-8"
-             transform="matrix(0.125,0,0,0.125,235.5,565.5)"
-             inkscape:label="3" />
+             transform="matrix(0.125,0,0,0.125,235.5,565.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Stairs_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-7-8-5"
-             transform="matrix(0.125,0,0,0.125,25.5,435.5)"
-             inkscape:label="4" />
+             transform="matrix(0.125,0,0,0.125,25.5,435.5)" />
         </g>
         <g
-           id="g41"
-           inkscape:label="Escalator">
+           id="g41">
           <use
              xlink:href="#AigaSymbols.svg:Escalator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-61"
-             transform="matrix(0.125,0,0,0.125,95.5,105.5)"
-             inkscape:label="1" />
+             transform="matrix(0.125,0,0,0.125,95.5,105.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Escalator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-61-0"
-             transform="matrix(0.125,0,0,0.125,135.5,505.5)"
-             inkscape:label="2" />
+             transform="matrix(0.125,0,0,0.125,135.5,505.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Escalator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-61-0-7"
-             transform="matrix(0.125,0,0,0.125,135.5,495.5)"
-             inkscape:label="3" />
+             transform="matrix(0.125,0,0,0.125,135.5,495.5)" />
           <use
              xlink:href="#AigaSymbols.svg:Escalator_Inv"
              style="fill:#000000;stroke:#000000"
              id="use1-61-06"
-             transform="matrix(0.125,0,0,0.125,95.5,395.5)"
-             inkscape:label="4" />
+             transform="matrix(0.125,0,0,0.125,95.5,395.5)" />
         </g>
       </g>
       <g
-         inkscape:groupmode="layer"
          id="g6"
-         inkscape:label="Shops"
          style="display:none">
         <g
-           id="g50"
-           inkscape:label="1">
+           id="g50">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path45"
              cx="65"
              cy="40"
              rx="10"
-             ry="20"
-             inkscape:label="1" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path46"
              cx="87.5"
              cy="40"
              rx="12.5"
-             ry="20"
-             inkscape:label="2" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path47"
              cx="112.5"
              cy="40"
              rx="12.5"
-             ry="20"
-             inkscape:label="3" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path50"
              cx="142.5"
              cy="40"
              rx="17.5"
-             ry="20"
-             inkscape:label="4" />
+             ry="20" />
         </g>
         <g
-           id="g53"
-           inkscape:label="2">
+           id="g53">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path51"
              cx="67.5"
              cy="90"
              rx="12.5"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path52"
              cx="67.5"
              cy="112.5"
-             r="12.5"
-             inkscape:label="2" />
+             r="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path53"
              cx="67.5"
              cy="135"
              rx="12.5"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
         </g>
         <g
-           id="g56"
-           inkscape:label="3">
+           id="g56">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path54"
              cx="140"
              cy="90"
              rx="20"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path55"
              cx="140"
              cy="112.5"
              rx="20"
-             ry="12.5"
-             inkscape:label="2" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path56"
              cx="140"
              cy="135"
              rx="20"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
         </g>
         <g
-           id="g61"
-           inkscape:label="4">
+           id="g61">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path57"
              cx="50"
              cy="187.5"
              rx="30"
-             ry="12.5"
-             inkscape:label="1" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path58"
              cx="50"
              cy="212.5"
              rx="30"
-             ry="12.5"
-             inkscape:label="2" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path59"
              cx="50"
              cy="237.5"
              rx="30"
-             ry="12.5"
-             inkscape:label="3" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path60"
              cx="50"
              cy="262.5"
              rx="30"
-             ry="12.5"
-             inkscape:label="4" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path61"
              cx="50"
              cy="285"
              rx="30"
-             ry="10"
-             inkscape:label="5" />
+             ry="10" />
         </g>
         <g
-           id="g68"
-           inkscape:label="5">
+           id="g68">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path62"
              cx="65"
              cy="315"
              rx="15"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path64"
              cx="65"
              cy="337.5"
              rx="15"
-             ry="12.5"
-             inkscape:label="2" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path65"
              cx="65"
              cy="362.5"
              rx="15"
-             ry="12.5"
-             inkscape:label="3" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path66"
              cx="65"
              cy="387.5"
              rx="15"
-             ry="12.5"
-             inkscape:label="4" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path67"
              cx="65"
              cy="412.5"
              rx="15"
-             ry="12.5"
-             inkscape:label="5" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path68"
              cx="65"
              cy="435"
              rx="15"
-             ry="10"
-             inkscape:label="6" />
+             ry="10" />
         </g>
         <g
-           id="g82"
-           inkscape:label="6">
+           id="g82">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path72"
              cx="50"
              cy="465"
              rx="30"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path73"
              cx="50"
              cy="485"
              rx="30"
-             ry="10"
-             inkscape:label="2" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path74"
              cx="50"
              cy="505"
              rx="30"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path78"
              cx="50"
              cy="525"
              rx="30"
-             ry="10"
-             inkscape:label="4" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path80"
              cx="50"
              cy="545"
              rx="30"
-             ry="10"
-             inkscape:label="5" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path82"
              cx="50"
              cy="567.5"
              rx="30"
-             ry="12.5"
-             inkscape:label="6" />
+             ry="12.5" />
         </g>
         <g
-           id="g94"
-           inkscape:label="7">
+           id="g94">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path83"
              cx="127.5"
              cy="165"
              rx="7.5"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path85"
              cx="132.5"
              cy="185"
              rx="12.5"
-             ry="10"
-             inkscape:label="2" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path86"
              cx="137.5"
              cy="205"
              rx="17.5"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path87"
              cx="130"
              cy="225"
-             r="10"
-             inkscape:label="4" />
+             r="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path88"
              cx="152.5"
              cy="225"
              rx="12.5"
-             ry="10"
-             inkscape:label="5" />
+             ry="10" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path89"
              cx="130"
              cy="245"
-             r="10"
-             inkscape:label="6" />
+             r="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path90"
              cx="157.5"
              cy="245"
              rx="17.5"
-             ry="10"
-             inkscape:label="7" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path91"
              cx="135"
              cy="265"
              rx="15"
-             ry="10"
-             inkscape:label="8" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path92"
              cx="162.5"
              cy="265"
              rx="12.5"
-             ry="10"
-             inkscape:label="9" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path93"
              cx="162.5"
              cy="285"
              rx="12.5"
-             ry="10"
-             inkscape:label="10" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path94"
              cx="135"
              cy="285"
              rx="15"
-             ry="10"
-             inkscape:label="11" />
+             ry="10" />
         </g>
         <g
-           id="g113"
-           inkscape:label="8">
+           id="g113">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path95"
              cx="147.5"
              cy="150"
              rx="12.5"
-             ry="5"
-             inkscape:label="1" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path96"
              cx="152.5"
              cy="160"
              rx="12.5"
-             ry="5"
-             inkscape:label="2" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path97"
              cx="157.5"
              cy="170"
              rx="12.5"
-             ry="5"
-             inkscape:label="3" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path98"
              cx="162.5"
              cy="180"
              rx="12.5"
-             ry="5"
-             inkscape:label="4" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path99"
              cx="167.5"
              cy="190"
              rx="12.5"
-             ry="5"
-             inkscape:label="5" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path100"
              cx="172.5"
              cy="200"
              rx="12.5"
-             ry="5"
-             inkscape:label="6" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path101"
              cx="177.5"
              cy="210"
              rx="12.5"
-             ry="5"
-             inkscape:label="7" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path102"
              cx="182.5"
              cy="220"
              rx="12.5"
-             ry="5"
-             inkscape:label="8" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path103"
              cx="187.5"
              cy="230"
              rx="12.5"
-             ry="5"
-             inkscape:label="9" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path104"
              cx="192.5"
              cy="240"
              rx="12.5"
-             ry="5"
-             inkscape:label="10" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path105"
              cx="197.5"
              cy="250"
              rx="12.5"
-             ry="5"
-             inkscape:label="11" />
+             ry="5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path106"
              cx="197.5"
              cy="265"
              rx="12.5"
-             ry="10"
-             inkscape:label="12" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path107"
              cx="197.5"
              cy="285"
              rx="12.5"
-             ry="10"
-             inkscape:label="13" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path108"
              cx="197.5"
              cy="310"
              rx="12.5"
-             ry="15"
-             inkscape:label="14" />
+             ry="15" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path109"
              cx="197.5"
              cy="337.5"
-             r="12.5"
-             inkscape:label="15" />
+             r="12.5" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path110"
              cx="197.5"
              cy="362.5"
-             r="12.5"
-             inkscape:label="16" />
+             r="12.5" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path111"
              cx="197.5"
              cy="387.5"
-             r="12.5"
-             inkscape:label="17" />
+             r="12.5" />
           <circle
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path112"
              cx="197.5"
              cy="412.5"
-             r="12.5"
-             inkscape:label="18" />
+             r="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path113"
              cx="197.5"
              cy="435"
              rx="12.5"
-             ry="10"
-             inkscape:label="19" />
+             ry="10" />
         </g>
         <g
-           id="g120"
-           inkscape:label="9">
+           id="g120">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path114"
              cx="147.5"
              cy="315"
              rx="27.5"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path115"
              cx="147.5"
              cy="335"
              rx="27.5"
-             ry="10"
-             inkscape:label="2" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path116"
              cx="147.5"
              cy="355"
              rx="27.5"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path117"
              cx="147.5"
              cy="375"
              rx="27.5"
-             ry="10"
-             inkscape:label="4" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path118"
              cx="147.5"
              cy="395"
              rx="27.5"
-             ry="10"
-             inkscape:label="5" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path119"
              cx="147.5"
              cy="415"
              rx="27.5"
-             ry="10"
-             inkscape:label="6" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path120"
              cx="147.5"
              cy="435"
              rx="27.5"
-             ry="10"
-             inkscape:label="7" />
+             ry="10" />
         </g>
         <g
-           id="g123"
-           inkscape:label="10">
+           id="g123">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path121"
              cx="205"
              cy="465"
              rx="20"
-             ry="10"
-             inkscape:label="1" />
+             ry="10" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path122"
              cx="205"
              cy="487.5"
              rx="20"
-             ry="12.5"
-             inkscape:label="2" />
+             ry="12.5" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path123"
              cx="205"
              cy="510"
              rx="20"
-             ry="10"
-             inkscape:label="3" />
+             ry="10" />
         </g>
         <g
-           id="g129"
-           inkscape:label="11">
+           id="g129">
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path124"
              cx="130"
              cy="560"
              rx="10"
-             ry="20"
-             inkscape:label="1" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path125"
              cx="150"
              cy="560"
              rx="10"
-             ry="20"
-             inkscape:label="2" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path126"
              cx="170"
              cy="560"
              rx="10"
-             ry="20"
-             inkscape:label="3" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path128"
              cx="190"
              cy="560"
              rx="10"
-             ry="20"
-             inkscape:label="4" />
+             ry="20" />
           <ellipse
              style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linejoin:miter;stroke-dasharray:none"
              id="path129"
              cx="212.5"
              cy="560"
              rx="12.5"
-             ry="20"
-             inkscape:label="5" />
+             ry="20" />
         </g>
       </g>
       <rect
@@ -1303,8 +1092,7 @@
          width="300"
          height="600"
          x="0"
-         y="0"
-         inkscape:label="(ViewBox)" />
+         y="0" />
     </g>
   </g>
 </svg>
