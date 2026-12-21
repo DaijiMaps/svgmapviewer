@@ -9,8 +9,10 @@ class ResolveLabels(ResolveNames):
     # - read (Unresolved Labels)
     # - match them by name
 
-    _unresolved_labels: dict[str, inkex.TextElement] = {}
-    _resolved_labels: dict[str, inkex.TextElement] = {}
+    def __init__(self) -> None:
+        super().__init__()
+        self._unresolved_labels: dict[str, inkex.TextElement] = {}
+        self._resolved_labels: dict[str, inkex.TextElement] = {}
 
     def _reset(self) -> None:
         super()._reset()

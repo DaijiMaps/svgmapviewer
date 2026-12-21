@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-# coding=utf-8
-
-import inkex
 
 import daijimaps
+import inkex
 
 
 class UnresolveShops(daijimaps.ResolveNames):
+    def __init__(self) -> None:
+        super().__init__()
+
     def _move_unresolved_name(
         self,
         names_group: inkex.Group,

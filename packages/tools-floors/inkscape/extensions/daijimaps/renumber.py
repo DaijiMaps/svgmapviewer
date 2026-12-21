@@ -26,7 +26,7 @@ def renumber_group(node: inkex.Group):
         for idx, child in enumerate(list(node)):
             if not daijimaps.isBaseElement(child):
                 continue
-            child.label = idx + 1
+            child.set("inkscape:label", idx + 1)
     # all children are group => recurse into children
     if nnongroups == 0:
         for child in list(node):
@@ -35,4 +35,4 @@ def renumber_group(node: inkex.Group):
             renumber_group(child)
 
 
-__all__ = [renumber_group]
+__all__ = ["renumber_group"]

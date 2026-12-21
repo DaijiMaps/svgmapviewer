@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-# coding=utf-8
-
-import inkex
 
 import daijimaps.name
 import daijimaps.resolve_labels
+import inkex
 
 
 class UnresolveLabels(daijimaps.resolve_labels.ResolveLabels):

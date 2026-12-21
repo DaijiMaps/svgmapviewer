@@ -4,7 +4,7 @@ import os
 import inkex
 import inkex.command
 
-from .common import a2astr, a2v, xy2v, V
+from .common import V, a2astr, a2v
 from .name import read_name
 from .save_addresses import SaveAddresses
 from .types import (
@@ -19,12 +19,14 @@ from .types import (
 
 
 class ResolveNames(SaveAddresses):
-    _resolved_names: NameAddressesV = {}
-    _resolved_addresses: AddressNamesV = {}
-    _unresolved_names: NameAddressesV = {}
-    _unresolved_addresses: AddressNamesV = {}
-    # _tmp_unresolved_name_coords: TmpNameCoords = {}
-    _tmp_resolved_names: TmpNameAddress = {}
+    def __init__(self) -> None:
+        super().__init__()
+        self._resolved_names: NameAddressesV = {}
+        self._resolved_addresses: AddressNamesV = {}
+        self._unresolved_names: NameAddressesV = {}
+        self._unresolved_addresses: AddressNamesV = {}
+        # _tmp_unresolved_name_coords: TmpNameCoords = {}
+        self._tmp_resolved_names: TmpNameAddress = {}
 
     def _reset(self) -> None:
         super()._reset()
@@ -36,7 +38,7 @@ class ResolveNames(SaveAddresses):
         self._tmp_resolved_names = {}
 
     def _exec_resolve(self) -> str:
-        exe: str = "%s/../resolve-addresses" % os.path.dirname(__file__)
+        exe: str = f"{os.path.dirname(__file__)}/../resolve-addresses"
         return inkex.command.call(
             exe,
             self._layerPaths["addresses"],
@@ -109,7 +111,7 @@ class ResolveNames(SaveAddresses):
         j: FloorsAddressesJson = {}
         for astr in self._addresses:
             (v, _bb, _url) = self._addresses[astr]
-            p = None if astr not in self._address_areas else self._address_areas[astr]
+            p = self._address_areas.get(astr, None)
             if p is not None:
                 area = p["area"]
                 rx = p["rx"]
@@ -189,4 +191,4 @@ def makedirsAndDump(p: str, j: dict) -> None:
         json.dump(j, f, indent=2, ensure_ascii=False)
 
 
-__all__ = [ResolveNames]
+__all__ = ["ResolveNames"]

@@ -36,12 +36,12 @@ def isUse(x: Any) -> TypeGuard[inkex.Use]:
 
 
 __all__ = [
-    isBaseElement,
-    isCircle,
-    isEllipse,
-    isGroup,
-    isRectangle,
-    isTextElement,
-    isTspan,
-    isUse,
+    "isBaseElement",
+    "isCircle",
+    "isEllipse",
+    "isGroup",
+    "isRectangle",
+    "isTextElement",
+    "isTspan",
+    "isUse",
 ]

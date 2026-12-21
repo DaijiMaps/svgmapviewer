@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-# coding=utf-8
-import math
 
-import inkex
-import inkex.command
+import math
 
 import daijimaps
 import daijimaps.resolve_labels
+import inkex
+import inkex.command
 from daijimaps.unit import mm_from_px
 
 
 class ResolveLabels(daijimaps.resolve_labels.ResolveLabels):
-    _bounding_boxes: dict[str, inkex.BoundingBox] = {}
+    def __init__(self) -> None:
+        super().__init__()
+        self._bounding_boxes: dict[str, inkex.BoundingBox] = {}
 
     def _reset(self) -> None:
         super()._reset()
@@ -21,7 +22,7 @@ class ResolveLabels(daijimaps.resolve_labels.ResolveLabels):
         return inkex.command.call(
             "inkscape",
             "--query-all",
-            self.document_path(),
+            self.svg.document_path(),
         )
 
     def _load_bounding_boxes(self) -> None:
@@ -31,14 +32,11 @@ class ResolveLabels(daijimaps.resolve_labels.ResolveLabels):
         for line in query_all_result.splitlines():
             if len(line) == 0:
                 continue
-            try:
-                (id, x, y, width, height) = line.split(",")
-                bb = inkex.BoundingBox.new_xywh(
-                    float(x), float(y), float(width), float(height)
-                )
-                self._bounding_boxes[id] = bb
-            except Exception as e:
-                self.msg(f"failed to parse --query-all result: {line}: {e}")
+            (id, x, y, width, height) = line.split(",")
+            bb = inkex.BoundingBox(
+                (float(x), float(x + width)), (float(y), float(y + height))
+            )
+            self._bounding_boxes[id] = bb
 
     def _move_resolved_name(
         self,
@@ -111,11 +109,7 @@ class ResolveLabels(daijimaps.resolve_labels.ResolveLabels):
             if name_address is None:
                 self.msg(f"_unresolved_labels: {name} {text_element}: no address")
                 continue
-            area = (
-                None
-                if name_address not in self._address_areas
-                else self._address_areas[name_address]
-            )
+            area = self._address_areas.get(name_address, None)
             self.msg(f"!!!\nv = {v}\narea = {area}\n!!!")
             dcx = -mm_from_px(c.x)  # XXX unit
             dcy = -mm_from_px(c.y)  # XXX unit
@@ -152,7 +146,7 @@ class ResolveLabels(daijimaps.resolve_labels.ResolveLabels):
             text_element.set("data-w", str(round(w, 2)))
             text_element.set("data-h", str(round(h, 2)))
 
-            text_element.label = f"{name} @ {name_address}"
+            text_element.set("inkscape:label", f"{name} @ {name_address}")
 
             parent = text_element.getparent()
             if parent is not None:

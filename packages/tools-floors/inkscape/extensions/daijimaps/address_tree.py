@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
-from argparse import ArgumentParser
-import inkex
-import re
 import os
+import re
+from argparse import ArgumentParser
+
+import inkex
 from lxml import etree
-from .visit_parents import _visit_parents, CONT, SKIP, Visit, Tree, Parents
+
 from .types import (
     AddressArea,
     AddressPosV,
@@ -15,31 +15,35 @@ from .types import (
     Links,
     PosAddress,
 )
+from .visit_parents import CONT, SKIP, Parents, Tree, Visit, _visit_parents
 
 
 class AddressTree(inkex.EffectExtension):
-    _layers: list[inkex.Group] = []
+    def __init__(self) -> None:
+        super().__init__()
 
-    _addresses: AddressPosV = {}
-    _all_addresses: AddressPosV = {}
-    _address_areas: AddressArea = {}
-    _all_address_areas: AddressArea = {}
-    _points: PosAddress = {}
-    _all_points: PosAddress = {}
-    _links: Links = {}
+        self._layers: list[inkex.Group] = []
 
-    # XXX address <g> id
-    # XXX (A)ddress
-    # e.g. `A1F-Shops-1-1`
-    _global_prefix = "A"
+        self._addresses: AddressPosV = {}
+        self._all_addresses: AddressPosV = {}
+        self._address_areas: AddressArea = {}
+        self._all_address_areas: AddressArea = {}
+        self._points: PosAddress = {}
+        self._all_points: PosAddress = {}
+        self._links: Links = {}
 
-    # e.g. `(Contents)`
-    _ignore_pattern = "^[(].*[)]$"
+        # XXX address <g> id
+        # XXX (A)ddress
+        # e.g. `A1F-Shops-1-1`
+        self._global_prefix = "A"
 
-    _layerPaths: JsonLayerPaths
-    _paths: JsonGlobalPaths
+        # e.g. `(Contents)`
+        self._ignore_pattern: str = "^[(].*[)]$"
 
-    _find_layers_opts = {"skip_ignoring": True}
+        self._layerPaths: JsonLayerPaths
+        self._paths: JsonGlobalPaths
+
+        self._find_layers_opts = {"skip_ignoring": True}
 
     def _reset(self) -> None:
         self._addresses = {}
@@ -144,7 +148,7 @@ class AddressTree(inkex.EffectExtension):
         group = self._find_group(layer, label)
         if group is None:
             group = inkex.Layer()
-            group.label = label
+            group.set("inkscape:label", label)
             layer.append(group)
         return group
 
@@ -243,5 +247,5 @@ class AddressTree(inkex.EffectExtension):
 
 
 __all__ = [
-    AddressTree,
+    "AddressTree",
 ]

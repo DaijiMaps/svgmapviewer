@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-# coding=utf-8
-
 import inkex
 
 from .types import AddressString, NameString, TextInfoJson, V
@@ -26,10 +23,10 @@ def draw_label2(
     dy: float = 0,
 ) -> inkex.TextElement:
     t = inkex.TextElement()
-    t.label = text
+    t.set("inkscape:label", text)
     t.update(
         **{
-            "transform": f"scale({str(s)}) translate(0, {str(-dy)})",
+            "transform": f"scale({s!s}) translate(0, {-dy!s})",
             "font-family": "'Noto Sans'",
             # "-inkscape-font-specification": "'Noto Sans Ultra-Light'",
             "font-size": f"{size}",
@@ -64,13 +61,13 @@ def draw_label3(info: TextInfoJson) -> inkex.TextElement:
         ts.update(**tspan["attrs"])
         t.append(ts)
         labels.append(tspan["text"])
-    t.label = " ".join(labels)
+    t.set("inkscape:label", " ".join(labels))
     return t
 
 
 def draw_name(text: str, x: float = 0, y: float = 0) -> inkex.TextElement:
     t = inkex.TextElement()
-    t.label = text
+    t.set("inkscape:label", text)
     t.update(
         **{
             "x": round(x),
@@ -88,7 +85,7 @@ def draw_name(text: str, x: float = 0, y: float = 0) -> inkex.TextElement:
 def redraw_name(
     t: inkex.TextElement, text: str, x: float = 0, y: float = 0
 ) -> inkex.TextElement:
-    t.label = text
+    t.set("inkscape:label", text)
     t.update(
         **{
             "x": round(x),
@@ -158,8 +155,8 @@ def read_name(node: inkex.BaseElement) -> None | NameEntry:
     else:
         address: str = name_and_address[1]
 
-    dy = None if hasattr(node, "data-dy") else node.get("data-dy")
-    s = None if hasattr(node, "data-s") else node.get("data-s")
+    # dy = None if hasattr(node, "data-dy") else node.get("data-dy")
+    # s = None if hasattr(node, "data-s") else node.get("data-s")
 
     # check "unmoved" node (x == 0 and y == 0 and transform is None)
     (x, y) = (node.x, node.y)
@@ -200,7 +197,7 @@ def move_label(
     child = remove_children_by_label(old_group, old_name)
     if child is None:
         return
-    child.label = new_name
+    child.set("inkscape:label", new_name)
     child.transform = None
     child.set("x", None)
     child.set("y", None)
@@ -208,12 +205,12 @@ def move_label(
 
 
 __all__ = [
-    draw_label,
-    draw_label2,
-    draw_label3,
-    draw_name,
-    move_name,
-    read_name,
-    redraw_name,
-    move_label,
+    "draw_label",
+    "draw_label2",
+    "draw_label3",
+    "draw_name",
+    "move_label",
+    "move_name",
+    "read_name",
+    "redraw_name",
 ]

@@ -4,7 +4,9 @@ from .save_addresses import SaveAddresses
 
 
 class GenerateAddresses(SaveAddresses):
-    _group_label = "(Addresses)"
+    def __init__(self) -> None:
+        super().__init__()
+        self._group_label = "(Addresses)"
 
     def _cleanup_addresses(self, layer) -> None:
         for child in list(layer):
@@ -21,7 +23,7 @@ class GenerateAddresses(SaveAddresses):
             return
 
         aparent = inkex.Group()
-        aparent.label = self._group_label
+        aparent.set("inkscape:label", self._group_label)
         for k, ((x, y), bb, href) in self._addresses.items():
             self._generate_addresses_address(aparent, k, x, y, bb, href)
         layer.append(aparent)
@@ -38,4 +40,4 @@ class GenerateAddresses(SaveAddresses):
             self._generate_addresses(node, name)
 
 
-__all__ = [GenerateAddresses]
+__all__ = ["GenerateAddresses"]

@@ -2,10 +2,8 @@ import json
 import re
 
 import inkex
-
 from daijimaps.guards import isGroup, isTextElement, isTspan
 from daijimaps.types import TextInfoJson, TspanInfoJson
-
 
 layer_label_re = re.compile("^[^(].*$")
 
@@ -40,9 +38,7 @@ class ExtractLabels(inkex.OutputExtension):
             './*[@*[name()="inkscape:label"]="Content"]/*[@*[name()="inkscape:label"]="(Labels)"]'
         )
         if not isinstance(xs, list) or len(xs) != 1:
-            xs = layer.xpath(
-                './*[@*[name()="inkscape:label"]="(Labels)"]'
-            )
+            xs = layer.xpath('./*[@*[name()="inkscape:label"]="(Labels)"]')
             if not isinstance(xs, list) or len(xs) != 1:
                 return None
         x = xs[0]

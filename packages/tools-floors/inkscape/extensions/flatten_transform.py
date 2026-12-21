@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import math
 
@@ -35,9 +34,9 @@ class FlattenTransform(inkex.EffectExtension):
         t = node.transform
         translate_only = _is_translate_only(t)
         if translate_only:
-            if isinstance(node, inkex.Use) or isinstance(node, inkex.Rectangle):
+            if isinstance(node, (inkex.Use, inkex.Rectangle)):
                 _translate_x_y(node, t)
-            elif isinstance(node, inkex.Circle) or isinstance(node, inkex.Ellipse):
+            elif isinstance(node, (inkex.Circle, inkex.Ellipse)):
                 _translate_cx_cy(node, t)
             elif isinstance(node, inkex.TextElement):
                 _translate_x_y(node, t)

@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
-from argparse import ArgumentParser
 import json
 import re
-
-
-import inkex
-
+from argparse import ArgumentParser
 
 import daijimaps
+import inkex
 from daijimaps.types import TextInfoJson
-
 
 SPLIT_PATTERN_SEPARATOR_RE = re.compile("^.*@@@.*$")
 
 
 class ImportLabels2(daijimaps.GenerateAddresses):
-    _group_label = "(Unresolved Labels)"
+    def __init__(self) -> None:
+        super().__init__()
+        self._group_label = "(Unresolved Labels)"
 
     def _get_floors_labels_json(self, layer_name: str) -> str | None:
         p = self._get_path(layer_name=layer_name, prefix="floors-labels", suffix="json")

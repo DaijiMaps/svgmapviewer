@@ -1,5 +1,4 @@
 import json
-import math
 import os
 import re
 from typing import Any
@@ -8,9 +7,9 @@ import inkex
 
 from .address_tree import AddressTree
 from .area import calc_area
-from .common import xy2v
 from .guards import isCircle, isEllipse, isGroup, isRectangle, isUse
 from .types import (
+    XY,
     AddressCoords,
     AddressProps,
     AddressString,
@@ -18,12 +17,14 @@ from .types import (
     FacilitiesJson,
     FloorsInfoJson,
     V,
-    XY,
 )
-from .visit_parents import Tree, Parents
+from .visit_parents import Parents, Tree
 
 
 class SaveAddresses(AddressTree):
+    def __init__(self) -> None:
+        super().__init__()
+
     def area(self) -> None | float:
         # use
         # circle / ellipse
@@ -87,7 +88,7 @@ class SaveAddresses(AddressTree):
     def _save_address1(self, node: inkex.BaseElement, prefix: str, label: str) -> None:
         astr = f"{prefix}{label}-{node.label}"
         bb: inkex.BoundingBox = node.shape_box()
-        c: inkex.ImmutableVector2d | None = None
+        c: inkex.ImmutableVector2d | None = bb.center
         p: inkex.ImmutableVector2d | None = None
         a: float | None = None
         rx: float | None = None
@@ -98,20 +99,20 @@ class SaveAddresses(AddressTree):
             y = float(node.get("y") or 0)
             c = inkex.ImmutableVector2d(x, y)
             (a, rx, ry) = calc_area(node)
-        elif isCircle(node):
+        elif isCircle(node) or isEllipse(node):
             c = node.center
             (a, rx, ry) = calc_area(node)
-        elif isEllipse(node):
-            c = node.center
-            (a, rx, ry) = calc_area(node)
-        if c is not None and bb is not None:
-            p = tx.apply_to_point(c)
-            p.x = round(p.x)
-            p.y = round(p.y)
-            hwh = (bb.width + bb.height) * 0.5
-            w = min(bb.width, hwh)
-            dx = (w * 0.8 - bb.width) * 0.5
-            bb = bb.resize(dx, 0)
+        # if c is not None and bb is not None:
+        #    p = tx.apply_to_point(c)
+        #    p.x = round(p.x)
+        #    p.y = round(p.y)
+        #    hwh = (bb.width + bb.height) * 0.5
+        #    w = min(bb.width, hwh)
+        #    dx = (w * 0.8 - bb.width) * 0.5
+        #    bb = bb.resize(dx, 0)
+        else:
+            # XXX
+            return
         self.msg(f"=== _save_address1: {astr} p={p} a={a} rx={rx} ry={ry}")
         if p is not None:
             self._save_address2(astr, p.x, p.y, bb, node.href)
@@ -179,7 +180,7 @@ class SaveAddresses(AddressTree):
         if not isinstance(origins, list) or len(origins) != 1:
             self.msg("_get_origin: not found!")
             return None
-        origin = list(origins)[0]
+        origin = next(iter(origins))
         if not isCircle(origin):
             self.msg("_get_origin: not circle!")
             return None
@@ -201,7 +202,7 @@ class SaveAddresses(AddressTree):
         if not isinstance(viewboxes, list) or len(viewboxes) != 1:
             self.msg(f"_get_viewbox: not found! (name={name})")
             return None
-        viewbox = list(viewboxes)[0]
+        viewbox = next(iter(viewboxes))
         if not isRectangle(viewbox):
             self.msg(f"_get_viewbox: not rectangle! (name={name})")
             return None
@@ -337,4 +338,4 @@ def makedirsAndDump(p: str, j: dict) -> None:
         json.dump(j, f, indent=2, ensure_ascii=False)
 
 
-__all__ = [SaveAddresses]
+__all__ = ["SaveAddresses"]

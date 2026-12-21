@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import json
 
-import inkex
-
 import daijimaps
+import inkex
 
 
 class LoadShops(daijimaps.ResolveNames):
+    def __init__(self) -> None:
+        super().__init__()
+
     def _move_resolved_name(
         self,
         names_group: inkex.Group,

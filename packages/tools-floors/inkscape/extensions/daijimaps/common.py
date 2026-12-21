@@ -1,6 +1,6 @@
 import os
 
-from .types import AddressV, AddressString, V
+from .types import AddressString, AddressV, V
 
 
 # XXX prefer 1 to 1.0
@@ -16,6 +16,9 @@ def xy2v(x, y) -> V:
         "y": unround(y),
         "area": None,
         #'w': r3w if r3w != rw else rw,
+        "rx": None,
+        "ry": None,
+        "rotate": None,
     }
 
 
@@ -47,4 +50,4 @@ def find_layer_file(dir: str, layer: str, prefix: str, suffix: str) -> str | Non
     return None
 
 
-__all__ = [a2astr, a2v, xy2v]
+__all__ = ["a2astr", "a2v", "xy2v"]

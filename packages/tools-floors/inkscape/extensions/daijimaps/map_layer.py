@@ -1,5 +1,6 @@
-import inkex
 from typing import cast
+
+import inkex
 
 
 def fixup_tree_layer(group: inkex.Group) -> None:

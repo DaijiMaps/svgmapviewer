@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
-from argparse import ArgumentParser
 import re
-
-
-import inkex
-
+from argparse import ArgumentParser
 
 import daijimaps
-
+import inkex
 
 SPLIT_PATTERN_SEPARATOR_RE = re.compile("^.*@@@.*$")
 
 
 class ImportLabels(daijimaps.GenerateAddresses):
-    _group_label = "(Unresolved Labels)"
+    def __init__(self) -> None:
+        super().__init__()
+        self._group_label = "(Unresolved Labels)"
 
     def _get_labels_txt(self, layer_name: str) -> str | None:
         p = self._get_path(layer_name=layer_name, prefix="labels", suffix="txt")
@@ -41,7 +38,7 @@ class ImportLabels(daijimaps.GenerateAddresses):
             self.msg("labels.txt not found!")
             return
         with open(path, "r", encoding="utf-8") as fh:
-            texts = [text for text in [line.strip() for line in fh.readlines()]]
+            texts = [text for text in [line.strip() for line in fh]]
             for text in texts:
                 if SPLIT_PATTERN_SEPARATOR_RE.match(text):
                     entries = text.split("@@@")
@@ -50,7 +47,7 @@ class ImportLabels(daijimaps.GenerateAddresses):
                         continue
                     (numbered_name, pat, s, dy) = entries
                     num_words = numbered_name.split(" ")
-                    #if len(num_words) < 2:
+                    # if len(num_words) < 2:
                     #    self.msg(f"invalid numbered name: {numbered_name}")
                     #    continue
                     num = num_words[0]

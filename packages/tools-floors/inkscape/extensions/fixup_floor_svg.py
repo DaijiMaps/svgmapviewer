@@ -9,9 +9,8 @@ class FixupFloorSvg(inkex.EffectExtension):
             if isinstance(content, inkex.Group):
                 # 1. delete display:none
                 floor = content.getparent()
-                if isinstance(floor, inkex.Group):
-                    if "display" in floor.style:
-                        del floor.style["display"]
+                if isinstance(floor, inkex.Group) and "display" in floor.style:
+                    del floor.style["display"]
 
                 # 2. remove Shops
                 for child in list(content):

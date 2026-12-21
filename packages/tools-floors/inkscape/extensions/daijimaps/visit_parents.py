@@ -1,7 +1,7 @@
 import typing
-from typing import Callable
-import inkex
+from collections.abc import Callable
 
+import inkex
 
 type Cont = typing.Literal[0]
 type Skip = typing.Literal[1]
@@ -34,4 +34,13 @@ def _visit_parents(tree: Tree, visitor: Visitor) -> None:
     _visit_parents_inner(tree, [], visitor)
 
 
-__all__ = [Parents, Tree, Visit, Visitor, CONT, SKIP, EXIT, _visit_parents]
+__all__ = [
+    "CONT",
+    "EXIT",
+    "SKIP",
+    "Parents",
+    "Tree",
+    "Visit",
+    "Visitor",
+    "_visit_parents",
+]

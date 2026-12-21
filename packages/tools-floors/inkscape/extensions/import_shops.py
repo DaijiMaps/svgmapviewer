@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import daijimaps
 
 
 class ImportShops(daijimaps.GenerateAddresses):
-    _group_label = "(Unresolved Names)"
+    def __init__(self) -> None:
+        super().__init__()
+        self._group_label = "(Unresolved Names)"
 
     def _get_shops_txt(self, layer_name: str):
         p = self._get_path(layer_name, "names", "txt")
@@ -27,7 +28,7 @@ class ImportShops(daijimaps.GenerateAddresses):
             self.msg("shops.txt not found!")
             return
         with open(path, "r", encoding="utf-8") as fh:
-            texts = [text for text in [line.strip() for line in fh.readlines()]]
+            texts = [text for text in [line.strip() for line in fh]]
             for text in texts:
                 self._draw_shop_names(aparent, text)
 

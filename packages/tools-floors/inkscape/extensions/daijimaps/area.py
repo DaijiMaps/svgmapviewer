@@ -1,6 +1,5 @@
-import inkex
 from inkex.bezier import csparea
-from inkex.elements import Use, Circle, Ellipse
+from inkex.elements import Circle, Ellipse, Use
 
 
 def calc_area_as_path(elem):
@@ -35,5 +34,5 @@ def calc_area(elem) -> tuple[float | None, float | None, float | None]:
 
 
 __all__ = [
-    calc_area,
+    "calc_area",
 ]

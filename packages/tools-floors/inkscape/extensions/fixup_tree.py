@@ -1,7 +1,6 @@
-import inkex
-
 import daijimaps.address_tree
 import daijimaps.map_layer
+import inkex
 
 
 class FixupTree(daijimaps.address_tree.AddressTree):

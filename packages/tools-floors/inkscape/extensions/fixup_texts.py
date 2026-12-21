@@ -1,9 +1,7 @@
 import re
 
 import inkex
-
 from daijimaps.guards import isTextElement, isTspan
-
 
 names_label_re = re.compile("^[(].*Names.*[)]$")
 labels_label_re = re.compile("^[(].*Names.*[)]$")
