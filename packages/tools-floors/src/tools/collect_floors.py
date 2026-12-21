@@ -17,6 +17,7 @@ from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
 class CollectFloorsOpts:
     use_prefix = False
     addresses_json = Path.resolve(Path("./floors-addresses-XXX.json"))
+    names_json = Path.resolve(Path("./floors-names-XXX.json"))
     output_addresses_json = Path.resolve(Path("./astro-addresses.json"))
     output_names_json = Path.resolve(Path("./astro-names.json"))
 
@@ -107,7 +108,8 @@ def split_floors():
 def collect_addresses():
     floor_addresses = {}
     for floor in dict(ctx.floors):
-        floor_addresses[floor] = xload(f"{DATA_DIR}/floors-addresses-{floor}.json")
+        path = str(opts.addresses_json).replace(r"XXX", floor)
+        floor_addresses[floor] = xload(path)
     all_addresses = {}
     for floor, addresses in floor_addresses.items():
         fidx = ctx.floor_to_fidx[floor]
@@ -127,10 +129,8 @@ def collect_addresses():
 def collect_names():
     floor_names = {}
     for floor in dict(ctx.floors):
-        path = str(opts.addresses_json).replace(r"XXX", floor)
-        # eprint(f"loading {path}")
+        path = str(opts.names_json).replace(r"XXX", floor)
         floor_names[floor] = xload(path)
-        # eprint(f"floor_names: {floor}: {floor_names[floor]}")
     all_names = {}
     for floor, names in floor_names.items():
         for name, addrs in names.items():
@@ -150,6 +150,7 @@ def main():
     p.add_argument("-A", "--output-addresses-json", type=Path)
     p.add_argument("-N", "--output-names-json", type=Path)
     p.add_argument("-a", "--addresses-json", type=Path)
+    p.add_argument("-n", "--names-json", type=Path)
     p.add_argument("-p", "--use-prefix", action="store_true")
     args = p.parse_args()
 
@@ -159,6 +160,8 @@ def main():
         opts.output_names_json = Path.resolve(args.output_names_json)
     if args.addresses_json is not None:
         opts.addresses_json = Path.resolve(args.addresses_json)
+    if args.names_json is not None:
+        opts.names_json = Path.resolve(args.names_json)
     if args.use_prefix is not None:
         opts.use_prefix = args.use_prefix
     eprint(f"use_prefix={opts.use_prefix}")
