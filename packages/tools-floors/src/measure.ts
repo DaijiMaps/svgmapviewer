@@ -4,7 +4,7 @@ import { TextMeasureService } from './lib/TextMeasure.js'
 
 const program = Effect.gen(function* () {
   const measurer = yield* TextMeasureService
-  const [elapsed, _res] = yield* measurer
+  const [elapsed] = yield* measurer
     .measure('こんにちは世界')
     .pipe(Effect.repeat({ times: 999 }), Effect.timed)
   const box = yield* measurer.measure('こんにちは世界')
@@ -12,4 +12,4 @@ const program = Effect.gen(function* () {
   console.log(Duration.toMillis(elapsed))
 })
 
-Effect.runPromise(program.pipe(Effect.provide(TextMeasureService.layer)))
+void Effect.runPromise(program.pipe(Effect.provide(TextMeasureService.layer)))

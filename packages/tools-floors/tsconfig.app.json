@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "lib": ["ESNext"],
+    "lib": ["ESNext", "dom"],
     "module": "ESNext",
     "skipLibCheck": true,
     "useDefineForClassFields": true,
@@ -14,7 +14,7 @@
     "isolatedModules": true,
     "declaration": true,
     "declarationDir": "./dist",
-    "isolatedDeclarations": true,
+    "isolatedDeclarations": false,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,

@@ -14,7 +14,9 @@
     "svgmapviewer-tools-floors-regen": "./scripts/regen.sh"
   },
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "build": "rsbuild build"
+  },
   "dependencies": {
     "@effect/platform-node": "^0.108.4",
     "effect": "^4.2.1"
