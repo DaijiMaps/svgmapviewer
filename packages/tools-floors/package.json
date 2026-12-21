@@ -7,6 +7,7 @@
     "gen_labels_svg": "./bin/gen_labels_svg.js",
     "gen_names": "./bin/gen_names.js",
     "get_names_fixup": "./bin/get_names_fixup.js",
+    "resolve-addresses": "./dist/resolve-addresses.js",
     "resolve_labels": "./bin/resolve_labels.js",
     "svgmapviewer-tools-floors-inkex-inkscape": "./scripts/inkex-inkscape",
     "svgmapviewer-tools-floors-inkex-python": "./scripts/inkex-python",
@@ -18,8 +19,9 @@
     "build": "rsbuild build"
   },
   "dependencies": {
-    "@effect/platform-node": "^0.108.4",
-    "effect": "^4.2.1"
+    "@effect/platform-node": "^4.2.1",
+    "effect": "^4.2.1",
+    "flatbush": "^4.10.0"
   },
   "devDependencies": {
     "@rsbuild/core": "^2.3.6",

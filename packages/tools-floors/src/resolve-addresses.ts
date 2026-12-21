@@ -1,19 +1,54 @@
-import { Duration, Effect } from 'effect'
+#!/usr/bin/env node
+import { NodeRuntime, NodeServices } from '@effect/platform-node'
+import { Effect, FileSystem } from 'effect'
+import { Argument, Command } from 'effect/cli'
 
-import { TextMeasureService } from './lib/TextMeasure.js'
+import { resolve_shop_names } from './lib/resolve'
+import {
+  addresses_json_decoder,
+  coords_json_decoder,
+  resolved_names_json_encoder,
+} from './lib/resolve-json'
 
-const program = Effect.gen(function* () {
-  const measurer = yield* TextMeasureService
-  const [elapsed] = yield* measurer
-    .measure('こんにちは世界')
-    .pipe(Effect.repeat({ times: 999 }), Effect.timed)
-  const box = yield* measurer.measure('こんにちは世界')
-  console.log(box)
-  console.log(Duration.toMillis(elapsed))
-})
+const command = Command.make(
+  'resolve-addresses',
+  {
+    addressesJson: Argument.File('addresses-json', { mustExist: true }).pipe(
+      Argument.withDescription('Path to the input addresses JSON file')
+    ),
+    coordsJson: Argument.File('coords-json', { mustExist: true }).pipe(
+      Argument.withDescription('Path to the input coordinates JSON file')
+    ),
+    resolvedAddressesJson: Argument.File('resolved-addresses-json').pipe(
+      Argument.withDescription(
+        'Path to the output resolved addresses JSON file'
+      )
+    ),
+  },
+  Effect.fn('resolveAddresses')(function* ({
+    addressesJson,
+    coordsJson,
+    resolvedAddressesJson,
+  }) {
+    const fs = yield* FileSystem.FileSystem
+    const [addressesRaw, coordsRaw] = yield* Effect.all(
+      [fs.readFileString(addressesJson), fs.readFileString(coordsJson)],
+      { concurrency: 'unbounded' }
+    )
+    const [addresses, coords] = yield* Effect.all(
+      [addresses_json_decoder(addressesRaw), coords_json_decoder(coordsRaw)],
+      { concurrency: 'unbounded' }
+    )
+    const resolved = resolve_shop_names(addresses, coords)
+    yield* fs.writeFileString(
+      resolvedAddressesJson,
+      resolved_names_json_encoder(resolved)
+    )
+  })
+)
 
-void Effect.runPromise(program.pipe(Effect.provide(TextMeasureService.layer)))
-
-/*
-
-*/
+command.pipe(
+  Command.run({ version: '0.3.0' }),
+  Effect.provide(NodeServices.layer),
+  NodeRuntime.runMain
+)
