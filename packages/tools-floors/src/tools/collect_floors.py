@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 
 from tools.common import DATA_DIR, Address, eprint
 from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
@@ -15,6 +16,9 @@ from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
 @dataclass
 class CollectFloorsOpts:
     use_prefix = False
+    addresses_json = Path.resolve(Path("./floors-addresses-XXX.json"))
+    output_addresses_json = Path.resolve(Path("./astro-addresses.json"))
+    output_names_json = Path.resolve(Path("./astro-names.json"))
 
 
 @dataclass
@@ -116,26 +120,26 @@ def collect_addresses():
                 },
             }
             all_addresses[address] = a
-    xdump(all_addresses, f"{DATA_DIR}/astro-addresses.json")
+    xdump(all_addresses, opts.output_addresses_json)
 
 
 # astro src/content/names.json
 def collect_names():
     floor_names = {}
     for floor in dict(ctx.floors):
-        path = f"{DATA_DIR}/floors-names-{floor}.json"
-        eprint(f"loading {path}")
+        path = str(opts.addresses_json).replace(r"XXX", floor)
+        # eprint(f"loading {path}")
         floor_names[floor] = xload(path)
-        eprint(f"floor_names: {floor}: {floor_names[floor]}")
+        # eprint(f"floor_names: {floor}: {floor_names[floor]}")
     all_names = {}
     for floor, names in floor_names.items():
         for name, addrs in names.items():
-            eprint(f"name: {name}")
+            # eprint(f"name: {name}")
             if opts.use_prefix:
                 name = unprefix(name)  # XXX
             all_names.setdefault(name, []).extend(addrs)
 
-    xdump(all_names, f"{DATA_DIR}/astro-names.json")
+    xdump(all_names, opts.output_names_json)
 
 
 ####
@@ -143,9 +147,18 @@ def collect_names():
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("-A", "--output-addresses-json", type=Path)
+    p.add_argument("-N", "--output-names-json", type=Path)
+    p.add_argument("-a", "--addresses-json", type=Path)
     p.add_argument("-p", "--use-prefix", action="store_true")
     args = p.parse_args()
 
+    if args.output_addresses_json is not None:
+        opts.output_addresses_json = Path.resolve(args.output_addresses_json)
+    if args.output_names_json is not None:
+        opts.output_names_json = Path.resolve(args.output_names_json)
+    if args.addresses_json is not None:
+        opts.addresses_json = Path.resolve(args.addresses_json)
     if args.use_prefix is not None:
         opts.use_prefix = args.use_prefix
     eprint(f"use_prefix={opts.use_prefix}")
