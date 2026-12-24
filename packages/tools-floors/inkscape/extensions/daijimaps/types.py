@@ -6,7 +6,7 @@ import inkex
 class V(TypedDict):
     x: float
     y: float
-    area: float | None
+    # area: float | None
     rx: float | None
     ry: float | None
     rotate: float | None
@@ -20,7 +20,7 @@ class Box(TypedDict):
 
 
 class AddressProps(TypedDict):
-    area: float | None
+    # area: float | None
     rx: float | None
     ry: float | None
     rotate: float | None

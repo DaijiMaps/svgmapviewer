@@ -40,6 +40,7 @@ class ResolveNames(SaveAddresses):
     def _exec_resolve(self) -> str:
         exe: str = f"{os.path.dirname(__file__)}/../resolve-addresses"
         return inkex.command.call(
+            "node",
             exe,
             self._layerPaths["addresses"],
             self._layerPaths["tmpUnresolvedNames"],
@@ -113,12 +114,12 @@ class ResolveNames(SaveAddresses):
             (v, _bb, _url) = self._addresses[astr]
             p = self._address_areas.get(astr, None)
             if p is not None:
-                area = p["area"]
+                # area = p["area"]
                 rx = p["rx"]
                 ry = p["ry"]
                 rotate = p["rotate"]
-                if area is not None:
-                    v["area"] = round(area, 2)
+                # if area is not None:
+                #    v["area"] = round(area, 2)
                 if rx is not None:
                     v["rx"] = round(rx, 2)
                 if ry is not None:

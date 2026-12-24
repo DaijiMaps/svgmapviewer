@@ -16,12 +16,14 @@ from diskcache import Cache
 from tools.common import (
     BB,
     Label,
+    LabelParams2,
     eprint,
+    get_label_params2,
     make_spans,
     read_names,
     read_patterns,
 )
-from tools.config import DATA_DIR, FONT_SIZE, LINE_HEIGHT
+from tools.config import FONT_SIZE, LINE_HEIGHT
 from tools.svg import write_svg_footer, write_svg_header
 
 ####
@@ -36,13 +38,7 @@ class GenLabelOpts:
     output_json: bool
     use_prefix: bool
     no_wrap: bool
-
-
-@dataclass
-class LabelParams:
-    scale: float
-    dy: float
-    area: float
+    layer: str = "XXX"
 
 
 @dataclass
@@ -54,7 +50,7 @@ class GenLabelCtx:
 
     id_to_bb: dict[str, BB]
     idx_to_numbered_name: dict[int, str]
-    idx_to_params: dict[int, LabelParams]
+    idx_to_params: dict[int, LabelParams2]
 
     word_to_idx: dict[str, int]
 
@@ -91,11 +87,11 @@ cache = Cache(".gen-labels-cache")
 # where split-patterns.txt has
 # グランドセイコー@@@グランド セイコー
 def gen_labels(names_txt: str) -> None:
-    name_to_pat: dict[str, str] = read_patterns()
+    name_to_pat: dict[str, str] = read_patterns("./split-patterns.txt")
     num_to_name: dict[str, str] = read_names(names_txt, opts.use_prefix)
     name_to_spans: dict[str, str] = make_spans(num_to_name, name_to_pat)
 
-    with open("/tmp/names-patterns.txt", "w", encoding="utf-8") as fh:
+    with open("./.names-patterns.txt", "w", encoding="utf-8") as fh:
         fh.writelines(f"{name}@@@{spans}\n" for name, spans in name_to_spans.items())
 
 
@@ -105,7 +101,7 @@ def gen_labels(names_txt: str) -> None:
 def make_patterns(names_txt: str) -> None:
     gen_labels(names_txt)
 
-    with open("/tmp/names-patterns.txt", "r", encoding="utf-8") as fh:
+    with open("./.names-patterns.txt", "r", encoding="utf-8") as fh:
         for line in fh:
             (name, pat) = line.strip().split("@@@")
             spans = pat.split("///")
@@ -114,7 +110,7 @@ def make_patterns(names_txt: str) -> None:
 
 
 def make_idxs(names_txt: str) -> None:
-    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
+    with open(f"./{names_txt}", "r", encoding="utf-8") as fh:
         for idx, line in enumerate(fh.readlines()):
             numbered_name = line.strip()
             ctx.idx_to_numbered_name[idx] = numbered_name
@@ -144,8 +140,8 @@ def get_num_spans(numbered_name: str) -> list[str]:
     spans = ctx.name_to_spans.get(name, words)
     res = heads + spans
     if opts.no_wrap:
-        res = [" ".join(res)]
-        print("res", res, file=sys.stderr)
+        res = heads + [" ".join(spans)]
+        # print("res", res, file=sys.stderr)
     return res
 
 
@@ -158,14 +154,18 @@ def make_tmp_svg(
     word_idx = 0
     for idx, numbered_name in idx_to_numbered_name.items():
         spans = get_num_spans(numbered_name)
-        if spans is None:
+        if spans == []:
             continue
         svg_texts[idx] = spans
         for word in spans:
             svg_tspans[word] = word_idx
             word_idx = word_idx + 1
 
-    with open("/tmp/gen-labels-names.svg", "w", encoding="utf-8") as fh:
+    with open(
+        f"./.gen-labels-names-{'nowrap-' if opts.no_wrap else ''}{opts.layer}.svg",
+        "w",
+        encoding="utf-8",
+    ) as fh:
         write_svg_header(fh, opts.font_size)
         for idx, spans in svg_texts.items():
             fh.write(f"<text id='text{idx}' text-anchor='middle'>\n")
@@ -182,7 +182,11 @@ def make_tmp_svg(
 
 def get_bboxes() -> dict[str, BB]:
     p = subprocess.Popen(
-        ["inkscape", "-S", "/tmp/gen-labels-names.svg"],
+        [
+            "inkscape",
+            "-S",
+            f"./.gen-labels-names-{'nowrap-' if opts.no_wrap else ''}{opts.layer}.svg",
+        ],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
@@ -205,7 +209,7 @@ def calc_params1(
     idx_to_numbered_name: dict[int, str],
     word_to_idx: dict[str, int],
     opts: GenLabelOpts,
-) -> dict[int, LabelParams]:
+) -> dict[int, LabelParams2]:
     res = {}
     # XXX circle1
     (_cx, cy, _cw, ch) = id_to_bb["circle1"]
@@ -228,41 +232,12 @@ def calc_params1(
 
     for idx, bb in text_id_to_bb.items():
         numbered_name = idx_to_numbered_name[idx]
-        (_x, y, w, h) = bb
-        a = w * h
-        # r = w / h
-
         spans = get_num_spans(numbered_name)
-        if spans is None:
+        if spans == []:
             continue
-        # eprint("word_to_idx", word_to_idx)
-        # eprint("word_idx_to_bb", word_idx_to_bb)
         idxs = [word_to_idx[word] for word in spans]
-        # for idx in idxs:
-        # if idx not in word_idx_to_bb:
-        # eprint(f"idx {idx} not found!")
         bbs = [word_idx_to_bb[idx] for idx in idxs]
-        sas = [w * h for (_x, _y, w, h) in bbs]
-        total_sa: float = sum(sas)
-        eprint(f"{numbered_name} -> {total_sa}")
-
-        # print(f"{numbered_name}: a = {a}; sa = {total_sa}", file=sys.stderr)
-        if total_sa != 0:
-            a = total_sa
-
-        # if a > circle_area:
-        #    pass # print(f"bb too big: numbered_name={numbered_name} a={a}")
-        # if r > 3:
-        #    pass # print(f"bb too wide: numbered_name={numbered_name} r={r}")
-        # if r < 1 / 2:
-        #    pass # print(f"bb too tall: numbered_name={numbered_name} r={r}")
-
-        s = a / opts.circle_area
-
-        # cx = (x - ox) + w / 2
-        cy = (y - oy) + h / 2
-
-        params = LabelParams(1 / s, cy, opts.circle_area)
+        params = get_label_params2(oy, bb, bbs, opts.circle_area)
         res[idx] = params
 
     return res
@@ -285,7 +260,7 @@ def calc_params() -> None:
 
 
 def write_scaled_names_svg() -> None:
-    with open("/tmp/scaled-names.svg", "w", encoding="utf-8") as fh:
+    with open("./.scaled-names.svg", "w", encoding="utf-8") as fh:
         write_svg_header(fh, opts.font_size)
         for idx, numbered_name in ctx.idx_to_numbered_name.items():
             spans = get_num_spans(numbered_name)
@@ -306,7 +281,7 @@ def write_scaled_names_svg() -> None:
 def write_scaled_names_txt1(
     idx_to_numbered_name: dict[int, str],
     name_to_pat: dict[str, str],
-    idx_to_params: dict[int, LabelParams],
+    idx_to_params: dict[int, LabelParams2],
 ) -> list[Label]:
     labels: list[Label] = []
     for idx, numbered_name in idx_to_numbered_name.items():
@@ -322,14 +297,17 @@ def write_scaled_names_txt1(
         # XXX
         # XXX
         # XXX
-        dy = idx_to_params[idx].dy
-        area = idx_to_params[idx].area
+        params = idx_to_params[idx]
+        dy = params.dy
+        area = params.area
+        aratio = params.aratio
         label: Label = {
             "name": numbered_name,
             "pat": pat,
             "s": round(s, 2),
             "dy": round(dy, 2),
             "area": round(area, 2),
+            "aratio": round(aratio, 2),
         }
         labels.append(label)
     return labels
@@ -396,6 +374,8 @@ def main() -> None:
 
     # 5em circle
     opts.circle_area = pow(opts.font_size * 5 / 2, 2) * 3.14
+
+    opts.layer = re.sub(r"^.*names-(.+?)\.txt$", r"\1", str(args.names_txt))
 
     calc_bb(args.names_txt)
 

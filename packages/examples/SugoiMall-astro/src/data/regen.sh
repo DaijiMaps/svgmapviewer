@@ -2,6 +2,8 @@
 
 run='pnpm exec'
 
+$run resolve_shops map.svg >/dev/null
+
 $run gen_names $prefix
 for f in names-*.txt; do
   floor=$f
@@ -17,3 +19,5 @@ for f in names-*.txt; do
   $run gen_labels_svg ${floor} -o floor-labels-${floor}.svg
 done
 $run collect_floors $prefix
+
+$run oxfmt .

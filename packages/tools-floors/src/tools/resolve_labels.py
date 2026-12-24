@@ -3,19 +3,18 @@
 import argparse
 import json
 import math
-import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 from tools.common import FloorAddress, LabelParams, LabelText, LabelTspan
 from tools.config import (
     AREA_RATIO,
-    DATA_DIR,
     FONT_FAMILY,
     FONT_SIZE,
     FONT_WEIGHT,
     LAYER_DEFAULT,
     LINE_HEIGHT,
-    LONG_ARATIO_THRESHOLD,
+    LONG_ARATIO_RATIO,
 )
 
 ####
@@ -29,12 +28,13 @@ class ResolveLabelsOpts:
     font_size = FONT_SIZE
     font_weight = FONT_WEIGHT
     area_ratio = AREA_RATIO
+    long_ratio = LONG_ARATIO_RATIO
     use_prefix = False
-    labels_json = f".labels-{LAYER_DEFAULT}.json"
-    labels_nowrap_json = f".labels-nowrap-{LAYER_DEFAULT}.json"
-    floors_addresses_json = f"floors-addresses-{LAYER_DEFAULT}.json"
-    floors_names_json = f"floors-names-{LAYER_DEFAULT}.json"
-    floors_labels_json = f"floors-labels-{LAYER_DEFAULT}.json"
+    labels_json = "./.labels-XXX.json"
+    labels_nowrap_json = "./.labels-nowrap-XXX.json"
+    floors_addresses_json = "./floors-addresses-XXX.json"
+    floors_names_json = "./floors-names-XXX.json"
+    output_labels_json = "./floors-labels-XXX.json"
 
 
 @dataclass
@@ -59,22 +59,22 @@ ctx = ResolveLabelsCtx([], {}, {}, {}, {}, {}, [])
 
 
 def prepare():
-    with open(f"{DATA_DIR}/{opts.labels_json}", "r", encoding="utf-8") as fh:
+    with open(opts.labels_json, "r", encoding="utf-8") as fh:
         params = json.load(fh)
         for param in params:
             name = param["name"]
             ctx.name_to_params[name] = param
 
-    with open(f"{DATA_DIR}/{opts.labels_nowrap_json}", "r", encoding="utf-8") as fh:
+    with open(opts.labels_nowrap_json, "r", encoding="utf-8") as fh:
         params = json.load(fh)
         for param in params:
             name = param["name"]
             ctx.name_to_params_nowrap[name] = param
 
-    with open(f"{DATA_DIR}/{opts.floors_addresses_json}", "r", encoding="utf-8") as fh:
+    with open(opts.floors_addresses_json, "r", encoding="utf-8") as fh:
         ctx.addresses = json.load(fh)
 
-    with open(f"{DATA_DIR}/{opts.floors_names_json}", "r", encoding="utf-8") as fh:
+    with open(opts.floors_names_json, "r", encoding="utf-8") as fh:
         names = json.load(fh)
         for name, astrs in names.items():
             for astr in astrs:
@@ -127,25 +127,33 @@ def make_label_text_long(
     scale1: float,
     dy: float,
 ) -> LabelText:
-    name = " ".join(words)
-    print(f"long: {name}", file=sys.stderr)
-    return make_label_text([name], x, y, rotate, scale2, scale1, dy)
+    name: list[str] = (
+        [" ".join(words)] if not opts.use_prefix else [words[0], " ".join(words[1:])]
+    )
+    return make_label_text(name, x, y, rotate, scale2, scale1, dy)
 
 
 def calc_transform(
     point: FloorAddress, name: str
 ) -> tuple[float, float, float, float, float, float, bool]:
-    dst = point["area"]
+    # dst = point["area"]
     # print(f"{name}: params.area={src} point.area={dst} s={round(s, 2)}")
-    x = float(point["x"])
-    y = float(point["y"])
-    rx = float(point["rx"])
-    ry = float(point["ry"])
+    x = point["x"]
+    y = point["y"]
+    rx = point["rx"]
+    ry = point["ry"]
 
     aratio = rx / ry if rx > ry else ry / rx
-    long = aratio > LONG_ARATIO_THRESHOLD
+    # long = aratio > LONG_ARATIO_THRESHOLD
+    dst = rx * ry * math.pi
 
-    params = ctx.name_to_params[name] if not long else ctx.name_to_params_nowrap[name]
+    short_params = ctx.name_to_params[name]
+    long_params = ctx.name_to_params_nowrap[name]
+
+    # decide if long (nowrap) label is used or not!
+    long = long_params["aratio"] < aratio * opts.long_ratio
+
+    params = short_params if not long else long_params
     src = params["area"]
     s = params["s"]
     dy = params["dy"]
@@ -197,16 +205,31 @@ def proc() -> None:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("layer", type=str, help='layer (e.g. "1F")')
+    p.add_argument("-L", "--labels-json", type=Path)
+    p.add_argument("-A", "--addresses-json", type=Path)
+    p.add_argument("-N", "--names-json", type=Path)
+    p.add_argument("-O", "--output-labels-json", type=Path)
     p.add_argument("-a", "--area-ratio", type=float)
     p.add_argument("-F", "--font-family", type=str)
     p.add_argument("-f", "--font-size", type=float)
     p.add_argument("-w", "--font-weight", type=float)
     p.add_argument("-l", "--line-height", type=float)
+    p.add_argument("-r", "--long-ratio", type=float)
     p.add_argument("-p", "--use-prefix", action="store_true")
     args = p.parse_args()
 
+    if args.labels_json is not None:
+        opts.labels_json = Path.resolve(args.labels_json)
+    if args.addresses_json is not None:
+        opts.floors_addresses_json = Path.resolve(args.addresses_json)
+    if args.names_json is not None:
+        opts.floors_names_json = Path.resolve(args.names_json)
+    if args.output_labels_json is not None:
+        opts.output_labels_json = Path.resolve(args.output_labels_json)
     if args.area_ratio is not None:
         opts.area_ratio = args.area_ratio
+    if args.long_ratio is not None:
+        opts.long_ratio = args.long_ratio
     if args.font_family is not None:
         opts.font_family = args.font_family
     if args.font_size is not None:
@@ -219,15 +242,15 @@ def main() -> None:
         opts.use_prefix = args.use_prefix
     layer = args.layer
 
-    opts.labels_json = f".labels-{layer}.json"
-    opts.labels_nowrap_json = f".labels-nowrap-{layer}.json"
-    opts.floors_addresses_json = f"floors-addresses-{layer}.json"
-    opts.floors_names_json = f"floors-names-{layer}.json"
-    opts.floors_labels_json = f"floors-labels-{layer}.json"
+    opts.labels_json = opts.labels_json.replace("XXX", layer)
+    opts.labels_nowrap_json = opts.labels_json.replace("XXX", f"nowrap-{layer}")
+    opts.floors_addresses_json = opts.floors_addresses_json.replace("XXX", layer)
+    opts.floors_names_json = opts.floors_names_json.replace("XXX", layer)
+    opts.output_labels_json = opts.output_labels_json.replace("XXX", layer)
 
     prepare()
     proc()
-    with open(f"{DATA_DIR}/{opts.floors_labels_json}", "w", encoding="utf-8") as fh:
+    with open(opts.output_labels_json, "w", encoding="utf-8") as fh:
         json.dump(ctx.texts, fh, ensure_ascii=False, indent=2)
 
 

@@ -3,11 +3,12 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.common import DATA_DIR, Address, eprint
+from tools.common import Address, FloorAddress, eprint
 from tools.config import ASSETS_DIR, FLOORS_JSON, MAP_SVG
 
 ####
@@ -26,13 +27,16 @@ class CollectFloorsOpts:
 class CollectFloorsCtx:
     floors: dict[str, dict[str, str]]
     floor_to_fidx: dict[str, int]
+    floor_addresses: dict[str, dict[str, FloorAddress]]
+    all_addresses: dict[str, Address]
+    all_names: dict[str, list[str]]
 
 
 ####
 
 
 opts = CollectFloorsOpts()
-ctx = CollectFloorsCtx({}, {})
+ctx = CollectFloorsCtx({}, {}, {}, {}, {})
 
 
 ####
@@ -106,23 +110,25 @@ def split_floors():
 
 # astro src/content/addresses.json
 def collect_addresses():
-    floor_addresses = {}
+    # floor_addresses: dict[str, dict[str, FloorAddress]] = {}
     for floor in dict(ctx.floors):
         path = str(opts.addresses_json).replace(r"XXX", floor)
-        floor_addresses[floor] = xload(path)
-    all_addresses = {}
-    for floor, addresses in floor_addresses.items():
+        ctx.floor_addresses[floor] = xload(path)
+    for floor, addresses in ctx.floor_addresses.items():
         fidx = ctx.floor_to_fidx[floor]
-        for address, data in addresses.items():
+        for addressString, fa in addresses.items():
             a: Address = {
                 "fidx": fidx,
                 "coord": {
-                    "x": data["x"],
-                    "y": data["y"],
+                    "x": fa["x"],
+                    "y": fa["y"],
                 },
             }
-            all_addresses[address] = a
-    xdump(all_addresses, opts.output_addresses_json)
+            ctx.all_addresses[addressString] = a
+
+
+def save_addresses():
+    xdump(ctx.all_addresses, opts.output_addresses_json)
 
 
 # astro src/content/names.json
@@ -131,15 +137,29 @@ def collect_names():
     for floor in dict(ctx.floors):
         path = str(opts.names_json).replace(r"XXX", floor)
         floor_names[floor] = xload(path)
-    all_names = {}
-    for floor, names in floor_names.items():
+    for names in floor_names.values():
         for name, addrs in names.items():
             # eprint(f"name: {name}")
             if opts.use_prefix:
                 name = unprefix(name)  # XXX
-            all_names.setdefault(name, []).extend(addrs)
+            ctx.all_names.setdefault(name, []).extend(addrs)
 
-    xdump(all_names, opts.output_names_json)
+
+def collect_facilities():
+    for addresses in ctx.floor_addresses.values():
+        for addressString in addresses:
+            m = re.match(r"^([^-]+?)-Facilities-([^-]+?)-(.+?)$", addressString)
+            if m is None:
+                continue
+            facility_floor = re.sub(r"^A", "", m.group(1))
+            facility_kind = str(m.group(2))
+            facility_index = str(m.group(3))
+            facility_name = f"{facility_kind} {facility_index} @ {facility_floor}"
+            ctx.all_names.setdefault(facility_name, []).extend([addressString])
+
+
+def save_names():
+    xdump(ctx.all_names, opts.output_names_json)
 
 
 ####
@@ -175,6 +195,9 @@ def main():
     split_floors()
     collect_addresses()
     collect_names()
+    collect_facilities()
+    save_addresses()
+    save_names()
 
 
 if __name__ == "__main__":

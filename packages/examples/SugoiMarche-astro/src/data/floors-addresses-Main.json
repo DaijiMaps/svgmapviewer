@@ -2,7 +2,6 @@
   "AMain-Content-(ViewBox)": {
     "x": 0.0,
     "y": 0.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -10,7 +9,6 @@
   "AMain-Shops-1-1": {
     "x": 235.0,
     "y": 360.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -18,7 +16,6 @@
   "AMain-Shops-1-2": {
     "x": 230.0,
     "y": 350.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -26,7 +23,6 @@
   "AMain-Shops-1-3": {
     "x": 220.0,
     "y": 340.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -34,7 +30,6 @@
   "AMain-Shops-1-4": {
     "x": 210.0,
     "y": 330.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -42,7 +37,6 @@
   "AMain-Shops-1-5": {
     "x": 200.0,
     "y": 325.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -50,7 +44,6 @@
   "AMain-Shops-1-6": {
     "x": 190.0,
     "y": 320.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -58,7 +51,6 @@
   "AMain-Shops-1-7": {
     "x": 180.0,
     "y": 315.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -66,7 +58,6 @@
   "AMain-Shops-1-8": {
     "x": 170.0,
     "y": 310.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -74,7 +65,6 @@
   "AMain-Shops-1-9": {
     "x": 150.0,
     "y": 305.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -82,7 +72,6 @@
   "AMain-Shops-1-10": {
     "x": 140.0,
     "y": 300.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -90,7 +79,6 @@
   "AMain-Shops-1-11": {
     "x": 130.0,
     "y": 300.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -98,7 +86,6 @@
   "AMain-Shops-1-12": {
     "x": 95.0,
     "y": 290.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -106,7 +93,6 @@
   "AMain-Shops-1-13": {
     "x": 85.0,
     "y": 285.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -114,7 +100,6 @@
   "AMain-Shops-1-14": {
     "x": 75.0,
     "y": 275.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -122,7 +107,6 @@
   "AMain-Shops-1-15": {
     "x": 60.0,
     "y": 265.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -130,7 +114,6 @@
   "AMain-Shops-1-16": {
     "x": 50.0,
     "y": 255.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -138,7 +121,6 @@
   "AMain-Shops-1-17": {
     "x": 35.0,
     "y": 250.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -146,7 +128,6 @@
   "AMain-Shops-2-1": {
     "x": 260.0,
     "y": 350.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -154,7 +135,6 @@
   "AMain-Shops-2-2": {
     "x": 250.0,
     "y": 340.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -162,7 +142,6 @@
   "AMain-Shops-2-3": {
     "x": 235.0,
     "y": 320.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -170,7 +149,6 @@
   "AMain-Shops-2-4": {
     "x": 225.0,
     "y": 315.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -178,7 +156,6 @@
   "AMain-Shops-2-5": {
     "x": 215.0,
     "y": 310.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -186,7 +163,6 @@
   "AMain-Shops-2-6": {
     "x": 205.0,
     "y": 300.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -194,7 +170,6 @@
   "AMain-Shops-2-7": {
     "x": 170.0,
     "y": 290.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -202,7 +177,6 @@
   "AMain-Shops-2-8": {
     "x": 155.0,
     "y": 285.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -210,7 +184,6 @@
   "AMain-Shops-2-9": {
     "x": 145.0,
     "y": 280.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -218,7 +191,6 @@
   "AMain-Shops-2-10": {
     "x": 115.0,
     "y": 275.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -226,7 +198,6 @@
   "AMain-Shops-2-11": {
     "x": 105.0,
     "y": 270.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -234,7 +205,6 @@
   "AMain-Shops-2-12": {
     "x": 95.0,
     "y": 265.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -242,7 +212,6 @@
   "AMain-Shops-2-13": {
     "x": 90.0,
     "y": 255.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -250,7 +219,6 @@
   "AMain-Shops-2-14": {
     "x": 65.0,
     "y": 240.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -258,7 +226,6 @@
   "AMain-Shops-3-1": {
     "x": 225.0,
     "y": 295.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -266,7 +233,6 @@
   "AMain-Shops-3-2": {
     "x": 235.0,
     "y": 290.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -274,7 +240,6 @@
   "AMain-Shops-3-3": {
     "x": 245.0,
     "y": 285.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -282,7 +247,6 @@
   "AMain-Shops-3-4": {
     "x": 260.0,
     "y": 270.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -290,7 +254,6 @@
   "AMain-Shops-3-5": {
     "x": 265.0,
     "y": 260.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -298,7 +261,6 @@
   "AMain-Shops-3-6": {
     "x": 270.0,
     "y": 245.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -306,7 +268,6 @@
   "AMain-Shops-3-7": {
     "x": 280.0,
     "y": 230.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -314,7 +275,6 @@
   "AMain-Shops-3-8": {
     "x": 285.0,
     "y": 220.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -322,7 +282,6 @@
   "AMain-Shops-3-9": {
     "x": 290.0,
     "y": 195.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -330,7 +289,6 @@
   "AMain-Shops-3-10": {
     "x": 290.0,
     "y": 180.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -338,7 +296,6 @@
   "AMain-Shops-3-11": {
     "x": 290.0,
     "y": 170.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -346,7 +303,6 @@
   "AMain-Shops-3-12": {
     "x": 290.0,
     "y": 155.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -354,7 +310,6 @@
   "AMain-Shops-4-1": {
     "x": 190.0,
     "y": 285.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -362,7 +317,6 @@
   "AMain-Shops-4-2": {
     "x": 200.0,
     "y": 275.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -370,7 +324,6 @@
   "AMain-Shops-4-3": {
     "x": 210.0,
     "y": 275.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -378,7 +331,6 @@
   "AMain-Shops-4-4": {
     "x": 220.0,
     "y": 270.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -386,7 +338,6 @@
   "AMain-Shops-4-5": {
     "x": 235.0,
     "y": 255.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -394,7 +345,6 @@
   "AMain-Shops-4-6": {
     "x": 245.0,
     "y": 245.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -402,7 +352,6 @@
   "AMain-Shops-4-7": {
     "x": 250.0,
     "y": 235.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -410,7 +359,6 @@
   "AMain-Shops-4-8": {
     "x": 265.0,
     "y": 195.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -418,7 +366,6 @@
   "AMain-Shops-4-9": {
     "x": 265.0,
     "y": 185.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -426,7 +373,6 @@
   "AMain-Shops-4-10": {
     "x": 270.0,
     "y": 175.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -434,7 +380,6 @@
   "AMain-Shops-4-11": {
     "x": 270.0,
     "y": 155.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -442,7 +387,6 @@
   "AMain-Shops-5-1": {
     "x": 265.0,
     "y": 140.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -450,7 +394,6 @@
   "AMain-Shops-5-2": {
     "x": 260.0,
     "y": 130.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -458,7 +401,6 @@
   "AMain-Shops-5-3": {
     "x": 255.0,
     "y": 120.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -466,7 +408,6 @@
   "AMain-Shops-5-4": {
     "x": 245.0,
     "y": 110.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -474,7 +415,6 @@
   "AMain-Shops-5-5": {
     "x": 240.0,
     "y": 100.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -482,7 +422,6 @@
   "AMain-Shops-5-6": {
     "x": 220.0,
     "y": 85.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -490,7 +429,6 @@
   "AMain-Shops-5-7": {
     "x": 205.0,
     "y": 75.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -498,7 +436,6 @@
   "AMain-Shops-5-8": {
     "x": 200.0,
     "y": 70.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -506,7 +443,6 @@
   "AMain-Shops-5-9": {
     "x": 190.0,
     "y": 65.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -514,7 +450,6 @@
   "AMain-Shops-5-10": {
     "x": 175.0,
     "y": 55.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -522,7 +457,6 @@
   "AMain-Shops-5-11": {
     "x": 160.0,
     "y": 50.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -530,7 +464,6 @@
   "AMain-Shops-5-12": {
     "x": 150.0,
     "y": 45.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -538,7 +471,6 @@
   "AMain-Shops-6-1": {
     "x": 285.0,
     "y": 135.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -546,7 +478,6 @@
   "AMain-Shops-6-2": {
     "x": 280.0,
     "y": 125.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -554,7 +485,6 @@
   "AMain-Shops-6-3": {
     "x": 275.0,
     "y": 110.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -562,7 +492,6 @@
   "AMain-Shops-6-4": {
     "x": 250.0,
     "y": 75.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -570,7 +499,6 @@
   "AMain-Shops-6-5": {
     "x": 240.0,
     "y": 70.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -578,7 +506,6 @@
   "AMain-Shops-6-6": {
     "x": 235.0,
     "y": 60.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -586,7 +513,6 @@
   "AMain-Shops-6-7": {
     "x": 200.0,
     "y": 45.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -594,7 +520,6 @@
   "AMain-Shops-6-8": {
     "x": 190.0,
     "y": 40.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -602,7 +527,6 @@
   "AMain-Shops-6-9": {
     "x": 180.0,
     "y": 35.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -610,7 +534,6 @@
   "AMain-Shops-6-10": {
     "x": 170.0,
     "y": 30.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -618,7 +541,6 @@
   "AMain-Shops-7-1": {
     "x": 305.0,
     "y": 155.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -626,7 +548,6 @@
   "AMain-Shops-7-2": {
     "x": 320.0,
     "y": 160.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -634,7 +555,6 @@
   "AMain-Shops-7-3": {
     "x": 340.0,
     "y": 155.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -642,7 +562,6 @@
   "AMain-Shops-7-4": {
     "x": 355.0,
     "y": 150.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -650,7 +569,6 @@
   "AMain-Shops-7-5": {
     "x": 300.0,
     "y": 135.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -658,7 +576,6 @@
   "AMain-Shops-7-6": {
     "x": 315.0,
     "y": 135.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -666,7 +583,6 @@
   "AMain-Shops-7-7": {
     "x": 335.0,
     "y": 135.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
@@ -674,15 +590,13 @@
   "AMain-Shops-7-8": {
     "x": 345.0,
     "y": 125.0,
-    "area": 78.54,
     "rx": 5.0,
     "ry": 5.0,
     "rotate": null
   },
   "AMain-Facilities-Parking-1": {
-    "x": 61.6928,
-    "y": 212.063,
-    "area": null,
+    "x": 62.0,
+    "y": 212.0,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -690,39 +604,34 @@
   "AMain-Facilities-Parking-2": {
     "x": 230.0,
     "y": 140.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Water-1": {
-    "x": 337.327,
-    "y": 164.047,
-    "area": null,
+    "x": 337.0,
+    "y": 164.0,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Water-2": {
-    "x": -64.3988,
-    "y": 159.195,
-    "area": null,
+    "x": -64.0,
+    "y": 159.0,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Water-3": {
-    "x": -129.399,
-    "y": -115.805,
-    "area": null,
+    "x": -129.0,
+    "y": -116.0,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Water-4": {
-    "x": -239.399,
-    "y": 79.1953,
-    "area": null,
+    "x": -239.0,
+    "y": 79.0,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -730,7 +639,6 @@
   "AMain-Facilities-Toilet-1": {
     "x": 135.0,
     "y": 105.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -738,7 +646,6 @@
   "AMain-Facilities-Toilet-2": {
     "x": 30.0,
     "y": 260.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -746,7 +653,6 @@
   "AMain-Facilities-Toilet-3": {
     "x": -145.0,
     "y": 175.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -754,23 +660,20 @@
   "AMain-Facilities-Toilet-4": {
     "x": 35.0,
     "y": 155.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Toilet-5": {
-    "x": 217.42,
-    "y": 53.5448,
-    "area": null,
+    "x": 217.0,
+    "y": 54.0,
     "rx": null,
     "ry": null,
     "rotate": null
   },
   "AMain-Facilities-Smoking-1": {
-    "x": 325.767,
-    "y": 337.856,
-    "area": null,
+    "x": 326.0,
+    "y": 338.0,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -778,7 +681,6 @@
   "AMain-Facilities-Smoking-2": {
     "x": -150.0,
     "y": -330.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null
@@ -786,7 +688,6 @@
   "AMain-Facilities-Smoking-3": {
     "x": -230.0,
     "y": -125.0,
-    "area": null,
     "rx": null,
     "ry": null,
     "rotate": null

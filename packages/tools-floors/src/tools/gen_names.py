@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from diskcache import Cache
 
-from tools.config import DATA_DIR
+from tools.common import NameToAddresses
 
 ####
 
@@ -37,8 +37,8 @@ cache = Cache(".gen-names-cache")
 
 def collect_names_by_number1(
     idx_to_names: dict[int, str], idx_to_addresses: dict[int, str]
-) -> dict[str, list[str]]:
-    res = {}
+) -> NameToAddresses:
+    res: NameToAddresses = {}
     for idx, name in idx_to_names.items():
         if idx in idx_to_addresses:
             addresses = idx_to_addresses[idx]
@@ -51,7 +51,7 @@ def collect_names_by_number(floor: str) -> None:
     idx_to_names = {}
 
     # 1. make idx => name mapping
-    with open(f"{DATA_DIR}/names-{floor}.txt", "r", encoding="utf-8") as fh:
+    with open(f"./names-{floor}.txt", "r", encoding="utf-8") as fh:
         for line in fh:
             idx = line.split(" ")[0]
             idx = int(idx)
@@ -59,7 +59,7 @@ def collect_names_by_number(floor: str) -> None:
 
     # 2. make idx => address mapping via number
     idx_to_addresses = {}
-    with open(f"{DATA_DIR}/address-to-number.csv", "r", encoding="utf-8") as fh:
+    with open("./address-to-number.csv", "r", encoding="utf-8") as fh:
         for line in fh:
             (a, i) = line.strip().split(",")
             idx_to_addresses[int(i)] = f"A{floor}-Shops-{a}"
@@ -72,7 +72,7 @@ def collect_names_by_name(floor: str) -> None:
     v = re.compile(rf"^A{floor}-.*$")
 
     # 4. make name => address mapping directly
-    with open(f"{DATA_DIR}/address-to-name.csv", "r", encoding="utf-8") as fh:
+    with open("./address-to-name.csv", "r", encoding="utf-8") as fh:
         rows = csv.reader(fh, delimiter=",", quotechar='"')
         for row in rows:
             a = row[0]
@@ -89,12 +89,12 @@ def write_floor_names(floor: str) -> None:
     # print(name_to_addresses)
 
     # 5. save name => address mapping
-    with open(f"{DATA_DIR}/floors-names-{floor}.json", "w", encoding="utf-8") as fh:
+    with open(f"./floors-names-{floor}.json", "w", encoding="utf-8") as fh:
         json.dump(ctx.name_to_addresses, fh, indent=2, ensure_ascii=False)
 
 
 def handle_floors() -> None:
-    with open(f"{DATA_DIR}/floors.json", "r", encoding="utf-8") as fh:
+    with open("./floors.json", "r", encoding="utf-8") as fh:
         floors = json.load(fh)
         for floor in floors:
             ctx.name_to_addresses = {}

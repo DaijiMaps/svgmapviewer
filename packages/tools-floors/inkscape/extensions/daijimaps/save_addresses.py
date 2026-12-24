@@ -57,7 +57,7 @@ class SaveAddresses(AddressTree):
         p: V = {
             "x": px,
             "y": py,
-            "area": None,
+            # "area": None,
             "rx": None,
             "ry": None,
             "rotate": None,
@@ -73,11 +73,9 @@ class SaveAddresses(AddressTree):
             self._all_points[xy] = []
         self._all_points[xy].append(astr)
 
-    def _save_address_area(
-        self, astr: AddressString, a: float, rx: float, ry: float
-    ) -> None:
+    def _save_address_area(self, astr: AddressString, rx: float, ry: float) -> None:
         p: AddressProps = {
-            "area": a,
+            # "area": a,
             "rx": float(rx),
             "ry": float(ry),
             "rotate": None,
@@ -88,33 +86,26 @@ class SaveAddresses(AddressTree):
     def _save_address1(self, node: inkex.BaseElement, prefix: str, label: str) -> None:
         astr = f"{prefix}{label}-{node.label}"
         bb: inkex.BoundingBox = node.shape_box()
-        c: inkex.ImmutableVector2d | None = None
         p: inkex.ImmutableVector2d | None = None
-        a: float | None = None
+        # a: float | None = None
         rx: float | None = None
         ry: float | None = None
-        tx = node.composed_transform()
-        if isUse(node):
-            x = float(node.get("x") or 0)
-            y = float(node.get("y") or 0)
-            c = inkex.ImmutableVector2d(x, y)
-            (a, rx, ry) = calc_area(node)
-        elif isCircle(node) or isEllipse(node):
-            c = node.center
-            (a, rx, ry) = calc_area(node)
-        if c is not None and bb is not None:
-            p = tx.apply_to_point(c)
-            p.x = round(p.x)
-            p.y = round(p.y)
+        if isUse(node) or isCircle(node) or isEllipse(node):
+            p = bb.center
+            (_a, rx, ry) = calc_area(node)
+        if p is not None and bb is not None:
+            # XXX make `ndigits` configurable
+            p.x = round(p.x, 1)
+            p.y = round(p.y, 1)
             hwh = (bb.width + bb.height) * 0.5
             w = min(bb.width, hwh)
             dx = (w * 0.8 - bb.width) * 0.5
             bb = inkex.BoundingBox((bb.left, bb.right + dx), (bb.top, bb.bottom))
-        self.msg(f"=== _save_address1: {astr} p={p} a={a} rx={rx} ry={ry}")
+        self.msg(f"=== _save_address1: {astr} p={p} rx={rx} ry={ry}")
         if p is not None:
             self._save_address2(astr, p.x, p.y, bb, node.href)
-            if a is not None and rx is not None and ry is not None:
-                self._save_address_area(astr, a, rx, ry)
+            if rx is not None and ry is not None:
+                self._save_address_area(astr, rx, ry)
 
     def _save_addresses(self, node: inkex.Group, prefix: str, label: str) -> None:
         self.msg("=== _save_addresses@SaveAddresses")
@@ -157,11 +148,10 @@ class SaveAddresses(AddressTree):
         for astr, (v, _bb, _href) in self._addresses.items():
             if astr in self._all_address_areas:
                 p = self._all_address_areas[astr]
-                area = p["area"]
                 rx: float | None = p["rx"]
                 ry: float | None = p["ry"]
-                if area is not None:
-                    v["area"] = round(area, 2)
+                # if area is not None:
+                #    v["area"] = round(area, 2)
                 if rx is not None:
                     v["rx"] = round(rx, 2)
                 if ry is not None:
@@ -185,7 +175,7 @@ class SaveAddresses(AddressTree):
         j: V = {
             "x": c.x,
             "y": c.y,
-            "area": None,
+            # "area": None,
             "rx": None,
             "ry": None,
             "rotate": None,

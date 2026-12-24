@@ -3,6 +3,7 @@ import { NodeRuntime, NodeServices } from '@effect/platform-node'
 import { Effect, FileSystem } from 'effect'
 import { Argument, Command } from 'effect/cli'
 
+import pkg from '../package.json'
 import { resolve_shop_names } from './lib/resolve'
 import {
   addresses_json_decoder,
@@ -48,7 +49,7 @@ const command = Command.make(
 )
 
 command.pipe(
-  Command.run({ version: '0.3.0' }),
+  Command.run({ version: pkg.version }),
   Effect.provide(NodeServices.layer),
   NodeRuntime.runMain
 )

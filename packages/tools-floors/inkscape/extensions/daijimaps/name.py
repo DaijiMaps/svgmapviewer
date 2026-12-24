@@ -174,7 +174,7 @@ def read_name(node: inkex.BaseElement) -> None | NameEntry:
         # XXX
         # XXX
         # XXX
-        "area": None,
+        # "area": None,
         "rx": None,
         "ry": None,
         "rotate": None,

@@ -1,7 +1,6 @@
 import sys
 import typing
-
-from tools.config import DATA_DIR
+from dataclasses import dataclass
 
 ####
 
@@ -30,13 +29,22 @@ class LabelParams(typing.TypedDict):
     s: float
     dy: float
     area: float
+    aratio: float
+
+
+@dataclass
+class LabelParams2:
+    scale: float
+    dy: float
+    area: float
+    aratio: float
 
 
 # edited & saved by inkscape
 class FloorAddress(typing.TypedDict):
     x: float
     y: float
-    area: float  #| None
+    # area: float  #| None
     rx: float  #| None
     ry: float  #| None
     rotate: float  #| None
@@ -58,9 +66,13 @@ class Label(typing.TypedDict):
     s: float
     dy: float
     area: float
+    aratio: float
 
 
 type BB = tuple[float, float, float, float]
+
+
+type NameToAddresses = dict[str, list[str]]
 
 
 ####
@@ -78,9 +90,9 @@ def pat_to_spans(pat: str) -> str:
     return "///".join(spans)
 
 
-def read_patterns() -> dict[str, str]:
+def read_patterns(split_patterns_txt: str) -> dict[str, str]:
     name_to_pat: dict[str, str] = {}
-    with open(f"{DATA_DIR}/split-patterns.txt", "r", encoding="utf-8") as fh:
+    with open(split_patterns_txt, "r", encoding="utf-8") as fh:
         for line in fh:
             xs = line.strip().split("@@@")
             if len(xs) != 2:
@@ -96,7 +108,7 @@ def read_patterns() -> dict[str, str]:
 
 def read_names(names_txt: str, use_prefix: bool) -> dict[str, str]:
     num_to_name: dict[str, str] = {}
-    with open(f"{DATA_DIR}/{names_txt}", "r", encoding="utf-8") as fh:
+    with open(names_txt, "r", encoding="utf-8") as fh:
         for line in fh:
             words = line.strip().split(" ")
             num = words[0] if use_prefix else " ".join(words)
@@ -121,3 +133,27 @@ def make_spans(
             # fh.write(f"{name}@@@{pat_to_spans(pat)}\n")
             name_to_spans[name] = pat
     return name_to_spans
+
+
+####
+
+
+def get_label_params2(
+    oy: float, bb: BB, bbs: list[BB], circle_area: float
+) -> LabelParams2:
+    (_x, y, w, h) = bb
+    a = w * h
+    sas = [w * h for (_x, _y, w, h) in bbs]
+    total_sa: float = sum(sas)
+    if total_sa != 0:
+        a = total_sa
+    # if a > circle_area:
+    #    pass # print(f"bb too big: numbered_name={numbered_name} a={a}")
+    # if r > 3:
+    #    pass # print(f"bb too wide: numbered_name={numbered_name} r={r}")
+    # if r < 1 / 2:
+    #    pass # print(f"bb too tall: numbered_name={numbered_name} r={r}")
+    s = a / circle_area
+    cy = (y - oy) + h / 2
+    aratio = w / h if w > h else h / w
+    return LabelParams2(1 / s, cy, circle_area, aratio)

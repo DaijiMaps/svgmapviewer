@@ -2,14 +2,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox=" 0.0 0.0 300.0 600.0">
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 40.0) rotate(90.0) scale(0.1768) scale(1.38)">
     <tspan x="0" y="0.0em">1</tspan>
-    <tspan x="0" y="1.25em">珈琲巡礼</tspan>
-    <tspan x="0" y="2.5em">roots</tspan>
+    <tspan x="0" y="1.25em">珈琲巡礼 roots</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(88.0, 40.0) rotate(90.0) scale(0.1977) scale(1.25)">
     <tspan x="0" y="0.0em">2</tspan>
-    <tspan x="0" y="1.25em">カフェ</tspan>
-    <tspan x="0" y="2.5em">ド</tspan>
-    <tspan x="0" y="3.75em">ノスタルジア</tspan>
+    <tspan x="0" y="1.25em">カフェ ド ノスタルジア</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(112.0, 40.0) rotate(90.0) scale(0.1977) scale(1.42)">
     <tspan x="0" y="0.0em">3</tspan>
@@ -22,8 +19,7 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(68.0, 90.0) rotate(0.0) scale(0.1398) scale(1.32)">
     <tspan x="0" y="0.0em">5</tspan>
-    <tspan x="0" y="1.25em">おやつ処</tspan>
-    <tspan x="0" y="2.5em">よすが</tspan>
+    <tspan x="0" y="1.25em">おやつ処 よすが</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(68.0, 112.0) rotate(0.0) scale(0.1563) scale(1.31)">
     <tspan x="0" y="0.0em">6</tspan>
@@ -37,51 +33,39 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(140.0, 90.0) rotate(0.0) scale(0.1768) scale(1.32)">
     <tspan x="0" y="0.0em">8</tspan>
-    <tspan x="0" y="1.25em">BACKYARD</tspan>
-    <tspan x="0" y="2.5em">COFFEE</tspan>
+    <tspan x="0" y="1.25em">BACKYARD COFFEE</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(140.0, 112.0) rotate(0.0) scale(0.1977) scale(1.31)">
     <tspan x="0" y="0.0em">9</tspan>
-    <tspan x="0" y="1.25em">陽だまり</tspan>
-    <tspan x="0" y="2.5em">マフィン</tspan>
+    <tspan x="0" y="1.25em">陽だまり マフィン</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(140.0, 135.0) rotate(0.0) scale(0.1768) scale(1.35)">
     <tspan x="0" y="0.0em">10</tspan>
-    <tspan x="0" y="1.25em">NEST</tspan>
-    <tspan x="0" y="2.5em">ESPRESSO</tspan>
+    <tspan x="0" y="1.25em">NEST ESPRESSO</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 188.0) rotate(0.0) scale(0.2421) scale(1.24)">
     <tspan x="0" y="0.0em">11</tspan>
-    <tspan x="0" y="1.25em">スープと</tspan>
-    <tspan x="0" y="2.5em">暮らし</tspan>
-    <tspan x="0" y="3.75em">紡ぎ</tspan>
+    <tspan x="0" y="1.25em">スープと 暮らし 紡ぎ</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 212.0) rotate(0.0) scale(0.2421) scale(1.39)">
     <tspan x="0" y="0.0em">12</tspan>
-    <tspan x="0" y="1.25em">琥珀堂</tspan>
-    <tspan x="0" y="2.5em">珈琲</tspan>
+    <tspan x="0" y="1.25em">琥珀堂 珈琲</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 238.0) rotate(0.0) scale(0.2421) scale(1.24)">
     <tspan x="0" y="0.0em">13</tspan>
-    <tspan x="0" y="1.25em">CRAFT</tspan>
-    <tspan x="0" y="2.5em">BEER</tspan>
-    <tspan x="0" y="3.75em">BASEMENT</tspan>
+    <tspan x="0" y="1.25em">CRAFT BEER BASEMENT</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 262.0) rotate(0.0) scale(0.2421) scale(1.3)">
     <tspan x="0" y="0.0em">14</tspan>
-    <tspan x="0" y="1.25em">焼き菓子店</tspan>
-    <tspan x="0" y="2.5em">slow</tspan>
+    <tspan x="0" y="1.25em">焼き菓子店 slow</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 285.0) rotate(0.0) scale(0.2166) scale(1.21)">
     <tspan x="0" y="0.0em">15</tspan>
-    <tspan x="0" y="1.25em">ごはんとお茶</tspan>
-    <tspan x="0" y="2.5em">ひととき</tspan>
+    <tspan x="0" y="1.25em">ごはんとお茶 ひととき</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 315.0) rotate(0.0) scale(0.1531) scale(1.26)">
     <tspan x="0" y="0.0em">16</tspan>
-    <tspan x="0" y="1.25em">GREEN</tspan>
-    <tspan x="0" y="2.5em">SPOON</tspan>
-    <tspan x="0" y="3.75em">STAND</tspan>
+    <tspan x="0" y="1.25em">GREEN SPOON STAND</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 338.0) rotate(0.0) scale(0.1712) scale(1.26)">
     <tspan x="0" y="0.0em">17</tspan>
@@ -95,8 +79,7 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 388.0) rotate(0.0) scale(0.1712) scale(1.36)">
     <tspan x="0" y="0.0em">19</tspan>
-    <tspan x="0" y="1.25em">カレーノ</tspan>
-    <tspan x="0" y="2.5em">トリコ</tspan>
+    <tspan x="0" y="1.25em">カレーノ トリコ</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 412.0) rotate(0.0) scale(0.1712) scale(1.24)">
     <tspan x="0" y="0.0em">20</tspan>
@@ -105,45 +88,35 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(65.0, 435.0) rotate(0.0) scale(0.1531) scale(1.42)">
     <tspan x="0" y="0.0em">21</tspan>
-    <tspan x="0" y="1.25em">LOCAL</tspan>
-    <tspan x="0" y="2.5em">TABLE</tspan>
+    <tspan x="0" y="1.25em">LOCAL TABLE</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 465.0) rotate(0.0) scale(0.2166) scale(1.33)">
     <tspan x="0" y="0.0em">22</tspan>
-    <tspan x="0" y="1.25em">三日月</tspan>
-    <tspan x="0" y="2.5em">ショコラ</tspan>
+    <tspan x="0" y="1.25em">三日月 ショコラ</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 485.0) rotate(0.0) scale(0.2166) scale(1.39)">
     <tspan x="0" y="0.0em">23</tspan>
-    <tspan x="0" y="1.25em">焙煎所</tspan>
-    <tspan x="0" y="2.5em">浮雲</tspan>
+    <tspan x="0" y="1.25em">焙煎所 浮雲</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 505.0) rotate(0.0) scale(0.2166) scale(1.21)">
     <tspan x="0" y="0.0em">24</tspan>
-    <tspan x="0" y="1.25em">Daydream</tspan>
-    <tspan x="0" y="2.5em">Espresso</tspan>
+    <tspan x="0" y="1.25em">Daydream Espresso</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 525.0) rotate(0.0) scale(0.2166) scale(1.25)">
     <tspan x="0" y="0.0em">25</tspan>
-    <tspan x="0" y="1.25em">あおぞら</tspan>
-    <tspan x="0" y="2.5em">キッチカー</tspan>
+    <tspan x="0" y="1.25em">あおぞら キッチカー</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 545.0) rotate(0.0) scale(0.2166) scale(1.23)">
     <tspan x="0" y="0.0em">26</tspan>
-    <tspan x="0" y="1.25em">VINTAGE</tspan>
-    <tspan x="0" y="2.5em">SHOP</tspan>
-    <tspan x="0" y="3.75em">RE:BORN</tspan>
+    <tspan x="0" y="1.25em">VINTAGE SHOP RE:BORN</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(50.0, 568.0) rotate(0.0) scale(0.2421) scale(1.27)">
     <tspan x="0" y="0.0em">27</tspan>
-    <tspan x="0" y="1.25em">古着屋</tspan>
-    <tspan x="0" y="2.5em">朧</tspan>
-    <tspan x="0" y="3.75em">（oboro）</tspan>
+    <tspan x="0" y="1.25em">古着屋 朧 （oboro）</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(128.0, 165.0) rotate(90.0) scale(0.1083) scale(1.31)">
     <tspan x="0" y="0.0em">28</tspan>
-    <tspan x="0" y="1.25em">Parallel</tspan>
-    <tspan x="0" y="2.5em">vintage</tspan>
+    <tspan x="0" y="1.25em">Parallel vintage</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(132.0, 185.0) rotate(0.0) scale(0.1398) scale(1.23)">
     <tspan x="0" y="0.0em">29</tspan>
@@ -152,8 +125,7 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(138.0, 205.0) rotate(0.0) scale(0.1654) scale(1.3)">
     <tspan x="0" y="0.0em">30</tspan>
-    <tspan x="0" y="1.25em">canaria</tspan>
-    <tspan x="0" y="2.5em">clothing</tspan>
+    <tspan x="0" y="1.25em">canaria clothing</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(130.0, 225.0) rotate(0.0) scale(0.125) scale(1.41)">
     <tspan x="0" y="0.0em">31</tspan>
@@ -174,13 +146,11 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(158.0, 245.0) rotate(0.0) scale(0.1654) scale(1.3)">
     <tspan x="0" y="0.0em">34</tspan>
-    <tspan x="0" y="1.25em">洋服屋</tspan>
-    <tspan x="0" y="2.5em">crossroad</tspan>
+    <tspan x="0" y="1.25em">洋服屋 crossroad</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(135.0, 265.0) rotate(0.0) scale(0.1531) scale(1.41)">
     <tspan x="0" y="0.0em">35</tspan>
-    <tspan x="0" y="1.25em">NATIVE</tspan>
-    <tspan x="0" y="2.5em">WEAR</tspan>
+    <tspan x="0" y="1.25em">NATIVE WEAR</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(162.0, 265.0) rotate(0.0) scale(0.1398) scale(1.22)">
     <tspan x="0" y="0.0em">36</tspan>
@@ -189,80 +159,63 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(162.0, 285.0) rotate(0.0) scale(0.1398) scale(1.38)">
     <tspan x="0" y="0.0em">37</tspan>
-    <tspan x="0" y="1.25em">Urban</tspan>
-    <tspan x="0" y="2.5em">Nomad</tspan>
+    <tspan x="0" y="1.25em">Urban Nomad</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(135.0, 285.0) rotate(0.0) scale(0.1531) scale(1.3)">
     <tspan x="0" y="0.0em">38</tspan>
-    <tspan x="0" y="1.25em">衣類堂</tspan>
-    <tspan x="0" y="2.5em">まほろば</tspan>
+    <tspan x="0" y="1.25em">衣類堂 まほろば</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 150.0) rotate(0.0) scale(0.0988) scale(1.27)">
     <tspan x="0" y="0.0em">39</tspan>
-    <tspan x="0" y="1.25em">BLUE</tspan>
-    <tspan x="0" y="2.5em">MOON</tspan>
-    <tspan x="0" y="3.75em">VINTAGE</tspan>
+    <tspan x="0" y="1.25em">BLUE MOON VINTAGE</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(152.0, 160.0) rotate(0.0) scale(0.0988) scale(1.23)">
     <tspan x="0" y="0.0em">40</tspan>
-    <tspan x="0" y="1.25em">旅人の</tspan>
-    <tspan x="0" y="2.5em">クローゼット</tspan>
+    <tspan x="0" y="1.25em">旅人の クローゼット</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(158.0, 170.0) rotate(0.0) scale(0.0988) scale(1.43)">
     <tspan x="0" y="0.0em">41</tspan>
-    <tspan x="0" y="1.25em">Velvet</tspan>
-    <tspan x="0" y="2.5em">Room</tspan>
+    <tspan x="0" y="1.25em">Velvet Room</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(162.0, 180.0) rotate(0.0) scale(0.0988) scale(1.34)">
     <tspan x="0" y="0.0em">42</tspan>
-    <tspan x="0" y="1.25em">キモノノ</tspan>
-    <tspan x="0" y="2.5em">ミライ</tspan>
+    <tspan x="0" y="1.25em">キモノノ ミライ</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(168.0, 190.0) rotate(0.0) scale(0.0988) scale(1.37)">
     <tspan x="0" y="0.0em">43</tspan>
-    <tspan x="0" y="1.25em">ATELIER</tspan>
-    <tspan x="0" y="2.5em">DENIM</tspan>
+    <tspan x="0" y="1.25em">ATELIER DENIM</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(172.0, 200.0) rotate(0.0) scale(0.0988) scale(1.29)">
     <tspan x="0" y="0.0em">44</tspan>
-    <tspan x="0" y="1.25em">昭和</tspan>
-    <tspan x="0" y="2.5em">キネマ</tspan>
-    <tspan x="0" y="3.75em">ウエア</tspan>
+    <tspan x="0" y="1.25em">昭和 キネマ ウエア</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(178.0, 210.0) rotate(0.0) scale(0.0988) scale(1.3)">
     <tspan x="0" y="0.0em">45</tspan>
-    <tspan x="0" y="1.25em">Finders</tspan>
-    <tspan x="0" y="2.5em">Keepers</tspan>
+    <tspan x="0" y="1.25em">Finders Keepers</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(182.0, 220.0) rotate(0.0) scale(0.0988) scale(1.34)">
     <tspan x="0" y="0.0em">46</tspan>
-    <tspan x="0" y="1.25em">布と糸の</tspan>
-    <tspan x="0" y="2.5em">記憶</tspan>
+    <tspan x="0" y="1.25em">布と糸の 記憶</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(188.0, 230.0) rotate(0.0) scale(0.0988) scale(1.39)">
     <tspan x="0" y="0.0em">47</tspan>
-    <tspan x="0" y="1.25em">OVERSIZE</tspan>
-    <tspan x="0" y="2.5em">LAB</tspan>
+    <tspan x="0" y="1.25em">OVERSIZE LAB</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(192.0, 240.0) rotate(0.0) scale(0.0988) scale(1.39)">
     <tspan x="0" y="0.0em">48</tspan>
-    <tspan x="0" y="1.25em">古着屋</tspan>
-    <tspan x="0" y="2.5em">陽炎</tspan>
+    <tspan x="0" y="1.25em">古着屋 陽炎</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(198.0, 250.0) rotate(0.0) scale(0.0988) scale(1.36)">
     <tspan x="0" y="0.0em">49</tspan>
-    <tspan x="0" y="1.25em">Rusty</tspan>
-    <tspan x="0" y="2.5em">Buttons</tspan>
+    <tspan x="0" y="1.25em">Rusty Buttons</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(198.0, 265.0) rotate(0.0) scale(0.1398) scale(1.29)">
     <tspan x="0" y="0.0em">50</tspan>
-    <tspan x="0" y="1.25em">CHRONO</tspan>
-    <tspan x="0" y="2.5em">vintage</tspan>
+    <tspan x="0" y="1.25em">CHRONO vintage</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(198.0, 285.0) rotate(0.0) scale(0.1398) scale(1.3)">
     <tspan x="0" y="0.0em">51</tspan>
-    <tspan x="0" y="1.25em">古道具</tspan>
-    <tspan x="0" y="2.5em">錆と時間</tspan>
+    <tspan x="0" y="1.25em">古道具 錆と時間</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(198.0, 310.0) rotate(90.0) scale(0.1712) scale(1.21)">
     <tspan x="0" y="0.0em">52</tspan>
@@ -292,15 +245,11 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(198.0, 435.0) rotate(0.0) scale(0.1398) scale(1.28)">
     <tspan x="0" y="0.0em">57</tspan>
-    <tspan x="0" y="1.25em">アトリエ</tspan>
-    <tspan x="0" y="2.5em">木漏れ日</tspan>
+    <tspan x="0" y="1.25em">アトリエ 木漏れ日</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 315.0) rotate(0.0) scale(0.2073) scale(1.24)">
     <tspan x="0" y="0.0em">58</tspan>
-    <tspan x="0" y="1.25em">IRON</tspan>
-    <tspan x="0" y="2.5em">&amp;</tspan>
-    <tspan x="0" y="3.75em">WOOD</tspan>
-    <tspan x="0" y="5.0em">FACTORY</tspan>
+    <tspan x="0" y="1.25em">IRON &amp; WOOD FACTORY</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 335.0) rotate(0.0) scale(0.2073) scale(1.55)">
     <tspan x="0" y="0.0em">59</tspan>
@@ -308,29 +257,23 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 355.0) rotate(0.0) scale(0.2073) scale(1.31)">
     <tspan x="0" y="0.0em">60</tspan>
-    <tspan x="0" y="1.25em">Rust</tspan>
-    <tspan x="0" y="2.5em">and</tspan>
-    <tspan x="0" y="3.75em">Glamour</tspan>
+    <tspan x="0" y="1.25em">Rust and Glamour</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 375.0) rotate(0.0) scale(0.2073) scale(1.3)">
     <tspan x="0" y="0.0em">61</tspan>
-    <tspan x="0" y="1.25em">本家</tspan>
-    <tspan x="0" y="2.5em">吉田家具店</tspan>
+    <tspan x="0" y="1.25em">本家 吉田家具店</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 395.0) rotate(0.0) scale(0.2073) scale(1.31)">
     <tspan x="0" y="0.0em">62</tspan>
-    <tspan x="0" y="1.25em">VINTAGE</tspan>
-    <tspan x="0" y="2.5em">FINDERS</tspan>
+    <tspan x="0" y="1.25em">VINTAGE FINDERS</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 415.0) rotate(0.0) scale(0.2073) scale(1.35)">
     <tspan x="0" y="0.0em">63</tspan>
-    <tspan x="0" y="1.25em">木のぼり</tspan>
-    <tspan x="0" y="2.5em">工房</tspan>
+    <tspan x="0" y="1.25em">木のぼり 工房</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(148.0, 435.0) rotate(0.0) scale(0.2073) scale(1.3)">
     <tspan x="0" y="0.0em">64</tspan>
-    <tspan x="0" y="1.25em">記憶の</tspan>
-    <tspan x="0" y="2.5em">引き出し</tspan>
+    <tspan x="0" y="1.25em">記憶の 引き出し</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(205.0, 465.0) rotate(0.0) scale(0.1768) scale(1.21)">
     <tspan x="0" y="0.0em">65</tspan>
@@ -339,38 +282,30 @@
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(205.0, 488.0) rotate(0.0) scale(0.1977) scale(1.31)">
     <tspan x="0" y="0.0em">66</tspan>
-    <tspan x="0" y="1.25em">古道具</tspan>
-    <tspan x="0" y="2.5em">うたたね</tspan>
+    <tspan x="0" y="1.25em">古道具 うたたね</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(205.0, 510.0) rotate(0.0) scale(0.1768) scale(1.34)">
     <tspan x="0" y="0.0em">67</tspan>
-    <tspan x="0" y="1.25em">BRASS</tspan>
-    <tspan x="0" y="2.5em">&amp;</tspan>
-    <tspan x="0" y="3.75em">COPPER</tspan>
+    <tspan x="0" y="1.25em">BRASS &amp; COPPER</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(130.0, 560.0) rotate(90.0) scale(0.1768) scale(1.27)">
     <tspan x="0" y="0.0em">68</tspan>
-    <tspan x="0" y="1.25em">土と木の</tspan>
-    <tspan x="0" y="2.5em">まにまに</tspan>
+    <tspan x="0" y="1.25em">土と木の まにまに</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(150.0, 560.0) rotate(90.0) scale(0.1768) scale(1.23)">
     <tspan x="0" y="0.0em">69</tspan>
-    <tspan x="0" y="1.25em">Heritage</tspan>
-    <tspan x="0" y="2.5em">Antiques</tspan>
+    <tspan x="0" y="1.25em">Heritage Antiques</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(170.0, 560.0) rotate(90.0) scale(0.1768) scale(1.42)">
     <tspan x="0" y="0.0em">70</tspan>
-    <tspan x="0" y="1.25em">道具屋</tspan>
-    <tspan x="0" y="2.5em">ろく</tspan>
+    <tspan x="0" y="1.25em">道具屋 ろく</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(190.0, 560.0) rotate(90.0) scale(0.1768) scale(1.34)">
     <tspan x="0" y="0.0em">71</tspan>
-    <tspan x="0" y="1.25em">硝子細工</tspan>
-    <tspan x="0" y="2.5em">氷華</tspan>
+    <tspan x="0" y="1.25em">硝子細工 氷華</tspan>
   </text>
   <text font-family="'Noto Sans', sans-serif" font-weight="200" font-size="16px" text-anchor="middle" transform="translate(212.0, 560.0) rotate(90.0) scale(0.1977) scale(1.48)">
     <tspan x="0" y="0.0em">72</tspan>
-    <tspan x="0" y="1.25em">atelier</tspan>
-    <tspan x="0" y="2.5em">sora</tspan>
+    <tspan x="0" y="1.25em">atelier sora</tspan>
   </text>
 </svg>

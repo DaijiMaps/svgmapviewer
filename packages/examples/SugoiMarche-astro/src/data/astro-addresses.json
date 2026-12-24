@@ -597,8 +597,8 @@
   "AMain-Facilities-Parking-1": {
     "fidx": 0,
     "coord": {
-      "x": 61.6928,
-      "y": 212.063
+      "x": 62.0,
+      "y": 212.0
     }
   },
   "AMain-Facilities-Parking-2": {
@@ -611,29 +611,29 @@
   "AMain-Facilities-Water-1": {
     "fidx": 0,
     "coord": {
-      "x": 337.327,
-      "y": 164.047
+      "x": 337.0,
+      "y": 164.0
     }
   },
   "AMain-Facilities-Water-2": {
     "fidx": 0,
     "coord": {
-      "x": -64.3988,
-      "y": 159.195
+      "x": -64.0,
+      "y": 159.0
     }
   },
   "AMain-Facilities-Water-3": {
     "fidx": 0,
     "coord": {
-      "x": -129.399,
-      "y": -115.805
+      "x": -129.0,
+      "y": -116.0
     }
   },
   "AMain-Facilities-Water-4": {
     "fidx": 0,
     "coord": {
-      "x": -239.399,
-      "y": 79.1953
+      "x": -239.0,
+      "y": 79.0
     }
   },
   "AMain-Facilities-Toilet-1": {
@@ -667,15 +667,15 @@
   "AMain-Facilities-Toilet-5": {
     "fidx": 0,
     "coord": {
-      "x": 217.42,
-      "y": 53.5448
+      "x": 217.0,
+      "y": 54.0
     }
   },
   "AMain-Facilities-Smoking-1": {
     "fidx": 0,
     "coord": {
-      "x": 325.767,
-      "y": 337.856
+      "x": 326.0,
+      "y": 338.0
     }
   },
   "AMain-Facilities-Smoking-2": {

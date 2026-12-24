@@ -7,7 +7,6 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
 from tools.common import Box, LabelText
-from tools.config import DATA_DIR
 
 ####
 
@@ -120,9 +119,9 @@ def main() -> None:
 
     floors_labels_json = f"floors-labels-{layer}.json"
 
-    with open(f"{DATA_DIR}/viewbox.json", "r", encoding="utf-8") as fh:
+    with open("./viewbox.json", "r", encoding="utf-8") as fh:
         viewbox = json.load(fh)
-    with open(f"{DATA_DIR}/{floors_labels_json}", "r", encoding="utf-8") as fh:
+    with open(f"./{floors_labels_json}", "r", encoding="utf-8") as fh:
         ctx.texts = json.load(fh)
 
     if viewbox is None:

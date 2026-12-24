@@ -2,13 +2,14 @@
   "name": "svgmapviewer-tools-floors",
   "version": "0.3.0",
   "bin": {
-    "collect_floors": "./bin/collect_floors.js",
-    "gen_labels": "./bin/gen_labels.js",
-    "gen_labels_svg": "./bin/gen_labels_svg.js",
-    "gen_names": "./bin/gen_names.js",
-    "get_names_fixup": "./bin/get_names_fixup.js",
+    "collect_floors": "./dist/collect_floors.js",
+    "gen_labels": "./dist/gen_labels.js",
+    "gen_labels_svg": "./dist/gen_labels_svg.js",
+    "gen_names": "./dist/gen_names.js",
+    "gen_names_fixup": "./dist/gen_names_fixup.js",
     "resolve-addresses": "./dist/resolve-addresses.js",
-    "resolve_labels": "./bin/resolve_labels.js",
+    "resolve_labels": "./dist/resolve_labels.js",
+    "resolve_shops": "./dist/resolve_shops.js",
     "svgmapviewer-tools-floors-inkex-inkscape": "./scripts/inkex-inkscape",
     "svgmapviewer-tools-floors-inkex-python": "./scripts/inkex-python",
     "svgmapviewer-tools-floors-labels": "./scripts/labels.sh",
@@ -31,8 +32,13 @@
     "typescript": "^7.0.2"
   },
   "lint-staged": {
-    "*.{ts,tsx}": "oxlint --fix",
-    "*": "oxfmt --write"
+    "*.{astro,css,html,js,json,md,mdx,toml,ts}": "oxfmt --write",
+    "*.{py,pyi}": [
+      "uv tool run ruff check --fix",
+      "uv tool run ruff format",
+      "uv tool run ty check"
+    ],
+    "*.{ts,tsx}": "oxlint --fix"
   },
   "packageManager": "pnpm@12.30.1"
 }
