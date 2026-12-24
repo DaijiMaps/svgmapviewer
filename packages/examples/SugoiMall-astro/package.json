@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
-    "@astrojs/react": "^7.1.10",
-    "astro": "^7.5.2",
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svgmapviewer": "workspace:*",
@@ -27,12 +27,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vite-pwa/astro": "^2.0.5",
-    "cf": "^1.2.0",
+    "cf": "^1.4.0",
     "svgmapviewer-tools-floors": "workspace:*",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "workbox-window": "^7.4.1",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "vite": "^7"

@@ -20,16 +20,16 @@
     "build": "rsbuild build"
   },
   "dependencies": {
-    "@effect/platform-node": "^4.2.1",
-    "effect": "^4.2.1",
+    "@effect/platform-node": "^4.2.2",
+    "effect": "^4.2.2",
     "flatbush": "^4.10.0"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.6",
+    "@rsbuild/core": "^2.3.10",
     "@types/node": "catalog:",
     "html-react-parser": "^6.1.13",
-    "playwright": "^1.65.1",
-    "typescript": "^7.0.2"
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
   },
   "lint-staged": {
     "*.{astro,css,html,js,json,md,mdx,toml,ts}": "oxfmt --write",

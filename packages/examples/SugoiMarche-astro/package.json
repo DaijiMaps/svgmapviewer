@@ -13,9 +13,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/react": "^7.1.11",
     "@xstate/store": "^4.3.0",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svgmapviewer": "workspace:*",
