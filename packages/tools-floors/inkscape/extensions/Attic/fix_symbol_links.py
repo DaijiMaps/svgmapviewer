@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-# coding=utf-8
-
-import inkex
 
 import daijimaps
+import inkex
 
 
 class FixSymbolLinks(daijimaps.AddressTree):
@@ -22,12 +20,12 @@ class FixSymbolLinks(daijimaps.AddressTree):
         return x
 
     def _is_good_use(self, child, kind):
-        if isinstance(child, inkex.Use):
-            if "transform" in child.attrib:
-                if "href" in child.attrib:
-                    if child.attrib["href"] == f"X{kind}":
-                        return True
-        return False
+        return bool(
+            isinstance(child, inkex.Use)
+            and "transform" in child.attrib
+            and "href" in child.attrib
+            and child.attrib["href"] == f"X{kind}"
+        )
 
     def _find_group(self, layer, label) -> inkex.Group | None:
         for child in list(layer):

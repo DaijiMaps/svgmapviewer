@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import csv
 import os
 import re
 
-from lxml import etree
-
 import inkex
+from lxml import etree
 
 
 class LoadSymbols(inkex.EffectExtension):
@@ -19,7 +17,7 @@ class LoadSymbols(inkex.EffectExtension):
     def _find_group(self, group):
         assert isinstance(self._symbols, inkex.Group)
         for node in list(self._symbols):
-            if node.label == group:
+            if node.get("inkscape:label") == group:
                 return node
         return None
 
@@ -40,9 +38,9 @@ class LoadSymbols(inkex.EffectExtension):
             x.append(c)
         s.append(x)
         prev = None
-        for node in list(g):
-            if node.label == v["name"]:
-                prev = node
+        for child in list(g):
+            if child.get("inkscape:label") == v["name"]:
+                prev = child
         g.append(s)
         if prev is not None:
             g.remove(prev)

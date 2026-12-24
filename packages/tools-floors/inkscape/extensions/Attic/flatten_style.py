@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import inkex
-
 
 group_styles = {"display"}
 
@@ -15,6 +13,8 @@ class FlattenStyle(inkex.EffectExtension):
                 if y in node.style:
                     ss[y] = node.style[y]
             for child in list(node):
+                if not isinstance(child, inkex.BaseElement):
+                    continue
                 child.style.add_inherited(node.style)
             node.style = ss
         for child in list(node):

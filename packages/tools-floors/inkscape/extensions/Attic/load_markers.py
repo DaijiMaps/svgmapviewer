@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import copy
 import csv
@@ -18,7 +17,7 @@ class LoadMarkers(inkex.EffectExtension):
     def _find_group(self, group):
         assert isinstance(self._markers, inkex.Group)
         for node in list(self._markers):
-            if node.label == group:
+            if node.get("inkscape:label") == group:
                 return node
         return None
 
@@ -28,9 +27,9 @@ class LoadMarkers(inkex.EffectExtension):
         g.append(node)
         prev = None
         assert isinstance(self._markers, inkex.Group)
-        for node in list(self._markers):
-            if node.label == v["name"]:
-                prev = node
+        for child in list(self._markers):
+            if child.get("inkscape:label") == v["name"]:
+                prev = child
         if prev is not None:
             self._markers.remove(prev)
         self._markers.append(g)

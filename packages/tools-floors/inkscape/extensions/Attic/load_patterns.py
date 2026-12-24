@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import copy
 import csv
 import os
 import re
 
-from lxml import etree
-
 import inkex
+from lxml import etree
 
 
 class LoadPatterns(inkex.EffectExtension):
@@ -20,7 +18,7 @@ class LoadPatterns(inkex.EffectExtension):
     def _find_group(self, group):
         assert isinstance(self._patterns, inkex.Group)
         for node in list(self._patterns):
-            if node.label == group:
+            if node.get("inkscape:label") == group:
                 return node
         return None
 

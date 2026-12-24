@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import inkex
 
@@ -90,9 +89,11 @@ class SymbolLoad(inkex.EffectExtension):
     def effect(self):
         if self.svg.selection:
             for node in self.svg.selection.values():
-                if self._check_group_for_replace(node):
-                    if self._find_symbol_for_replace():
-                        self._replace_symbol()
+                if (
+                    self._check_group_for_replace(node)
+                    and self._find_symbol_for_replace()
+                ):
+                    self._replace_symbol()
 
 
 if __name__ == "__main__":

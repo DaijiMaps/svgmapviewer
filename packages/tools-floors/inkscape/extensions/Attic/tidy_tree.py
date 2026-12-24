@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
-import inkex
 import re
-import daijimaps
-import repeat_path
 
+import daijimaps
+import inkex
+import repeat_path
 
 attrib_styles = inkex.all_properties.keys()
 
@@ -18,10 +17,12 @@ invalid_styles = {
 
 
 class TidyTree(daijimaps.AddressTree):
-    _find_layers_opts = {
-        # include '(Assets)'
-        "skip_ignoring": False
-    }
+    def __init__(self):
+        super().__init__()
+        self._find_layers_opts = {
+            # include '(Assets)'
+            "skip_ignoring": False
+        }
 
     def _fixup_style(self, node):
         if "display" in node.style and node.style["display"] == "inline":
@@ -80,14 +81,12 @@ class TidyTree(daijimaps.AddressTree):
         # if has_stroke and not has_stroke_width:
         #    self.msg(f"fixing stroke-width for {node.label}")
         #    node.attrib["stroke-width"] = "1"
-        if has_marker_start:
-            if node.attrib["marker-start"] != "url(#Triangle)":
-                self.msg(f"fixing marker-start for {node.label}")
-                node.attrib["marker-start"] = "url(#Triangle)"
-        if has_marker_end:
-            if node.attrib["marker-end"] != "url(#Triangle)":
-                self.msg(f"fixing marker-end for {node.label}")
-                node.attrib["marker-end"] = "url(#Triangle)"
+        if has_marker_start and node.attrib["marker-start"] != "url(#Triangle)":
+            self.msg(f"fixing marker-start for {node.label}")
+            node.attrib["marker-start"] = "url(#Triangle)"
+        if has_marker_end and node.attrib["marker-end"] != "url(#Triangle)":
+            self.msg(f"fixing marker-end for {node.label}")
+            node.attrib["marker-end"] = "url(#Triangle)"
         # expand repeat path
         if repeat_path.repeat_path(node):
             self.msg(f"expanding repeat path for {node.label}")
@@ -116,9 +115,7 @@ class TidyTree(daijimaps.AddressTree):
 
     def _fixup_facilities_center(self, kind, child):
         c = None
-        if isinstance(child, inkex.Circle):
-            c = child.center
-        elif isinstance(child, inkex.Ellipse):
+        if isinstance(child, (inkex.Circle, inkex.Ellipse)):
             c = child.center
         if c is None:
             return -1
