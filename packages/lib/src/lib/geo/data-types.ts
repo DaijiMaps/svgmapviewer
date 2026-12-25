@@ -73,8 +73,13 @@ export interface MeasureProperties {
 }
 
 export interface GeoEstimate {
-  refs?: Refs
+  refs: Refs
   power?: number
+}
+
+export interface MapCoordConv {
+  geo2svg: (p: VecVec) => VecVec
+  svg2geo: (p: VecVec) => VecVec
 }
 
 export interface MapCoord {
@@ -87,6 +92,7 @@ export interface MapCoord {
   direct?: boolean // POIs have SVG coords (rather than GEO coords)
   estimate?: GeoEstimate
   meter2svg?: number
+  conv?: MapCoordConv
 }
 
 export const emptyMapCoord: MapCoord = {
