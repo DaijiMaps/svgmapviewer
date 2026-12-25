@@ -10,4 +10,5 @@ export type Key = keyof Ref
 export type Ctx = Readonly<{
   power: number
   refs: Refs
+  globalMatrixFrom: Record<Key, DOMMatrixReadOnly>
 }>
