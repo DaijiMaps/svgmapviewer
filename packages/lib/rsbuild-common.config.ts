@@ -1,7 +1,5 @@
 import path from 'node:path'
 
-import { type ResolveConfig, type SourceConfig } from '@rsbuild/core'
-
 type Pkg = {
   name: string
   version: string
@@ -10,12 +8,10 @@ type Pkg = {
     url: string
   }
 }
-type Alias = ResolveConfig['alias']
-type Define = SourceConfig['define']
 
 type E = [string, string]
 
-export function makeAlias(pkg: Pkg, dirname: string): Alias {
+export function makeAlias(pkg: Pkg, dirname: string): Record<string, string> {
   const dir = (subdir: string): string => path.resolve(dirname, subdir)
   const mapName = (s: string) => s.replace(/^\./, pkg.name)
   const mapPath = (s: string) =>
@@ -29,7 +25,7 @@ export function makeAlias(pkg: Pkg, dirname: string): Alias {
   return alias
 }
 
-export function makeDefine(pkg: Pkg): Define {
+export function makeDefine(pkg: Pkg): Record<string, string | undefined> {
   return {
     'process.env.VERSION': JSON.stringify(pkg.version),
     'process.env.GITHUB': pkg.repository
