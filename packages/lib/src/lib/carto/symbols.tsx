@@ -34,7 +34,7 @@ export function RenderMapSymbols(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              geo2svg={(p) => props.m.transformPoint(p)}
+              geo2svg={props.geo2svg}
             />
           </Fragment>
         )
@@ -63,7 +63,7 @@ export function RenderMapSymbols2(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              geo2svg={(p) => props.m.transformPoint(p)}
+              geo2svg={props.geo2svg}
             />
           </Fragment>
         )

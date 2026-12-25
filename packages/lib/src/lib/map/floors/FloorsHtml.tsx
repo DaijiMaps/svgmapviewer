@@ -62,7 +62,7 @@ function RenderFloorsHtmlContent(
       {props.data.mapCoord.matrix && (
         <RenderMapMarkers2
           {...props}
-          m={props.data.mapCoord.matrix}
+          geo2svg={(p) => props.data.mapCoord.matrix?.transformPoint(p) ?? p}
           mapMarkers={props.render.getMapMarkers()}
           fontSize={16}
         />
