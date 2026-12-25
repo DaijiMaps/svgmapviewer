@@ -265,7 +265,7 @@ export function RenderMapMarkers2(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              m={props.m}
+              geo2svg={(p) => props.m.transformPoint(p)}
             />
           </Fragment>
         )
@@ -285,7 +285,7 @@ function RenderPosition2({ m }: Readonly<RenderMapMarkersProps>): ReactNode {
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      m={m}
+      geo2svg={(p) => m.transformPoint(p)}
     />
   )
 }
@@ -301,7 +301,7 @@ function RenderPositionCircle2({
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      m={m}
+      geo2svg={(p) => m.transformPoint(p)}
     />
   )
 }
