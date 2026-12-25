@@ -1,23 +1,20 @@
 // --- Math helpers for estimate ---
 
+import { vecAdd, vecDiv, vecSub, vecZero, type VecVec } from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
 
 export function distance(p: Point, q: Point): number {
-  return Math.hypot(p.x - q.x, p.y - q.y)
+  const d = vecSub(p, q)
+  return Math.hypot(d.x, d.y)
 }
 
 const makeIsNonCollinear =
   (origin: Ref, key: Key) =>
   (r1: Ref, r2: Ref): boolean => {
-    const o = origin[key]
-    const p = r1[key]
-    const q = r2[key]
-    const dx1 = p.x - o.x
-    const dy1 = p.y - o.y
-    const dx2 = q.x - o.x
-    const dy2 = q.y - o.y
-    const area2 = Math.abs(dx1 * dy2 - dy1 * dx2)
-    return area2 > 1e-7 * Math.hypot(dx1, dy1) * Math.hypot(dx2, dy2)
+    const d1 = vecSub(r1[key], origin[key])
+    const d2 = vecSub(r2[key], origin[key])
+    const area2 = Math.abs(d1.x * d2.y - d1.y * d2.x)
+    return area2 > 1e-7 * Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y)
   }
 
 /** Find two nearby points that are not collinear with the origin. */
@@ -45,11 +42,8 @@ function findPartner(
 }
 
 function centroid(points: Points): Point {
-  const { sx, sy } = points.reduce(
-    (acc, p) => ({ sx: acc.sx + p.x, sy: acc.sy + p.y }),
-    { sx: 0, sy: 0 }
-  )
-  return { x: sx / points.length, y: sy / points.length }
+  const s = points.reduce((acc, p) => vecAdd(acc, p), vecZero)
+  return vecDiv(s, points.length)
 }
 
 type AffineMoments = Readonly<{
@@ -70,18 +64,16 @@ function computeAffineMoments(
 ): AffineMoments {
   return p.reduce(
     (acc, p, i) => {
-      const dx = p.x - op.x
-      const dy = p.y - op.y
-      const du = q[i].x - oq.x
-      const dv = q[i].y - oq.y
+      const d = vecSub(p, op)
+      const u = vecSub(q[i], oq)
       return {
-        sXX: acc.sXX + dx * dx,
-        sYY: acc.sYY + dy * dy,
-        sXY: acc.sXY + dx * dy,
-        sXU: acc.sXU + dx * du,
-        sYU: acc.sYU + dy * du,
-        sXV: acc.sXV + dx * dv,
-        sYV: acc.sYV + dy * dv,
+        sXX: acc.sXX + d.x * d.x,
+        sYY: acc.sYY + d.y * d.y,
+        sXY: acc.sXY + d.x * d.y,
+        sXU: acc.sXU + d.x * u.x,
+        sYU: acc.sYU + d.y * u.x,
+        sXV: acc.sXV + d.x * u.y,
+        sYV: acc.sYV + d.y * u.y,
       }
     },
     { sXX: 0, sYY: 0, sXY: 0, sXU: 0, sYU: 0, sXV: 0, sYV: 0 }
@@ -123,26 +115,23 @@ export function similarityTransform(
   q0: Point,
   q1: Point
 ): Point {
-  const dx = p1.x - p0.x
-  const dy = p1.y - p0.y
-  const lenSq = dx * dx + dy * dy
+  const d = vecSub(p1, p0)
+  const lenSq = d.x * d.x + d.y * d.y
   return lenSq < 1e-12
     ? { ...q0 }
-    : makeSimilarityMatrix(p0, q0, q1, dx, dy, lenSq).transformPoint(o)
+    : makeSimilarityMatrix(p0, q0, q1, d, lenSq).transformPoint(o)
 }
 
 function makeSimilarityMatrix(
   p0: Point,
   q0: Point,
   q1: Point,
-  dx: number,
-  dy: number,
+  d: VecVec,
   lenSq: number
 ): DOMMatrixReadOnly {
-  const du = q1.x - q0.x
-  const dv = q1.y - q0.y
-  const a = (dx * du + dy * dv) / lenSq
-  const b = (dx * dv - dy * du) / lenSq
+  const u = vecSub(q1, q0)
+  const a = (d.x * u.x + d.y * u.y) / lenSq
+  const b = (d.x * u.y - d.y * u.x) / lenSq
   const e = q0.x - a * p0.x + b * p0.y
   const f = q0.y - b * p0.x - a * p0.y
   return new DOMMatrixReadOnly([a, b, -b, a, e, f])

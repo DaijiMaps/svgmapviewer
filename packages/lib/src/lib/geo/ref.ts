@@ -1,3 +1,4 @@
+import { vecAdd, vecDiv, vecScale } from '../vec/prefixed'
 import {
   computeAffineMatrix,
   distance,
@@ -102,10 +103,7 @@ function computeWeightedAverage(
           : globalMatrix
       const localEst = localMatrix.transformPoint(target)
       return {
-        est: {
-          x: acc.est.x + localEst.x * weight,
-          y: acc.est.y + localEst.y * weight,
-        },
+        est: vecAdd(acc.est, vecScale(localEst, weight)),
         weightSum: acc.weightSum + weight,
       }
     },
@@ -122,10 +120,7 @@ function weightedLocalAffine(ctx: Ctx, target: Point, ka: Key, kb: Key): Point {
   // Compute the weighted average of local affine transforms built from each point and 2 non-collinear neighbors
   const { est, weightSum } = computeWeightedAverage(ctx, target, ka, kb, sorted)
 
-  return {
-    x: est.x / weightSum,
-    y: est.y / weightSum,
-  }
+  return vecDiv(est, weightSum)
 }
 
 function globalMatrix(refs: Refs, ka: Key, kb: Key): DOMMatrixReadOnly {
