@@ -10,6 +10,8 @@ import {
 import type { SearchAddress } from '../address'
 import { globalCbs } from '../event/event-global'
 import { notifySearch, searchCbs } from '../event/event-search'
+import type { MapCoord } from '../geo'
+import type { VecVec } from '../vec/prefixed'
 import { fidxAtom } from '../viewer/floors/floors-xstate'
 import { getSearchInfoCommon } from './info'
 import type {
@@ -82,11 +84,7 @@ function searchSend(ev: SearchEvent): void {
 
 searchActor.on('SEARCH', ({ req: { psvg } }) => {
   const cfg = getConfig()
-  if (cfg.mapCoord.matrix === undefined) return
-  const pgeo =
-    cfg.mapCoord.direct === true
-      ? psvg
-      : cfg.mapCoord.matrix.inverse().transformPoint(psvg)
+  const pgeo = svg2Geo(cfg.mapCoord, psvg)
   const fidx = fidxAtom.get()
   const greq: SearchGeoReq = {
     pgeo,
@@ -141,15 +139,27 @@ function handleSearchRes(res: Readonly<SearchAddress>): Promise<void> {
       console.log('info not found!', res)
       return searchSend({ type: 'SEARCH.DONE', res: null })
     } else {
-      if (cfg.mapCoord.matrix === undefined) return
-      const psvg =
-        cfg.mapCoord.direct === true
-          ? res.floorPos.coord
-          : cfg.mapCoord.matrix.transformPoint(res.floorPos.coord)
+      const psvg = geo2Svg(cfg.mapCoord, res.floorPos.coord)
       const fidx = res.floorPos.fidx
       return searchSend({ type: 'SEARCH.DONE', res: { psvg, fidx, info } })
     }
   })
+}
+
+function svg2Geo(mapCoord: Readonly<MapCoord>, psvg: VecVec): VecVec {
+  return mapCoord.conv !== undefined
+    ? mapCoord.conv.svg2geo(psvg)
+    : mapCoord.matrix !== undefined && !mapCoord.direct
+      ? mapCoord.matrix.inverse().transformPoint(psvg)
+      : psvg
+}
+
+function geo2Svg(mapCoord: Readonly<MapCoord>, pgeo: VecVec): VecVec {
+  return mapCoord.conv !== undefined
+    ? mapCoord.conv.geo2svg(pgeo)
+    : mapCoord.matrix !== undefined && !mapCoord.direct
+      ? mapCoord.matrix.transformPoint(pgeo)
+      : pgeo
 }
 
 ////

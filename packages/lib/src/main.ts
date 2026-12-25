@@ -10,6 +10,7 @@ import { isUiRendered } from './lib/ui/Ui'
 import { isContainerRendered } from './lib/viewer/Container'
 import { startAllActors } from './main-actors'
 import { startAllCbs } from './main-cbs'
+import { allCfgCbs } from './main-cfgs'
 import { gameRoot } from './mode/game/Game'
 import { infoRoot } from './mode/info/Info'
 import { settingsRoot } from './mode/settings/Settings'
@@ -33,20 +34,26 @@ function updateConfig(
     height: typeof configUser.height === 'number' ? configUser.height : 0,
   }
 
-  setConfig({
+  const config1 = {
     origViewBox,
     isContainerRendered,
     isUiRendered,
     ...configUser,
-  })
+  }
 
-  const config: SvgMapViewerConfig = {
+  setConfig(config1)
+
+  const config2: SvgMapViewerConfig = {
     ...getConfig(),
     origViewBox,
     ...configUser,
   }
 
-  return config
+  const config3 = allCfgCbs.reduce((cfg, cb) => cb(cfg), config2)
+
+  setConfig(config3)
+
+  return config3
 }
 // XXX
 // XXX

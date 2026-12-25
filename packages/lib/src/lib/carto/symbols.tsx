@@ -7,6 +7,7 @@ import { ZOOM_DURATION_CONTAINER } from '../css'
 import { useMapStyleRef } from '../map/style'
 import { type V } from '../tuple'
 import { trunc2 } from '../utils'
+import type { VecVec } from '../vec/prefixed'
 import {
   useLayoutStyleRef,
   useSvgScaleStyleRef,
@@ -33,7 +34,7 @@ export function RenderMapSymbols(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              m={props.m}
+              geo2svg={props.geo2svg}
             />
           </Fragment>
         )
@@ -62,7 +63,7 @@ export function RenderMapSymbols2(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              m={props.m}
+              geo2svg={props.geo2svg}
             />
           </Fragment>
         )
@@ -125,13 +126,19 @@ const style = `
 */
 `
 
-export function RenderUses(
-  props: Readonly<{ name: string; href: string; vs: V[]; m: DOMMatrixReadOnly }>
-): ReactNode {
+// eslint-disable-next-line functional/no-mixed-types
+type RenderUseProps = Readonly<{
+  readonly name: string
+  readonly href: string
+  readonly vs: readonly V[]
+  readonly geo2svg: (geo: VecVec) => VecVec
+}>
+
+export function RenderUses(props: RenderUseProps): ReactNode {
   return (
     <>
       {props.vs
-        .map(([x, y]) => props.m.transformPoint({ x, y }))
+        .map(([x, y]) => props.geo2svg({ x, y }))
         .map(({ x, y }, j) => (
           <use
             key={j}
@@ -150,13 +157,11 @@ export function RenderUses(
   )
 }
 
-export function RenderUses2(
-  props: Readonly<{ name: string; href: string; vs: V[]; m: DOMMatrixReadOnly }>
-): ReactNode {
+export function RenderUses2(props: RenderUseProps): ReactNode {
   return (
     <>
       {props.vs
-        .map(([x, y]) => props.m.transformPoint({ x, y }))
+        .map(([x, y]) => props.geo2svg({ x, y }))
         .map(({ x, y }, j) => (
           <div
             key={j}
@@ -178,13 +183,11 @@ export function RenderUses2(
   )
 }
 
-export function RenderUses3(
-  props: Readonly<{ name: string; href: string; vs: V[]; m: DOMMatrixReadOnly }>
-): ReactNode {
+export function RenderUses3(props: RenderUseProps): ReactNode {
   return (
     <>
       {props.vs
-        .map(([x, y]) => props.m.transformPoint({ x, y }))
+        .map(([x, y]) => props.geo2svg({ x, y }))
         //.map(() => props.m.transformPoint({ x: 140.148628, y: 36.244937 }))
         .map(({ x, y }, j) => (
           <div

@@ -321,3 +321,5 @@ export interface LabelTspan {
 // SvgMapViewerConfigUser
 
 export type SvgMapViewerConfigUser = Partial<SvgMapViewerConfig>
+
+export type CfgCb = (cfg: Readonly<SvgMapViewerConfig>) => SvgMapViewerConfig

@@ -23,4 +23,16 @@ function eq(a: Vec, b: Vec): boolean {
   return a.x === b.x && a.y === b.y
 }
 
-export { fromV, one, toV, vec, zero, eq }
+function dot(a: Vec, b: Vec): number {
+  return a.x * b.x + a.y * b.y
+}
+
+function cross(a: Vec, b: Vec): number {
+  return a.x * b.y - a.y * b.x
+}
+
+function sq(a: Vec): number {
+  return a.x * a.x + a.y + a.y
+}
+
+export { fromV, one, toV, vec, zero, eq, dot, cross, sq }

@@ -15,6 +15,7 @@ import {
   type OsmPointFeature,
   type OsmPointGeoJSON,
 } from './osm-types'
+import type { Refs } from './ref-types'
 
 export interface OsmMapData {
   areas: MultiPolygonGeoJSON
@@ -71,6 +72,16 @@ export interface MeasureProperties {
   ellipsoidal_distance: number
 }
 
+export interface GeoEstimate {
+  refs: Refs
+  power?: number
+}
+
+export interface MapCoordConv {
+  geo2svg: (p: VecVec) => VecVec
+  svg2geo: (p: VecVec) => VecVec
+}
+
 export interface MapCoord {
   matrix?: DOMMatrixReadOnly
   svgp?: VecVec
@@ -79,7 +90,9 @@ export interface MapCoord {
   geoq?: VecVec
   geolen?: number // meter
   direct?: boolean // POIs have SVG coords (rather than GEO coords)
+  estimate?: GeoEstimate
   meter2svg?: number
+  conv?: MapCoordConv
 }
 
 export const emptyMapCoord: MapCoord = {
