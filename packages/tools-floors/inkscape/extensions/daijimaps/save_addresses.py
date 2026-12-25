@@ -83,15 +83,20 @@ class SaveAddresses(AddressTree):
         self._address_areas[astr] = p
         self._all_address_areas[astr] = p
 
-    def _save_address1(self, node: inkex.BaseElement, prefix: str, label: str) -> None:
+    def _save_address1(self, node: inkex.ShapeElement, prefix: str, label: str) -> None:
         astr = f"{prefix}{label}-{node.label}"
-        bb: inkex.BoundingBox = node.shape_box()
-        p: inkex.ImmutableVector2d | None = None
+        bb: inkex.BoundingBox | None = node.shape_box()
+        if bb is None:
+            return
+        # XXX <use>'s shape_box() returns bb that is already transform'ed
+        tx: inkex.Transform = (
+            node.composed_transform() if not isUse(node) else inkex.Transform()
+        )
+        p: inkex.ImmutableVector2d = tx.apply_to_point(bb.center)
         # a: float | None = None
         rx: float | None = None
         ry: float | None = None
         if isUse(node) or isCircle(node) or isEllipse(node):
-            p = bb.center
             (_a, rx, ry) = calc_area(node)
         if p is not None and bb is not None:
             # XXX make `ndigits` configurable
@@ -110,7 +115,7 @@ class SaveAddresses(AddressTree):
     def _save_addresses(self, node: inkex.Group, prefix: str, label: str) -> None:
         self.msg("=== _save_addresses@SaveAddresses")
         for child in list(node):
-            if not isinstance(child, inkex.BaseElement):
+            if not isinstance(child, inkex.ShapeElement):
                 continue
             if label is None or child.label is None:
                 continue
