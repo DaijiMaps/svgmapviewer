@@ -1,6 +1,10 @@
 import { expect, test } from '@rstest/core'
 
-import { estimateGeoFromSvg, estimateSvgFromGeo, makeRefContext } from './ref'
+import {
+  estimateGeoFromSvg,
+  estimateSvgFromGeo,
+  makeEstimateContext,
+} from './ref'
 import type { Point, Refs } from './ref-types'
 
 function expectPointClose(actual: Point, expected: Point, numDigits = 6) {
@@ -9,14 +13,14 @@ function expectPointClose(actual: Point, expected: Point, numDigits = 6) {
 }
 
 test('empty refs throws', () => {
-  expect(() => makeRefContext([])).toThrow(
+  expect(() => makeEstimateContext([])).toThrow(
     'At least 1 reference point is required.'
   )
 })
 
 test('one ref', () => {
   const refs: Refs = [{ geo: { x: 10, y: 20 }, svg: { x: 110, y: 70 } }]
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 20 }), { x: 110, y: 70 })
   expectPointClose(estimateSvgFromGeo(ctx, { x: 15, y: 25 }), { x: 115, y: 75 })
@@ -30,7 +34,7 @@ test('two refs', () => {
     { geo: { x: 0, y: 0 }, svg: { x: 10, y: 20 } },
     { geo: { x: 1, y: 0 }, svg: { x: 10, y: 22 } },
   ]
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   expectPointClose(estimateSvgFromGeo(ctx, { x: 0, y: 1 }), { x: 8, y: 20 })
   expectPointClose(estimateSvgFromGeo(ctx, { x: 3, y: 4 }), { x: 2, y: 26 })
@@ -42,7 +46,7 @@ test('two refs with identical source points', () => {
     { geo: { x: 5, y: 5 }, svg: { x: 50, y: 60 } },
     { geo: { x: 5, y: 5 }, svg: { x: 80, y: 90 } },
   ]
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 10 }), { x: 50, y: 60 })
 })
@@ -59,7 +63,7 @@ test('three refs', () => {
     { x: 0, y: 10 },
   ]
   const refs: Refs = geos.map((geo) => ({ geo, svg: transform(geo) }))
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   const sample: Point = { x: 4, y: 7 }
   const expectedSvg = transform(sample)
@@ -87,7 +91,7 @@ test('many refs with exact affine transform', () => {
     { x: 139.7005, y: 35.6003 },
   ]
   const refs: Refs = geos.map((geo) => ({ geo, svg: toSvg(geo) }))
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   const sample: Point = { x: 139.7002, y: 35.6007 }
   const expectedSvg = toSvg(sample)
@@ -104,8 +108,8 @@ test('many refs with local warp respects power weighting', () => {
     { geo: { x: 0, y: 10 }, svg: { x: 0, y: 10 } },
     { geo: { x: 10, y: 10 }, svg: { x: 12, y: 12 } },
   ]
-  const ctxLow = makeRefContext(refs, 1)
-  const ctxHigh = makeRefContext(refs, 4)
+  const ctxLow = makeEstimateContext(refs, 1)
+  const ctxHigh = makeEstimateContext(refs, 4)
 
   // Exact match returns reference point directly
   expectPointClose(estimateSvgFromGeo(ctxLow, { x: 10, y: 10 }), {
@@ -132,7 +136,7 @@ test('collinear refs fall back to translation', () => {
     { geo: { x: 1, y: 1 }, svg: { x: 11, y: 21 } },
     { geo: { x: 2, y: 2 }, svg: { x: 12, y: 22 } },
   ]
-  const ctx = makeRefContext(refs)
+  const ctx = makeEstimateContext(refs)
 
   expectPointClose(estimateSvgFromGeo(ctx, { x: 3, y: 5 }), { x: 13, y: 25 })
 })

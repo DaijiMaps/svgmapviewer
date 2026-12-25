@@ -16,7 +16,7 @@ function fail(message: string): never {
  * @param refs Array of reference points (3 or more recommended).
  * @param power Distance decay exponent (default 2; higher values give more weight to nearby reference points).
  */
-export function makeRefContext(refs: Refs, power = 2): Ctx {
+export function makeEstimateContext(refs: Refs, power = 2): Ctx {
   const globalMatrixFrom: Ctx['globalMatrixFrom'] = {
     geo: globalMatrix(refs, 'geo', 'svg'),
     svg: globalMatrix(refs, 'svg', 'geo'),
