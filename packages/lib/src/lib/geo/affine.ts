@@ -7,12 +7,15 @@ export function distance(p: Point, q: Point): number {
 }
 
 const makeIsNonCollinear =
-  (key: Key, p0: Point) =>
+  (origin: Ref, key: Key) =>
   (r1: Ref, r2: Ref): boolean => {
-    const dx1 = r1[key].x - p0.x
-    const dy1 = r1[key].y - p0.y
-    const dx2 = r2[key].x - p0.x
-    const dy2 = r2[key].y - p0.y
+    const o = origin[key]
+    const p = r1[key]
+    const q = r2[key]
+    const dx1 = p.x - o.x
+    const dy1 = p.y - o.y
+    const dx2 = q.x - o.x
+    const dy2 = q.y - o.y
     const area2 = Math.abs(dx1 * dy2 - dy1 * dx2)
     return area2 > 1e-7 * Math.hypot(dx1, dy1) * Math.hypot(dx2, dy2)
   }
@@ -24,8 +27,7 @@ export function findNonCollinearNeighbors(
   key: Key
 ): RefPair | null {
   const others = candidates.filter((c) => c !== origin)
-  const p0 = origin[key]
-  const f = makeIsNonCollinear(key, p0)
+  const f = makeIsNonCollinear(origin, key)
   return others.reduce<RefPair | null>(
     (found, r1, i) => (found !== null ? found : findPartner(others, i, r1, f)),
     null

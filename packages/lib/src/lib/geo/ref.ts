@@ -43,23 +43,18 @@ export function estimateGeoFromSvg(ctx: Ctx, svg: Point): Point {
 /**
  * Local affine interpolation using IDW (Inverse Distance Weighting).
  */
-function interpolate(ctx: Ctx, target: Point, fromKey: Key, toKey: Key): Point {
+function interpolate(ctx: Ctx, target: Point, ka: Key, kb: Key): Point {
   return ctx.refs.length === 1
-    ? interpolateOne(ctx.refs[0], target, fromKey, toKey)
+    ? interpolateOne(ctx.refs[0], target, ka, kb)
     : ctx.refs.length === 2
-      ? interpolateTwo(ctx.refs[0], ctx.refs[1], target, fromKey, toKey)
-      : interpolateMany(ctx, target, fromKey, toKey)
+      ? interpolateTwo(ctx.refs[0], ctx.refs[1], target, ka, kb)
+      : interpolateMany(ctx, target, ka, kb)
 }
 
 // Single reference point: translation only
-function interpolateOne(
-  p: Ref,
-  target: Point,
-  fromKey: Key,
-  toKey: Key
-): Point {
+function interpolateOne(p: Ref, target: Point, ka: Key, kb: Key): Point {
   return new DOMMatrixReadOnly()
-    .translate(p[toKey].x - p[fromKey].x, p[toKey].y - p[fromKey].y)
+    .translate(p[kb].x - p[ka].x, p[kb].y - p[ka].y)
     .transformPoint(target)
 }
 
@@ -68,71 +63,74 @@ function interpolateTwo(
   p: Ref,
   q: Ref,
   target: Point,
-  fromKey: Key,
-  toKey: Key
+  ka: Key,
+  kb: Key
 ): Point {
-  return similarityTransform(target, p[fromKey], q[fromKey], p[toKey], q[toKey])
+  return similarityTransform(target, p[ka], q[ka], p[kb], q[kb])
 }
 
-function interpolateMany(
-  ctx: Ctx,
-  target: Point,
-  fromKey: Key,
-  toKey: Key
-): Point {
+function interpolateMany(ctx: Ctx, target: Point, ka: Key, kb: Key): Point {
   // If the target nearly coincides with a reference point, return its mapped coordinates directly
-  const exact = ctx.refs.find((ref) => distance(target, ref[fromKey]) < 1e-9)
+  const exact = ctx.refs.find((ref) => distance(target, ref[ka]) < 1e-9)
   return exact !== undefined
-    ? { ...exact[toKey] }
-    : weightedLocalAffine(ctx, target, fromKey, toKey)
+    ? { ...exact[kb] }
+    : weightedLocalAffine(ctx, target, ka, kb)
 }
 
-function weightedLocalAffine(
+function computeWeightedAverage(
   ctx: Ctx,
   target: Point,
-  fromKey: Key,
-  toKey: Key
-): Point {
-  // Sort reference points by distance to the target (nearest first)
-  const sorted = ctx.refs.toSorted(
-    (a, b) => distance(target, a[fromKey]) - distance(target, b[fromKey])
-  )
-
+  ka: Key,
+  kb: Key,
+  sorted: Refs
+) {
   // Compute global affine transform (least squares) as a fallback
-  const globalMatrix = ctx.globalMatrixFrom[fromKey]
+  const globalMatrix = ctx.globalMatrixFrom[ka]
 
   // Compute the weighted average of local affine transforms built from each point and 2 non-collinear neighbors
-  const { estX, estY, weightSum } = sorted.reduce(
+  return sorted.reduce(
     (acc, p0) => {
-      const d = distance(target, p0[fromKey])
+      const d = distance(target, p0[ka])
       const weight = 1 / Math.pow(d, ctx.power)
-      const neighbors = findNonCollinearNeighbors(p0, sorted, fromKey)
-      const localMatrix =
+      const neighbors = findNonCollinearNeighbors(p0, sorted, ka)
+      const localMatrix: DOMMatrixReadOnly =
         neighbors !== null
           ? computeAffineMatrix(
-              [p0[fromKey], neighbors[0][fromKey], neighbors[1][fromKey]],
-              [p0[toKey], neighbors[0][toKey], neighbors[1][toKey]]
+              [p0[ka], neighbors[0][ka], neighbors[1][ka]],
+              [p0[kb], neighbors[0][kb], neighbors[1][kb]]
             )
           : globalMatrix
       const localEst = localMatrix.transformPoint(target)
       return {
-        estX: acc.estX + localEst.x * weight,
-        estY: acc.estY + localEst.y * weight,
+        est: {
+          x: acc.est.x + localEst.x * weight,
+          y: acc.est.y + localEst.y * weight,
+        },
         weightSum: acc.weightSum + weight,
       }
     },
-    { estX: 0, estY: 0, weightSum: 0 }
+    { est: { x: 0, y: 0 }, weightSum: 0 }
+  )
+}
+
+function weightedLocalAffine(ctx: Ctx, target: Point, ka: Key, kb: Key): Point {
+  // Sort reference points by distance to the target (nearest first)
+  const sorted = ctx.refs.toSorted(
+    (a, b) => distance(target, a[ka]) - distance(target, b[ka])
   )
 
+  // Compute the weighted average of local affine transforms built from each point and 2 non-collinear neighbors
+  const { est, weightSum } = computeWeightedAverage(ctx, target, ka, kb, sorted)
+
   return {
-    x: estX / weightSum,
-    y: estY / weightSum,
+    x: est.x / weightSum,
+    y: est.y / weightSum,
   }
 }
 
-function globalMatrix(refs: Refs, fromKey: Key, toKey: Key): DOMMatrixReadOnly {
+function globalMatrix(refs: Refs, ka: Key, kb: Key): DOMMatrixReadOnly {
   return computeAffineMatrix(
-    refs.map((r) => r[fromKey]),
-    refs.map((r) => r[toKey])
+    refs.map((r) => r[ka]),
+    refs.map((r) => r[kb])
   )
 }
