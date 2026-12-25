@@ -1,21 +1,21 @@
 // --- Math helpers for estimate ---
 
-import { vecAdd, vecDiv, vecSub, vecZero, type VecVec } from '../vec/prefixed'
+import {
+  vecAdd,
+  vecDiv,
+  vecCross,
+  vecSq,
+  vecSub,
+  vecZero,
+  type VecVec,
+  vecDot,
+} from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
 
 export function distance(p: Point, q: Point): number {
   const d = vecSub(p, q)
   return Math.hypot(d.x, d.y)
 }
-
-const makeIsNonCollinear =
-  (origin: Ref, key: Key) =>
-  (r1: Ref, r2: Ref): boolean => {
-    const d1 = vecSub(r1[key], origin[key])
-    const d2 = vecSub(r2[key], origin[key])
-    const area2 = Math.abs(d1.x * d2.y - d1.y * d2.x)
-    return area2 > 1e-7 * Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y)
-  }
 
 /** Find two nearby points that are not collinear with the origin. */
 export function findNonCollinearNeighbors(
@@ -24,12 +24,22 @@ export function findNonCollinearNeighbors(
   key: Key
 ): RefPair | null {
   const others = candidates.filter((c) => c !== origin)
-  const f = makeIsNonCollinear(origin, key)
+  const isNonCollinear = makeIsNonCollinear(origin, key)
   return others.reduce<RefPair | null>(
-    (found, r1, i) => (found !== null ? found : findPartner(others, i, r1, f)),
+    (found, r1, i) =>
+      found !== null ? found : findPartner(others, i, r1, isNonCollinear),
     null
   )
 }
+
+const makeIsNonCollinear =
+  (origin: Ref, key: Key) =>
+  (r1: Ref, r2: Ref): boolean => {
+    const d1 = vecSub(r1[key], origin[key])
+    const d2 = vecSub(r2[key], origin[key])
+    const area2 = Math.abs(vecCross(d1, d2))
+    return area2 > 1e-7 * Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y)
+  }
 
 function findPartner(
   others: Refs,
@@ -56,16 +66,28 @@ type AffineMoments = Readonly<{
   sYV: number
 }>
 
+/** Compute an affine transform matrix using centroid-centered least squares. */
+export function computeAffineMatrix(ps: Points, qs: Points): DOMMatrixReadOnly {
+  const op = centroid(ps)
+  const oq = centroid(qs)
+  const m: AffineMoments = computeAffineMoments(ps, qs, op, oq)
+  const det = m.sXX * m.sYY - m.sXY * m.sXY
+  const d = vecSub(oq, op)
+  return Math.abs(det) <= 1e-12 * m.sXX * m.sYY
+    ? new DOMMatrixReadOnly().translate(d.x, d.y)
+    : buildAffineMatrix(op, oq, m, det)
+}
+
 function computeAffineMoments(
-  p: Points,
-  q: Points,
+  ps: Points,
+  qs: Points,
   op: Point,
   oq: Point
 ): AffineMoments {
-  return p.reduce(
+  return ps.reduce(
     (acc, p, i) => {
       const d = vecSub(p, op)
-      const u = vecSub(q[i], oq)
+      const u = vecSub(qs[i], oq)
       return {
         sXX: acc.sXX + d.x * d.x,
         sYY: acc.sYY + d.y * d.y,
@@ -78,17 +100,6 @@ function computeAffineMoments(
     },
     { sXX: 0, sYY: 0, sXY: 0, sXU: 0, sYU: 0, sXV: 0, sYV: 0 }
   )
-}
-
-/** Compute an affine transform matrix using centroid-centered least squares. */
-export function computeAffineMatrix(p: Points, q: Points): DOMMatrixReadOnly {
-  const op = centroid(p)
-  const oq = centroid(q)
-  const m: AffineMoments = computeAffineMoments(p, q, op, oq)
-  const det = m.sXX * m.sYY - m.sXY * m.sXY
-  return Math.abs(det) <= 1e-12 * m.sXX * m.sYY
-    ? new DOMMatrixReadOnly().translate(oq.x - op.x, oq.y - op.y)
-    : buildAffineMatrix(op, oq, m, det)
 }
 
 function buildAffineMatrix(
@@ -116,7 +127,7 @@ export function similarityTransform(
   q1: Point
 ): Point {
   const d = vecSub(p1, p0)
-  const lenSq = d.x * d.x + d.y * d.y
+  const lenSq = vecSq(d)
   return lenSq < 1e-12
     ? { ...q0 }
     : makeSimilarityMatrix(p0, q0, q1, d, lenSq).transformPoint(o)
@@ -130,8 +141,8 @@ function makeSimilarityMatrix(
   lenSq: number
 ): DOMMatrixReadOnly {
   const u = vecSub(q1, q0)
-  const a = (d.x * u.x + d.y * u.y) / lenSq
-  const b = (d.x * u.y - d.y * u.x) / lenSq
+  const a = vecDot(d, u) / lenSq
+  const b = vecCross(d, u) / lenSq
   const e = q0.x - a * p0.x + b * p0.y
   const f = q0.y - b * p0.x - a * p0.y
   return new DOMMatrixReadOnly([a, b, -b, a, e, f])
