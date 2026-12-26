@@ -71,4 +71,4 @@ export {
 } from './search'
 export { type OsmSearchEntry } from './search-types'
 
-export { geo2Svg, svg2Geo } from './coord'
+export { geo2svg, svg2geo } from './coord'

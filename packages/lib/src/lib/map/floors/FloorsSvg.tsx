@@ -13,7 +13,7 @@ import {
 } from '../../../types'
 import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
-import { geo2Svg, type MapCoord } from '../../geo'
+import { geo2svg, type MapCoord } from '../../geo'
 import { usePosition } from '../../position'
 import { useLayout2 } from '../../style/style-react'
 import {
@@ -202,7 +202,7 @@ function usePositionSvg(coord: Readonly<MapCoord>): {
 } {
   const position = usePosition()
   // XXX scale accuracy (m) to svg
-  const p = geo2Svg(coord, {
+  const p = geo2svg(coord, {
     x: position?.coords.longitude ?? 0,
     y: position?.coords.latitude ?? 0,
   })

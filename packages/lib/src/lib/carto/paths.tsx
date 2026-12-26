@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { type OsmDataConfig, type OsmRenderMapProps } from '../../types'
-import { geo2Svg } from '../geo'
+import { geo2svg } from '../geo'
 import type { VecConv } from '../vec/prefixed'
 import { lineOps } from './paths-line'
 import { multiPolygonOps } from './paths-multipolygon'
@@ -23,7 +23,7 @@ export function RenderMapPaths(
               {layer.map((l, j) => (
                 <Fragment key={j}>
                   {layerToPaths(l, props.data, (p) =>
-                    geo2Svg(props.data.mapCoord, p)
+                    geo2svg(props.data.mapCoord, p)
                   )}
                 </Fragment>
               ))}
@@ -31,7 +31,7 @@ export function RenderMapPaths(
           ) : (
             <>
               {layerToPaths(layer, props.data, (p) =>
-                geo2Svg(props.data.mapCoord, p)
+                geo2svg(props.data.mapCoord, p)
               )}
             </>
           )}

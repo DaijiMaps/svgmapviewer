@@ -14,7 +14,7 @@ import { RenderMapMarkers } from '../carto'
 import { RenderMarkerUses } from '../carto/markers'
 import { entryToVs } from '../carto/point'
 import { useShadowRoot } from '../dom'
-import { geo2Svg } from '../geo'
+import { geo2svg } from '../geo'
 import { useLayoutConfig, useLayoutSvg } from '../style/style-react'
 import { trunc2 } from '../utils'
 import { type VecVec } from '../vec/prefixed'
@@ -96,7 +96,7 @@ function MapSvgMarkersDefs(
     <svg ref={ref} id="map-svg-markers-defs">
       <RenderMapMarkers
         {...props}
-        geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
+        geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
         mapMarkers={props.render.getMapMarkers()}
         fontSize={fontSize}
       >

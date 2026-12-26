@@ -9,7 +9,7 @@ import {
 } from '../../../types'
 import { RenderMapMarkers2 } from '../../carto/markers'
 import { useShadowRoot } from '../../dom'
-import { geo2Svg } from '../../geo'
+import { geo2svg } from '../../geo'
 import { useFloorRef } from '../../viewer/floors/style'
 import { useLayoutStyleRef } from '../../viewer/layout/style-layout'
 import { MapSvgMarkersDefs } from '../MapHtml'
@@ -63,7 +63,7 @@ function RenderFloorsHtmlContent(
       {props.data.mapCoord.matrix && (
         <RenderMapMarkers2
           {...props}
-          geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
+          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
           mapMarkers={props.render.getMapMarkers()}
           fontSize={16}
         />

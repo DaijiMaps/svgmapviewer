@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
-import { geo2Svg, type MapCoord } from '../geo'
+import { geo2svg, type MapCoord } from '../geo'
 import { type V } from '../tuple'
 import { entryToVs } from './point'
 import { type OsmMapObjects } from './types'
@@ -46,7 +46,7 @@ export function RenderObjects(
       stroke="black"
       strokeWidth={props.width}
       d={props.vs
-        .map(([x, y]) => geo2Svg(props.coord, { x, y }))
+        .map(([x, y]) => geo2svg(props.coord, { x, y }))
         .map(
           ({ x, y }) =>
             `M ${x},${y}`.replaceAll(/([.]\d\d)\d*/g, '$1') + props.path

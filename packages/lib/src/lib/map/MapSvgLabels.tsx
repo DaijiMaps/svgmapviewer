@@ -5,7 +5,7 @@ import { Fragment, useMemo, useRef, type ReactNode } from 'react'
 import { type OsmRenderMapProps, type POI } from '../../types'
 import { boxToViewBox2 } from '../box/prefixed'
 import { useShadowRoot } from '../dom'
-import { geo2Svg } from '../geo'
+import { geo2svg } from '../geo'
 import { useLayout, useLayoutSvgScaleS } from '../style/style-react'
 import { voffset } from '../text'
 import { trunc2 } from '../utils'
@@ -63,14 +63,14 @@ function MapSvgLabelsUses(props: Readonly<OsmRenderMapProps>): ReactNode {
     <g id="map-svg-labels1">
       <g>
         {pointNames
-          .map((p) => ({ ...p, coord: geo2Svg(props.data.mapCoord, p.coord) }))
+          .map((p) => ({ ...p, coord: geo2svg(props.data.mapCoord, p.coord) }))
           .map(({ id, coord, size }, idx) => (
             <PointNameUse idx={idx} id={id} coord={coord} size={size} />
           ))}
       </g>
       <g>
         {areaNames
-          .map((p) => ({ ...p, coord: geo2Svg(props.data.mapCoord, p.coord) }))
+          .map((p) => ({ ...p, coord: geo2svg(props.data.mapCoord, p.coord) }))
           .map(({ id, coord, size }, idx) => (
             <AreaNameUse idx={idx} id={id} coord={coord} size={size} />
           ))}

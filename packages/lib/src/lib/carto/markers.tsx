@@ -8,7 +8,7 @@ import {
 } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
-import { geo2Svg, type MapCoord } from '../geo'
+import { geo2svg, type MapCoord } from '../geo'
 import { useMapStyleRef } from '../map/style'
 import { usePosition } from '../position'
 //import { useLayoutSvgScaleS } from '../style/style-react'
@@ -60,7 +60,7 @@ export function RenderMarkerUses(
   return (
     <>
       {props.vs
-        .map(([x, y]) => geo2Svg(props.coord, { x, y }))
+        .map(([x, y]) => geo2svg(props.coord, { x, y }))
         .map(({ x, y }, j) => (
           <use
             key={j}

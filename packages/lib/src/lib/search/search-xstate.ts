@@ -10,7 +10,7 @@ import {
 import type { SearchAddress } from '../address'
 import { globalCbs } from '../event/event-global'
 import { notifySearch, searchCbs } from '../event/event-search'
-import { geo2Svg, svg2Geo } from '../geo'
+import { geo2svg, svg2geo } from '../geo'
 import { fidxAtom } from '../viewer/floors/floors-xstate'
 import { getSearchInfoCommon } from './info'
 import type {
@@ -83,7 +83,7 @@ function searchSend(ev: SearchEvent): void {
 
 searchActor.on('SEARCH', ({ req: { psvg } }) => {
   const cfg = getConfig()
-  const pgeo = svg2Geo(cfg.mapCoord, psvg)
+  const pgeo = svg2geo(cfg.mapCoord, psvg)
   const fidx = fidxAtom.get()
   const greq: SearchGeoReq = {
     pgeo,
@@ -138,7 +138,7 @@ function handleSearchRes(res: Readonly<SearchAddress>): Promise<void> {
       console.log('info not found!', res)
       return searchSend({ type: 'SEARCH.DONE', res: null })
     } else {
-      const psvg = geo2Svg(cfg.mapCoord, res.floorPos.coord)
+      const psvg = geo2svg(cfg.mapCoord, res.floorPos.coord)
       const fidx = res.floorPos.fidx
       return searchSend({ type: 'SEARCH.DONE', res: { psvg, fidx, info } })
     }

@@ -9,7 +9,7 @@ import { RenderMapMarkers2 } from '../carto/markers'
 import { RenderMapSymbols2 } from '../carto/symbols'
 import { ZOOM_DURATION_CONTAINER } from '../css'
 import { useShadowRoot } from '../dom'
-import { geo2Svg, type MapCoord } from '../geo'
+import { geo2svg, type MapCoord } from '../geo'
 import { trunc2 } from '../utils'
 import {
   useLayoutStyleRef,
@@ -55,7 +55,7 @@ function MapHtmlRoot(
       {props.data.mapCoord.matrix && (
         <RenderMapSymbols2
           {...props}
-          geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
+          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
           mapSymbols={props.render.getMapSymbols()}
         />
       )}
@@ -63,7 +63,7 @@ function MapHtmlRoot(
       {props.data.mapCoord.matrix && (
         <RenderMapMarkers2
           {...props}
-          geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
+          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
           mapMarkers={props.render.getMapMarkers()}
           fontSize={16}
         />
@@ -181,7 +181,7 @@ function MapHtmlPointNames(
       {pointNames
         .map((p) => ({
           ...p,
-          coord: geo2Svg(props.coord, p.coord),
+          coord: geo2svg(props.coord, p.coord),
         }))
         .map((poi, idx) => (
           <Fragment key={idx}>
