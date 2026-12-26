@@ -6,8 +6,6 @@ import { getConfig, setConfig } from './config'
 import { type BoxBox } from './lib/box/prefixed'
 import { notifyGlobal } from './lib/event/event-global'
 import { setPosition } from './lib/position/position-xstate'
-import { isUiRendered } from './lib/ui/Ui'
-import { isContainerRendered } from './lib/viewer/Container'
 import { startAllActors } from './main-actors'
 import { startAllCbs } from './main-cbs'
 import { allCfgCbs } from './main-cfgs'
@@ -36,8 +34,6 @@ function updateConfig(
 
   const config1 = {
     origViewBox,
-    isContainerRendered,
-    isUiRendered,
     ...configUser,
   }
 

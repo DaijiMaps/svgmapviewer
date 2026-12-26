@@ -1,4 +1,3 @@
-/* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-expression-statements */
 import { useRef, type PropsWithChildren, type ReactNode } from 'react'
@@ -157,7 +156,3 @@ const style: string = `
   }
 }
 `
-
-export function isContainerRendered(): boolean {
-  return document.querySelector('.container') !== null
-}

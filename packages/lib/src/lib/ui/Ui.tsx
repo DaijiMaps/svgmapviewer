@@ -2,7 +2,7 @@
 /* eslint-disable functional/no-expression-statements */
 import { useRef, type ReactNode } from 'react'
 
-import { isShadowRootRendered, useShadowRoot } from '../dom'
+import { useShadowRoot } from '../dom'
 import { appearing_style, useAppearingStyleRef } from '../style/appearing'
 import { DetailBalloon } from './DetailBalloon'
 import { Footer } from './Footer'
@@ -34,8 +34,4 @@ function UiContent(): ReactNode {
       <style>{appearing_style}</style>
     </div>
   )
-}
-
-export function isUiRendered(): boolean {
-  return isShadowRootRendered(UI_ROOT_ID)
 }

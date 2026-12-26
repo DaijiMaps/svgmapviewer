@@ -1,4 +1,9 @@
-import type { UiEvAnimationEnd, UiEvMouse, UiEvScroll } from '../../types'
+import type {
+  SvgMapViewerConfig,
+  UiEvAnimationEnd,
+  UiEvMouse,
+  UiEvScroll,
+} from '../../types'
 import { notifyScroll } from '../event/event-scroll'
 import { touchLockAtom } from './touch/touch-xstate'
 import { viewerModeAtom } from './viewer-mode'
@@ -27,4 +32,16 @@ export function sendAnimationEnd(ev: Readonly<UiEvAnimationEnd>): void {
     type: 'ANIMATION.END',
     ev,
   })
+}
+
+////
+
+function isContainerRendered(): boolean {
+  return document.querySelector('.container') !== null
+}
+
+export function configIsContainerRendered(
+  cfg: Readonly<SvgMapViewerConfig>
+): SvgMapViewerConfig {
+  return { ...cfg, isContainerRendered }
 }
