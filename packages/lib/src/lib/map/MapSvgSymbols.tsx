@@ -76,7 +76,7 @@ function MapSvgSymbolsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
         </defs>
         <RenderMapSymbols
           {...props}
-          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
+          conv={(p) => geo2svg(props.data.mapCoord, p)}
           mapSymbols={props.render.getMapSymbols()}
         />
       </g>

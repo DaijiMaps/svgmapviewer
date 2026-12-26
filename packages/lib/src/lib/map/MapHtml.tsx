@@ -55,7 +55,7 @@ function MapHtmlRoot(
       {props.data.mapCoord.matrix && (
         <RenderMapSymbols2
           {...props}
-          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
+          conv={(p) => geo2svg(props.data.mapCoord, p)}
           mapSymbols={props.render.getMapSymbols()}
         />
       )}
@@ -63,7 +63,7 @@ function MapHtmlRoot(
       {props.data.mapCoord.matrix && (
         <RenderMapMarkers2
           {...props}
-          geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
+          conv={(p) => geo2svg(props.data.mapCoord, p)}
           mapMarkers={props.render.getMapMarkers()}
           fontSize={16}
         />

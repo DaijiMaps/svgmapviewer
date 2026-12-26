@@ -14,6 +14,7 @@ import { usePosition } from '../position'
 //import { useLayoutSvgScaleS } from '../style/style-react'
 import { type V } from '../tuple'
 import { trunc2 } from '../utils'
+import { vecFromV } from '../vec/prefixed'
 import {
   useLayoutStyleRef,
   useSvgScaleStyleRef,
@@ -60,7 +61,8 @@ export function RenderMarkerUses(
   return (
     <>
       {props.vs
-        .map(([x, y]) => geo2svg(props.coord, { x, y }))
+        .map(vecFromV)
+        .map((v) => geo2svg(props.coord, v))
         .map(({ x, y }, j) => (
           <use
             key={j}
@@ -266,7 +268,7 @@ export function RenderMapMarkers2(
               name={entry.name}
               href={entry.href}
               vs={entryToVs(props.data.mapData, entry)}
-              geo2svg={props.geo2svg}
+              conv={props.conv}
             />
           </Fragment>
         )
@@ -277,9 +279,7 @@ export function RenderMapMarkers2(
   )
 }
 
-function RenderPosition2({
-  geo2svg,
-}: Readonly<RenderMapMarkersProps>): ReactNode {
+function RenderPosition2({ conv }: Readonly<RenderMapMarkersProps>): ReactNode {
   const position = usePosition()
   return (
     <RenderUses3
@@ -288,13 +288,13 @@ function RenderPosition2({
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      geo2svg={geo2svg}
+      conv={conv}
     />
   )
 }
 
 function RenderPositionCircle2({
-  geo2svg,
+  conv,
 }: Readonly<RenderMapMarkersProps>): ReactNode {
   const position = usePosition()
   return (
@@ -304,7 +304,7 @@ function RenderPositionCircle2({
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      geo2svg={geo2svg}
+      conv={conv}
     />
   )
 }

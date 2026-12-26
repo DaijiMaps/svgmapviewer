@@ -96,7 +96,7 @@ function MapSvgMarkersDefs(
     <svg ref={ref} id="map-svg-markers-defs">
       <RenderMapMarkers
         {...props}
-        geo2svg={(p) => geo2svg(props.data.mapCoord, p)}
+        conv={(p) => geo2svg(props.data.mapCoord, p)}
         mapMarkers={props.render.getMapMarkers()}
         fontSize={fontSize}
       >

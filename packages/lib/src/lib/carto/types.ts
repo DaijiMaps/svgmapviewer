@@ -40,7 +40,7 @@ export interface MapMultiPolygonPathOps {
 //// markers
 
 export interface RenderMapMarkersProps {
-  readonly geo2svg: (p: VecVec) => VecVec
+  readonly conv: (p: VecVec) => VecVec
   readonly mapMarkers: readonly OsmMapMarkers[]
   readonly fontSize: number
   //readonly s: number
@@ -70,7 +70,7 @@ export interface OsmMapObjects extends WithFilters {
 //// symbols
 
 export interface RenderMapSymbolsProps {
-  readonly geo2svg: (p: VecVec) => VecVec
+  readonly conv: (p: VecVec) => VecVec
   readonly mapSymbols: readonly OsmMapSymbols[]
 }
 
