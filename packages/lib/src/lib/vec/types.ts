@@ -4,3 +4,5 @@ export type Vec = Readonly<{
 }>
 
 export type Vecs = Readonly<Vec[]>
+
+export type Conv = (p: Vec) => Vec

@@ -7,6 +7,7 @@ import { boxToViewBox2 } from '../box/prefixed'
 import { RenderMapSymbols } from '../carto'
 import { RenderMapAssetsDefault } from '../carto/assets'
 import { useShadowRoot } from '../dom'
+import { geo2Svg } from '../geo'
 import { useLayout } from '../style/style-react'
 import { trunc2 } from '../utils'
 import { useLayoutStyleRef } from '../viewer/layout/style-layout'
@@ -75,7 +76,7 @@ function MapSvgSymbolsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
         </defs>
         <RenderMapSymbols
           {...props}
-          geo2svg={(p) => props.data.mapCoord.matrix?.transformPoint(p) ?? p}
+          geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
           mapSymbols={props.render.getMapSymbols()}
         />
       </g>

@@ -25,4 +25,8 @@ export { mul as vecMul, mulF as vecMulF } from '../mul'
 export { scale as vecScale, scaleF as vecScaleF } from '../scale'
 export { sub as vecSub, subF as vecSubF } from '../sub'
 export { sum as vecSum } from '../sum'
-export { type Vec as VecVec, type Vecs as VecVecs } from '../types'
+export {
+  type Conv as VecConv,
+  type Vec as VecVec,
+  type Vecs as VecVecs,
+} from '../types'

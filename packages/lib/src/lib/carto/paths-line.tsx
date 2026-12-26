@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from 'react'
 import { undefinedIfNull } from '../../utils'
 import { getOsmId, lineToPathD } from '../geo'
 import type { OsmLineFeatures } from '../geo/osm-types'
+import type { VecConv } from '../vec/prefixed'
 import { getPathsByData, renderPath } from './path-common'
 import type { LinePath, LinePaths, PathOps } from './path-types'
 import { propertiesToTags, propertiesToWidth } from './properties'
@@ -20,7 +21,7 @@ export const lineOps: LineOps = {
 function renderPaths(
   xxx: Readonly<PathOps<MapLinePathOps>>,
   layer: Readonly<MapLinePathOps>,
-  m: DOMMatrixReadOnly,
+  m: VecConv,
   features: OsmLineFeatures
 ): ReactNode {
   const xs: LinePaths = lineOps.layerToPaths(xxx, layer, features)

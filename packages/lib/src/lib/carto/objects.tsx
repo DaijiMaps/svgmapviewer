@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
+import { geo2Svg, type MapCoord } from '../geo'
 import { type V } from '../tuple'
 import { entryToVs } from './point'
 import { type OsmMapObjects } from './types'
@@ -8,7 +9,6 @@ import { type OsmMapObjects } from './types'
 export function RenderMapObjects(
   props: Readonly<
     OsmRenderMapProps & {
-      m: DOMMatrixReadOnly
       mapObjects: readonly OsmMapObjects[]
     }
   >
@@ -18,7 +18,7 @@ export function RenderMapObjects(
       {props.mapObjects.map((entry, i) => (
         <g key={i}>
           <RenderObjects
-            m={props.m}
+            coord={props.data.mapCoord}
             name={entry.name}
             path={entry.path}
             width={entry.width}
@@ -32,7 +32,7 @@ export function RenderMapObjects(
 
 export function RenderObjects(
   props: Readonly<{
-    m: DOMMatrixReadOnly
+    coord: MapCoord
     name: string
     width: number
     path: string
@@ -46,7 +46,7 @@ export function RenderObjects(
       stroke="black"
       strokeWidth={props.width}
       d={props.vs
-        .map(([x, y]) => props.m.transformPoint({ x, y }))
+        .map(([x, y]) => geo2Svg(props.coord, { x, y }))
         .map(
           ({ x, y }) =>
             `M ${x},${y}`.replaceAll(/([.]\d\d)\d*/g, '$1') + props.path

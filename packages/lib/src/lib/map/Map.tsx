@@ -35,7 +35,7 @@ export function RenderMapOsmDefault(
       */}
       {props.data.mapCoord.matrix &&
         (props.simple === undefined || !props.simple) && (
-          <MapHtml {...props} coordMatrix={props.data.mapCoord.matrix} />
+          <MapHtml {...props} coord={props.data.mapCoord} />
         )}
     </>
   )

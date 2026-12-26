@@ -1,14 +1,12 @@
 import { type V } from '../tuple'
-import { type VecVec } from '../vec/prefixed'
+import { type VecConv, type VecVec } from '../vec/prefixed'
 import {
   type Line,
   type MultiLineString,
   type MultiPolygon,
 } from './path-types'
 
-export function lineToPathD(
-  m: DOMMatrixReadOnly
-): (vs: Readonly<Line>) => string {
+export function lineToPathD(m: VecConv): (vs: Readonly<Line>) => string {
   return function (vs: Readonly<Line>): string {
     return (
       l(vs, m)
@@ -19,7 +17,7 @@ export function lineToPathD(
 }
 
 export function multiLineStringToPathD(
-  m: DOMMatrixReadOnly
+  m: VecConv
 ): (vss: Readonly<MultiLineString>) => string {
   return function (vss: Readonly<MultiLineString>): string {
     return (
@@ -33,7 +31,7 @@ export function multiLineStringToPathD(
 }
 
 export function multiPolygonToPathD(
-  m: DOMMatrixReadOnly
+  m: VecConv
 ): (vsss: Readonly<MultiPolygon>) => string {
   return function (vsss: Readonly<MultiPolygon>): string {
     return (
@@ -46,27 +44,27 @@ export function multiPolygonToPathD(
   }
 }
 
-function a(vs: Readonly<V[]>, m: DOMMatrixReadOnly): string {
+function a(vs: Readonly<V[]>, m: VecConv): string {
   const [x, y] = vs[0]
 
   return (
-    `M${s(m.transformPoint({ x, y }))}` +
+    `M${s(m({ x, y }))}` +
     vs
       .slice(1, -1)
-      .map(([x, y]) => m.transformPoint({ x, y }))
+      .map(([x, y]) => m({ x, y }))
       .map((a: VecVec) => `L${s(a)}`) +
     'Z'
   )
 }
 
-function l(vs: Readonly<V[]>, m: DOMMatrixReadOnly): string {
+function l(vs: Readonly<V[]>, m: VecConv): string {
   const [x, y] = vs[0]
 
   return (
-    `M${s(m.transformPoint({ x, y }))}` +
+    `M${s(m({ x, y }))}` +
     vs
       .slice(1)
-      .map(([x, y]) => m.transformPoint({ x, y }))
+      .map(([x, y]) => m({ x, y }))
       .map((a: VecVec) => `L${s(a)}`)
   )
 }

@@ -81,7 +81,6 @@ function MapSvgObjectsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
         <g id={'map-svg-objects1' + (props.suffix ?? '')}>
           <RenderMapObjects
             {...props}
-            m={props.data.mapCoord.matrix}
             mapObjects={props.render.getMapObjects()}
           />
         </g>

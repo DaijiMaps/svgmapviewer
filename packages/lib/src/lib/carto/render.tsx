@@ -12,14 +12,9 @@ export function RenderMapCommon(props: Readonly<OsmRenderMapProps>): ReactNode {
   ) : (
     <>
       <g id="map1" className="map">
-        <RenderMapPaths
-          {...props}
-          m={props.data.mapCoord.matrix}
-          mapPaths={props.render.getMapPaths()}
-        />
+        <RenderMapPaths {...props} mapPaths={props.render.getMapPaths()} />
         <RenderMapObjects
           {...props}
-          m={props.data.mapCoord.matrix}
           mapObjects={props.render.getMapObjects()}
         />
         <style>{style}</style>

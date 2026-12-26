@@ -70,3 +70,5 @@ export {
   osmGetSearchInfo,
 } from './search'
 export { type OsmSearchEntry } from './search-types'
+
+export { geo2Svg, svg2Geo } from './coord'

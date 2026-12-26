@@ -8,6 +8,7 @@ import {
 } from 'react'
 
 import { type OsmRenderMapProps } from '../../types'
+import { geo2Svg, type MapCoord } from '../geo'
 import { useMapStyleRef } from '../map/style'
 import { usePosition } from '../position'
 //import { useLayoutSvgScaleS } from '../style/style-react'
@@ -49,7 +50,7 @@ export function RenderMapMarkers(
 
 export function RenderMarkerUses(
   props: Readonly<{
-    m: DOMMatrixReadOnly
+    coord: MapCoord
     sz: number
     name: string
     href: string
@@ -59,7 +60,7 @@ export function RenderMarkerUses(
   return (
     <>
       {props.vs
-        .map(([x, y]) => props.m.transformPoint({ x, y }))
+        .map(([x, y]) => geo2Svg(props.coord, { x, y }))
         .map(({ x, y }, j) => (
           <use
             key={j}
@@ -287,7 +288,7 @@ function RenderPosition2({
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      geo2svg={(p) => geo2svg(p)}
+      geo2svg={geo2svg}
     />
   )
 }
@@ -303,7 +304,7 @@ function RenderPositionCircle2({
       vs={
         !position ? [] : [[position.coords.longitude, position.coords.latitude]]
       }
-      geo2svg={(p) => geo2svg(p)}
+      geo2svg={geo2svg}
     />
   )
 }

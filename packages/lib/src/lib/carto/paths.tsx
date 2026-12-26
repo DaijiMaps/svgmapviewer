@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { type OsmDataConfig, type OsmRenderMapProps } from '../../types'
+import { geo2Svg } from '../geo'
+import type { VecConv } from '../vec/prefixed'
 import { lineOps } from './paths-line'
 import { multiPolygonOps } from './paths-multipolygon'
 import { type MapPathOps, type OsmMapPathOps } from './types'
@@ -8,7 +10,6 @@ import { type MapPathOps, type OsmMapPathOps } from './types'
 export function RenderMapPaths(
   props: Readonly<
     OsmRenderMapProps & {
-      m: DOMMatrixReadOnly
       mapPaths: readonly OsmMapPathOps[]
     }
   >
@@ -21,12 +22,18 @@ export function RenderMapPaths(
             <g className="map-paths-group">
               {layer.map((l, j) => (
                 <Fragment key={j}>
-                  {layerToPaths(l, props.data, props.m)}
+                  {layerToPaths(l, props.data, (p) =>
+                    geo2Svg(props.data.mapCoord, p)
+                  )}
                 </Fragment>
               ))}
             </g>
           ) : (
-            <>{layerToPaths(layer, props.data, props.m)}</>
+            <>
+              {layerToPaths(layer, props.data, (p) =>
+                geo2Svg(props.data.mapCoord, p)
+              )}
+            </>
           )}
         </Fragment>
       ))}
@@ -37,7 +44,7 @@ export function RenderMapPaths(
 function layerToPaths(
   layer: MapPathOps,
   data: Readonly<OsmDataConfig>,
-  m: DOMMatrixReadOnly
+  m: VecConv
 ): ReactNode {
   return layer.type === 'line'
     ? lineOps.renderPaths(lineOps, layer, m, data.mapData.lines.features)

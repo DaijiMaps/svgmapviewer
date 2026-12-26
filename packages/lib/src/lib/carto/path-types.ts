@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import type { OsmLineFeature, OsmMultiPolygonFeature } from '../geo/osm-types'
 import type { Line, MultiPolygon } from '../geo/path-types'
+import type { VecConv } from '../vec/prefixed'
 import type { MapPathOps } from './types'
 
 export interface LinePath {
@@ -45,7 +46,7 @@ type GetCoordinate<L extends MapPathOps> =
 type RenderPaths<L extends MapPathOps> = (
   xxx: PathOps<L>,
   layer: Readonly<L>,
-  m: DOMMatrixReadOnly,
+  m: VecConv,
   features: readonly GetFeature<L>[]
 ) => ReactNode
 
@@ -58,12 +59,12 @@ type LayerToPaths<L extends MapPathOps> = (
 type RenderPath<L extends MapPathOps> = (
   xxx: PathOps<L>,
   layer: L,
-  m: DOMMatrixReadOnly,
+  m: VecConv,
   ops: Readonly<GetOp<L>>
 ) => ReactNode
 
 type ToPathD<L extends MapPathOps> = (
-  m: DOMMatrixReadOnly
+  m: VecConv
 ) => (vs: GetCoordinate<L>) => string
 
 export interface PathOps<L extends MapPathOps> {

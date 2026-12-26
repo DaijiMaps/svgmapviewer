@@ -10,8 +10,7 @@ import {
 import type { SearchAddress } from '../address'
 import { globalCbs } from '../event/event-global'
 import { notifySearch, searchCbs } from '../event/event-search'
-import type { MapCoord } from '../geo'
-import type { VecVec } from '../vec/prefixed'
+import { geo2Svg, svg2Geo } from '../geo'
 import { fidxAtom } from '../viewer/floors/floors-xstate'
 import { getSearchInfoCommon } from './info'
 import type {
@@ -144,22 +143,6 @@ function handleSearchRes(res: Readonly<SearchAddress>): Promise<void> {
       return searchSend({ type: 'SEARCH.DONE', res: { psvg, fidx, info } })
     }
   })
-}
-
-function svg2Geo(mapCoord: Readonly<MapCoord>, psvg: VecVec): VecVec {
-  return mapCoord.conv !== undefined
-    ? mapCoord.conv.svg2geo(psvg)
-    : mapCoord.matrix !== undefined && !mapCoord.direct
-      ? mapCoord.matrix.inverse().transformPoint(psvg)
-      : psvg
-}
-
-function geo2Svg(mapCoord: Readonly<MapCoord>, pgeo: VecVec): VecVec {
-  return mapCoord.conv !== undefined
-    ? mapCoord.conv.geo2svg(pgeo)
-    : mapCoord.matrix !== undefined && !mapCoord.direct
-      ? mapCoord.matrix.transformPoint(pgeo)
-      : pgeo
 }
 
 ////

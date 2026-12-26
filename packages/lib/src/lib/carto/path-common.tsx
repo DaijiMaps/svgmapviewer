@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import type { VecConv } from '../vec/prefixed'
 import type { GetOp, GetOps, PathOps } from './path-types'
 import type { MapPathOps } from './types'
 
@@ -10,7 +11,7 @@ export function renderPath<L extends MapPathOps>(
     width: defaultStrokeWidth,
     widthScale: defaultStrokeWidthScale,
   }: Readonly<MapPathOps>,
-  m: DOMMatrixReadOnly,
+  m: VecConv,
   { id, tags, width, widthScale, vs }: GetOp<L>
 ): ReactNode {
   return (

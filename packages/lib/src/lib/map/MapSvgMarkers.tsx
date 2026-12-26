@@ -14,6 +14,7 @@ import { RenderMapMarkers } from '../carto'
 import { RenderMarkerUses } from '../carto/markers'
 import { entryToVs } from '../carto/point'
 import { useShadowRoot } from '../dom'
+import { geo2Svg } from '../geo'
 import { useLayoutConfig, useLayoutSvg } from '../style/style-react'
 import { trunc2 } from '../utils'
 import { type VecVec } from '../vec/prefixed'
@@ -88,27 +89,21 @@ function MapSvgMarkersDefs(
   const ref = useRef(null)
   const { fontSize } = useLayoutConfig()
   const sz = useMemo(() => 25 / fontSize, [fontSize])
-  const m = useMemo(
-    () => props.data.mapCoord.matrix,
-    [props.data.mapCoord.matrix]
-  )
 
   useLayoutStyleRef(ref, 'map-svg-markers')
 
-  return m === undefined ? (
-    <></>
-  ) : (
+  return (
     <svg ref={ref} id="map-svg-markers-defs">
       <RenderMapMarkers
         {...props}
-        geo2svg={(p) => m.transformPoint(p)}
+        geo2svg={(p) => geo2Svg(props.data.mapCoord, p)}
         mapMarkers={props.render.getMapMarkers()}
         fontSize={fontSize}
       >
         {props.render.getMapMarkers().map((entry, i) => (
           <g key={i}>
             <RenderMarkerUses
-              m={m}
+              coord={props.data.mapCoord}
               sz={sz}
               name={entry.name}
               href={entry.name} // XXX XXX XXX

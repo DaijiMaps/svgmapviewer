@@ -78,11 +78,7 @@ function MapSvgPathsDefs(props: Readonly<OsmRenderMapProps>): ReactNode {
     <svg id={'map-svg-paths-defs' + (props.suffix ?? '')} viewBox="0 0 1 1">
       <defs>
         <g id={'map1' + (props.suffix ?? '')} className="map">
-          <RenderMapPaths
-            {...props}
-            m={props.data.mapCoord.matrix}
-            mapPaths={props.render.getMapPaths()}
-          />
+          <RenderMapPaths {...props} mapPaths={props.render.getMapPaths()} />
           <style>{props.render.mapSvgStyle}</style>
         </g>
       </defs>

@@ -4,6 +4,7 @@ import { Fragment } from 'react/jsx-runtime'
 import { undefinedIfNull } from '../../utils'
 import { getOsmId, multiPolygonToPathD } from '../geo'
 import type { OsmMultiPolygonFeatures } from '../geo/osm-types'
+import type { VecConv } from '../vec/prefixed'
 import { getPathsByData, renderPath } from './path-common'
 import type { MultiPolygonPaths, PathOps } from './path-types'
 import { propertiesToTags, propertiesToWidth } from './properties'
@@ -21,7 +22,7 @@ export const multiPolygonOps: MultiPolygonOps = {
 function renderPaths(
   xxx: Readonly<PathOps<MapMultiPolygonPathOps>>,
   layer: Readonly<MapMultiPolygonPathOps>,
-  m: DOMMatrixReadOnly,
+  m: VecConv,
   features: Readonly<OsmMultiPolygonFeatures>
 ): ReactNode {
   const xs: MultiPolygonPaths = multiPolygonOps.layerToPaths(

@@ -13,6 +13,7 @@ import {
 } from '../../../types'
 import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
+import { geo2Svg, type MapCoord } from '../../geo'
 import { usePosition } from '../../position'
 import { useLayout2 } from '../../style/style-react'
 import {
@@ -50,8 +51,7 @@ export function RenderFloorsSvg({
               labelsMap={floors?.labelsMap}
               origViewBox={origViewBox}
               ctx={ctx}
-              m={mapCoord.matrix}
-              meter2svg={mapCoord.meter2svg}
+              coord={mapCoord}
               suffix={suffix ?? ''}
             />
           </Fragment>
@@ -99,25 +99,25 @@ function RenderFloorsSvgSvg(
   )
 }
 
-function RenderFloorSvg({
-  idx,
-  floor,
-  origViewBox,
-  labelsMap,
-  m,
-  meter2svg,
-  suffix,
-}: Readonly<{
+type RenderFloorProps = Readonly<{
   fidx: number
   idx: number
   floor: Floor
   origViewBox: BoxBox
   ctx: UseFloorsReturn
   labelsMap?: FloorsConfig['labelsMap']
-  m?: DOMMatrixReadOnly
-  meter2svg?: number
+  coord: MapCoord
   suffix?: string
-}>): ReactNode {
+}>
+
+function RenderFloorSvg({
+  idx,
+  floor,
+  origViewBox,
+  labelsMap,
+  coord,
+  suffix,
+}: RenderFloorProps): ReactNode {
   const ref = useRef(null)
   useFloorRef(ref, `svg${suffix ?? ''}-${idx}`)
   return (
@@ -131,8 +131,8 @@ function RenderFloorSvg({
         origViewBox={origViewBox}
         names={floor.layers ?? [floor.name]}
       />
-      {m && meter2svg && (
-        <RenderFloorPositionCircle m={m} meter2svg={meter2svg} />
+      {coord.matrix && coord.meter2svg && (
+        <RenderFloorPositionCircle coord={coord} />
       )}
       <RenderFloorLabelCircles
         idx={idx}
@@ -185,10 +185,9 @@ function RenderFloorImages({ origViewBox, names }: FloorProps): ReactNode {
 }
 
 function RenderFloorPositionCircle({
-  m,
-  meter2svg,
-}: Readonly<{ m: DOMMatrixReadOnly; meter2svg: number }>): ReactNode {
-  const { x, y, r } = usePositionSvg(m, meter2svg)
+  coord,
+}: Readonly<{ coord: MapCoord }>): ReactNode {
+  const { x, y, r } = usePositionSvg(coord)
   return (
     <g transform={`translate(${x}, ${y})`}>
       <circle className="position-circle" r={r} fill="red" />
@@ -196,26 +195,19 @@ function RenderFloorPositionCircle({
   )
 }
 
-function usePositionSvg(
-  m: DOMMatrixReadOnly,
-  meter2svg: number
-): {
+function usePositionSvg(coord: Readonly<MapCoord>): {
   x: number
   y: number
   r: number
 } {
   const position = usePosition()
   // XXX scale accuracy (m) to svg
-  const { x, y } = m.transformPoint({
+  const p = geo2Svg(coord, {
     x: position?.coords.longitude ?? 0,
     y: position?.coords.latitude ?? 0,
   })
-  const r = (position?.coords.accuracy ?? 0) * meter2svg
-  return {
-    x,
-    y,
-    r,
-  }
+  const r = (position?.coords.accuracy ?? 0) * (coord?.meter2svg ?? 1)
+  return { ...p, r }
 }
 
 function RenderFloorLabelCircles({
