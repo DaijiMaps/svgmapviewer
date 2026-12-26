@@ -1,5 +1,5 @@
 import { type V } from '../tuple'
-import { type VecConv, type VecVec } from '../vec/prefixed'
+import { vecFromV, type VecConv, type VecVec } from '../vec/prefixed'
 import {
   type Line,
   type MultiLineString,
@@ -45,27 +45,27 @@ export function multiPolygonToPathD(
 }
 
 function a(vs: Readonly<V[]>, m: VecConv): string {
-  const [x, y] = vs[0]
+  const v0 = vecFromV(vs[0])
 
   return (
-    `M${s(m({ x, y }))}` +
+    `M${s(m(v0))}` +
     vs
       .slice(1, -1)
-      .map(([x, y]) => m({ x, y }))
-      .map((a: VecVec) => `L${s(a)}`) +
+      .map(vecFromV)
+      .map((v) => `L${s(m(v))}`) +
     'Z'
   )
 }
 
 function l(vs: Readonly<V[]>, m: VecConv): string {
-  const [x, y] = vs[0]
+  const v0 = vecFromV(vs[0])
 
   return (
-    `M${s(m({ x, y }))}` +
+    `M${s(m(v0))}` +
     vs
       .slice(1)
-      .map(([x, y]) => m({ x, y }))
-      .map((a: VecVec) => `L${s(a)}`)
+      .map(vecFromV)
+      .map((v) => `L${s(m(v))}`)
   )
 }
 
