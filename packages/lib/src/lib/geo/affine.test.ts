@@ -4,7 +4,6 @@ import {
   distance,
   findNonCollinearNeighbors,
   computeAffineMatrix,
-  similarityTransform,
 } from './affine'
 import type { Point, Ref } from './ref-types'
 
@@ -95,30 +94,5 @@ describe('computeAffineMatrix', () => {
     // Arbitrary interior/exterior test point matches exact formula
     const probe = pt(-3, 7)
     expectPointClose(m.transformPoint(probe), forward(probe))
-  })
-})
-
-describe('similarityTransform', () => {
-  it('maps using rotation, uniform scale, and translation from two pairs', () => {
-    // Rotate 90 deg CCW and scale by 3 around origin, then translate by (+1, +2)
-    const p0 = pt(0, 0)
-    const p1 = pt(1, 0)
-    const q0 = pt(1, 2)
-    const q1 = pt(1, 5) // delta = (0, 3) -> 3x scale, +90 deg
-
-    const result = similarityTransform(pt(2, 1), p0, p1, q0, q1)
-    // (2, 1) -> rotated/scaled (-3, 6) + (1, 2) = (-2, 8)
-    expectPointClose(result, pt(-2, 8))
-  })
-
-  it('falls back to q0 when p0 and p1 are coincident', () => {
-    const result = similarityTransform(
-      pt(9, 9),
-      pt(2, 2),
-      pt(2, 2),
-      pt(7, 8),
-      pt(10, 10)
-    )
-    expectPointClose(result, pt(7, 8))
   })
 })

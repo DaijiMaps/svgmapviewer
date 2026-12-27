@@ -4,21 +4,16 @@ import {
   vecAdd,
   vecDiv,
   vecCross,
-  vecSq,
   vecSub,
   vecZero,
-  type VecVec,
-  vecDot,
   vecApply,
   vecHypot,
   vecVec,
-  vecTransform,
 } from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
 
 const COLLINEAR_AREA_EPS = 1e-7
 const SINGULAR_DET_EPS = 1e-12
-const MIN_VEC_LEN_SQ = 1e-16
 
 export function distance(p: Point, q: Point): number {
   return vecHypot(vecSub(p, q))
@@ -103,34 +98,6 @@ function buildAffineMatrix(
   const [a, c] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXU, m.sYU, det)
   const [b, d] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXV, m.sYV, det)
   return anchoredMatrix(a, b, c, d, op, oq)
-}
-
-/** Similarity transform determined by two point pairs. */
-export function similarityTransform(
-  o: Point,
-  p0: Point,
-  p1: Point,
-  q0: Point,
-  q1: Point
-): Point {
-  const d = vecSub(p1, p0)
-  const lenSq = vecSq(d)
-  return lenSq < MIN_VEC_LEN_SQ
-    ? { ...q0 }
-    : vecTransform(o, makeSimilarityMatrix(p0, q0, q1, d, lenSq))
-}
-
-function makeSimilarityMatrix(
-  p0: Point,
-  q0: Point,
-  q1: Point,
-  d: VecVec,
-  lenSq: number
-): DOMMatrixReadOnly {
-  const u = vecSub(q1, q0)
-  const a = vecDot(d, u) / lenSq
-  const b = vecCross(d, u) / lenSq
-  return anchoredMatrix(a, b, -b, a, p0, q0)
 }
 
 /** Build a DOMMatrix from its 2x2 linear part [a, b, c, d] and an anchor pair (p0 -> q0). */
