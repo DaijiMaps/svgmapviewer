@@ -1,6 +1,6 @@
 import type { SearchSvgReq, Zoom, ZoomSync } from '../../types'
 import { boxCenter } from '../box/prefixed'
-import { vecVec } from '../vec/prefixed'
+import { vecTransform, vecVec } from '../vec/prefixed'
 import {
   animationDone,
   calcAnimation,
@@ -229,7 +229,7 @@ export function searchStart(context: Readonly<ViewerContext>): ViewerEmitted {
       : scrollLayout(context.layout, vecVec(c.scrollLeft, c.scrollTop))
   const m = fromSvgToContainer(l).inverse()
   // container -> svg
-  const psvg = m.transformPoint(context.cursor)
+  const psvg = vecTransform(context.cursor, m)
   const req: SearchSvgReq = { psvg }
   return { type: 'SEARCH.START', req }
 }

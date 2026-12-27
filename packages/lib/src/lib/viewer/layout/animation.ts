@@ -11,7 +11,7 @@ import {
   dommatrixreadonlyTranslateOnly as matrixTranslateOnly,
   dommatrixreadonlyScaleAt as matrixScaleAt,
 } from '../../matrix/dommatrixreadonly'
-import { vecZero, type VecVec as Vec } from '../../vec/prefixed'
+import { vecTransform, vecZero, type VecVec as Vec } from '../../vec/prefixed'
 import {
   type Animation,
   type AnimationMove,
@@ -74,7 +74,7 @@ export function animationZoomDir(layout: Layout, z: Dir, o: Vec): Animation {
 
 export function animationZoom(layout: Layout, s: number, o: Vec): Animation {
   // container -> svg
-  const osvg = fromSvgToContainer(layout).inverse().transformPoint(o)
+  const osvg = vecTransform(o, fromSvgToContainer(layout).inverse())
   const to = matrix().scale(s, s)
   const zoom: AnimationZoom = {
     type: 'Zoom',
@@ -89,7 +89,7 @@ export function animationHome(layout: Layout, nextLayout: Layout): Animation {
   const osvg = boxCenter(nextLayout.config.inner)
   const msvg = fromSvgToContainer(layout)
   // svg -> container
-  const o = msvg.transformPoint(osvg)
+  const o = vecTransform(osvg, msvg)
 
   const s = nextLayout.svgScale / layout.svgScale
 

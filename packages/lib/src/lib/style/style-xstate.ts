@@ -17,7 +17,7 @@ import {
   updateDistanceRefs,
   updateMeasureRefs,
 } from '../ui/Measure'
-import { vecZero } from '../vec/prefixed'
+import { vecTransform, vecZero } from '../vec/prefixed'
 import { fromSvgToScroll } from '../viewer/layout/coord'
 import { emptyLayout, layoutAtom } from '../viewer/layout/layout'
 import { updateSvgScaleStyleRefs } from '../viewer/layout/style-layout'
@@ -61,7 +61,7 @@ const styleMachine = setup({
           x: s.scrollLeft + s.clientWidth / 2,
           y: s.scrollTop + s.clientHeight / 2,
         }
-        return m.transformPoint(p)
+        return vecTransform(p, m)
       },
       geoRange: ({ context }, scr: UiEvScroll) => {
         const m = context.geoMatrix
@@ -70,8 +70,8 @@ const styleMachine = setup({
           x: scr.scrollLeft + scr.clientWidth,
           y: scr.scrollTop + scr.clientHeight,
         }
-        const start = m.transformPoint(s)
-        const end = m.transformPoint(e)
+        const start = vecTransform(s, m)
+        const end = vecTransform(e, m)
         return {
           start,
           end,

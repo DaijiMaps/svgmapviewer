@@ -191,7 +191,6 @@ export function RenderUses3(props: RenderUseProps): ReactNode {
       {props.vs
         .map(vecFromV)
         .map(props.conv)
-        //.map(() => props.m.transformPoint({ x: 140.148628, y: 36.244937 }))
         .map(({ x, y }, j) => (
           <div
             key={j}
