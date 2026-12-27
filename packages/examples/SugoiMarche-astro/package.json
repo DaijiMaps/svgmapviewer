@@ -1,6 +1,6 @@
 {
-  "name": "svgmapviewer-example-sugoimarche-astro",
-  "version": "0.1.1",
+  "name": "svgmapviewer-example-floors-astro",
+  "version": "0.5.4",
   "files": [
     "./dist"
   ],
@@ -8,14 +8,15 @@
   "scripts": {
     "dev": "astro dev",
     "dev:local": "astro dev --config astro-local.config.ts",
-    "build": "astro build",
+    "build": "mkdir -p dist && touch dist/sw.js && astro build",
     "regen": "tsx scripts/regen-schema.ts",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-types": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/react": "^7.1.11",
-    "@xstate/store": "^4.3.0",
     "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -26,9 +27,16 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vite-pwa/astro": "^2.0.5",
+    "cf": "^1.4.0",
     "svgmapviewer-tools-floors": "workspace:*",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "vite": "^7"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint --fix",
