@@ -118,11 +118,11 @@ function buildLocalMatrices(
 const makeMatrixFor =
   (refs: Refs, globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>) =>
   (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly => {
-    const sortedByP0 = refs.toSorted(
+    const sorted = refs.toSorted(
       (a, b) =>
         distance(a[keySrc], p0[keySrc]) - distance(b[keySrc], p0[keySrc])
     )
-    const neighbors = findNonCollinearNeighbors(p0, sortedByP0, keySrc)
+    const neighbors = findNonCollinearNeighbors(p0, sorted, keySrc)
     return neighbors === null
       ? globalMatrixFrom[keySrc]
       : refsToMatrix([p0, neighbors[0], neighbors[1]], keySrc, keyDst)
