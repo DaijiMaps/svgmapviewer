@@ -36,20 +36,17 @@ function sq(a: Vec): number {
   return a.x * a.x + a.y * a.y
 }
 
-function apply(a: number, b: number, c: number, d: number, p: Vec): Vec {
-  return {
-    x: a * p.x + c * p.y,
-    y: b * p.x + d * p.y,
-  }
+function apply(p: Vec, a: number, b: number, c: number, d: number): Vec {
+  return vec(a * p.x + c * p.y, b * p.x + d * p.y)
 }
 
 function solve(
+  p: Vec,
   a: number,
   b: number,
   c: number,
   d: number,
-  det: number,
-  p: Vec
+  det: number
 ): Vec {
   const invDet = 1 / det
   return scale(vec(d * p.x - b * p.y, a * p.y - c * p.x), invDet)

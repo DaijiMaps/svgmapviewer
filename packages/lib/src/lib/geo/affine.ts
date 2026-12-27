@@ -88,8 +88,8 @@ function buildAffineMatrix(
 ): DOMMatrixReadOnly {
   const u = vecVec(m.sXU, m.sYU)
   const v = vecVec(m.sXV, m.sYV)
-  const ac = vecSolve(m.sXX, m.sXY, m.sXY, m.sYY, det, u)
-  const bd = vecSolve(m.sXX, m.sXY, m.sXY, m.sYY, det, v)
+  const ac = vecSolve(u, m.sXX, m.sXY, m.sXY, m.sYY, det)
+  const bd = vecSolve(v, m.sXX, m.sXY, m.sXY, m.sYY, det)
   return anchoredMatrix(ac.x, bd.x, ac.y, bd.y, op, oq)
 }
 
@@ -102,7 +102,7 @@ function anchoredMatrix(
   p0: Point,
   q0: Point
 ): DOMMatrixReadOnly {
-  const offset = vecSub(q0, vecApply(a, b, c, d, p0))
+  const offset = vecSub(q0, vecApply(p0, a, b, c, d))
   return new DOMMatrixReadOnly([a, b, c, d, offset.x, offset.y])
 }
 
