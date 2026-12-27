@@ -35,4 +35,15 @@ function sq(a: Vec): number {
   return a.x * a.x + a.y + a.y
 }
 
-export { fromV, one, toV, vec, zero, eq, dot, cross, sq }
+function apply(a: number, b: number, c: number, d: number, p: Vec): Vec {
+  return {
+    x: a * p.x + c * p.y,
+    y: b * p.x + d * p.y,
+  }
+}
+
+function hypot(a: Vec): number {
+  return Math.hypot(a.x, a.y)
+}
+
+export { fromV, one, toV, vec, zero, eq, dot, cross, sq, apply, hypot }

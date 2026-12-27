@@ -9,12 +9,17 @@ import {
   vecZero,
   type VecVec,
   vecDot,
+  vecApply,
+  vecHypot,
+  vecVec,
 } from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
 
+const COLLINEAR_AREA_EPS = 1e-7
+const SINGULAR_DET_EPS = 1e-12
+
 export function distance(p: Point, q: Point): number {
-  const d = vecSub(p, q)
-  return Math.hypot(d.x, d.y)
+  return vecHypot(vecSub(p, q))
 }
 
 /** Find two nearby points that are not collinear with the origin. */
@@ -38,7 +43,8 @@ const makeIsNonCollinear =
     const d1 = vecSub(r1[key], origin[key])
     const d2 = vecSub(r2[key], origin[key])
     const area2 = Math.abs(vecCross(d1, d2))
-    return area2 > 1e-7 * Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y)
+    const lim = COLLINEAR_AREA_EPS * vecHypot(d1) * vecHypot(d2)
+    return area2 > lim
   }
 
 function findPartner(
@@ -56,66 +62,27 @@ function centroid(points: Points): Point {
   return vecDiv(s, points.length)
 }
 
-type AffineMoments = Readonly<{
-  sXX: number
-  sYY: number
-  sXY: number
-  sXU: number
-  sYU: number
-  sXV: number
-  sYV: number
-}>
-
 /** Compute an affine transform matrix using centroid-centered least squares. */
 export function computeAffineMatrix(ps: Points, qs: Points): DOMMatrixReadOnly {
   const op = centroid(ps)
   const oq = centroid(qs)
-  const m: AffineMoments = computeAffineMoments(ps, qs, op, oq)
+  const m = computeAffineMoments(ps, qs, op, oq)
   const det = m.sXX * m.sYY - m.sXY * m.sXY
   const d = vecSub(oq, op)
-  return Math.abs(det) <= 1e-12 * m.sXX * m.sYY
+  const lim = SINGULAR_DET_EPS * m.sXX * m.sYY
+  return Math.abs(det) <= lim
     ? new DOMMatrixReadOnly().translate(d.x, d.y)
-    : buildAffineMatrix(op, oq, m, det)
-}
-
-function computeAffineMoments(
-  ps: Points,
-  qs: Points,
-  op: Point,
-  oq: Point
-): AffineMoments {
-  return ps.reduce(
-    (acc, p, i) => {
-      const d = vecSub(p, op)
-      const u = vecSub(qs[i], oq)
-      return {
-        sXX: acc.sXX + d.x * d.x,
-        sYY: acc.sYY + d.y * d.y,
-        sXY: acc.sXY + d.x * d.y,
-        sXU: acc.sXU + d.x * u.x,
-        sYU: acc.sYU + d.y * u.x,
-        sXV: acc.sXV + d.x * u.y,
-        sYV: acc.sYV + d.y * u.y,
-      }
-    },
-    { sXX: 0, sYY: 0, sXY: 0, sXU: 0, sYU: 0, sXV: 0, sYV: 0 }
-  )
+    : buildAffineMatrix(op, oq, m)
 }
 
 function buildAffineMatrix(
   op: Point,
   oq: Point,
-  m: AffineMoments,
-  det: number
+  m: AffineMoments
 ): DOMMatrixReadOnly {
-  const invDet = 1 / det
-  const a = (m.sYY * m.sXU - m.sXY * m.sYU) * invDet
-  const c = (m.sXX * m.sYU - m.sXY * m.sXU) * invDet
-  const b = (m.sYY * m.sXV - m.sXY * m.sYV) * invDet
-  const d = (m.sXX * m.sYV - m.sXY * m.sXV) * invDet
-  const e = oq.x - a * op.x - c * op.y
-  const f = oq.y - b * op.x - d * op.y
-  return new DOMMatrixReadOnly([a, b, c, d, e, f])
+  const [a, c] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXU, m.sYU)
+  const [b, d] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXV, m.sYV)
+  return anchoredMatrix(a, b, c, d, op, oq)
 }
 
 /** Similarity transform determined by two point pairs. */
@@ -128,7 +95,7 @@ export function similarityTransform(
 ): Point {
   const d = vecSub(p1, p0)
   const lenSq = vecSq(d)
-  return lenSq < 1e-12
+  return lenSq < SINGULAR_DET_EPS
     ? { ...q0 }
     : makeSimilarityMatrix(p0, q0, q1, d, lenSq).transformPoint(o)
 }
@@ -143,7 +110,111 @@ function makeSimilarityMatrix(
   const u = vecSub(q1, q0)
   const a = vecDot(d, u) / lenSq
   const b = vecCross(d, u) / lenSq
-  const e = q0.x - a * p0.x + b * p0.y
-  const f = q0.y - b * p0.x - a * p0.y
-  return new DOMMatrixReadOnly([a, b, -b, a, e, f])
+  return anchoredMatrix(a, b, -b, a, p0, q0)
+}
+
+/** Build a DOMMatrix from its 2x2 linear part [a, b, c, d] and an anchor pair (p0 -> q0). */
+function anchoredMatrix(
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+  p0: Point,
+  q0: Point
+): DOMMatrixReadOnly {
+  const offset = vecSub(q0, vecApply(a, b, c, d, p0))
+  return new DOMMatrixReadOnly([a, b, c, d, offset.x, offset.y])
+}
+
+/** Affine moments */
+
+type AffineMoments = Readonly<{
+  sXX: number
+  sYY: number
+  sXY: number
+  sXU: number
+  sYU: number
+  sXV: number
+  sYV: number
+}>
+
+function computeAffineMoments(
+  ps: Points,
+  qs: Points,
+  op: Point,
+  oq: Point
+): AffineMoments {
+  const f = makeAccumulatePointPair(op, oq)
+  return zip2(ps, qs).reduce(f, zeroMoments)
+}
+
+function makeAccumulatePointPair(op: Point, oq: Point) {
+  return function (
+    acc: AffineMoments,
+    [p, q]: readonly [Point, Point]
+  ): AffineMoments {
+    const dp = vecSub(p, op)
+    const dq = vecSub(q, oq)
+    return addMoments(acc, pointPairMoments(dp, dq))
+  }
+}
+
+function pointPairMoments(d: Point, u: Point): AffineMoments {
+  return {
+    sXX: d.x * d.x,
+    sYY: d.y * d.y,
+    sXY: d.x * d.y,
+    sXU: d.x * u.x,
+    sYU: d.y * u.x,
+    sXV: d.x * u.y,
+    sYV: d.y * u.y,
+  }
+}
+
+function addMoments(a: AffineMoments, b: AffineMoments): AffineMoments {
+  return {
+    sXX: a.sXX + b.sXX,
+    sYY: a.sYY + b.sYY,
+    sXY: a.sXY + b.sXY,
+    sXU: a.sXU + b.sXU,
+    sYU: a.sYU + b.sYU,
+    sXV: a.sXV + b.sXV,
+    sYV: a.sYV + b.sYV,
+  }
+}
+
+const zeroMoments: AffineMoments = {
+  sXX: 0,
+  sYY: 0,
+  sXY: 0,
+  sXU: 0,
+  sYU: 0,
+  sXV: 0,
+  sYV: 0,
+}
+
+/**
+ * Solve the 2x2 linear system:
+ *   a * x + b * y = rx
+ *   c * x + d * y = ry
+ */
+function solve2x2(
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+  rx: number,
+  ry: number
+): readonly [number, number] {
+  const invDet = 1 / vecCross(vecVec(a, b), vecVec(c, d))
+  return [(d * rx - b * ry) * invDet, (a * ry - c * rx) * invDet]
+}
+
+/** zip */
+function zip2<A, B>(
+  a: readonly A[],
+  b: readonly B[]
+): readonly (readonly [A, B])[] {
+  const minLength = Math.min(a.length, b.length)
+  return Array.from({ length: minLength }, (_, i) => [a[i], b[i]])
 }
