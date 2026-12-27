@@ -12,11 +12,13 @@ import {
   vecApply,
   vecHypot,
   vecVec,
+  vecTransform,
 } from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
 
 const COLLINEAR_AREA_EPS = 1e-7
 const SINGULAR_DET_EPS = 1e-12
+const MIN_VEC_LEN_SQ = 1e-16
 
 export function distance(p: Point, q: Point): number {
   return vecHypot(vecSub(p, q))
@@ -62,26 +64,44 @@ function centroid(points: Points): Point {
   return vecDiv(s, points.length)
 }
 
-/** Compute an affine transform matrix using centroid-centered least squares. */
+/** Compute an affine transform matrix using centroid-centered least squares,
+ *  falling back to a least-squares similarity transform if points are collinear. */
 export function computeAffineMatrix(ps: Points, qs: Points): DOMMatrixReadOnly {
   const op = centroid(ps)
   const oq = centroid(qs)
   const m = computeAffineMoments(ps, qs, op, oq)
-  const det = m.sXX * m.sYY - m.sXY * m.sXY
-  const d = vecSub(oq, op)
+  const det = vecCross(vecVec(m.sXX, m.sXY), vecVec(m.sXY, m.sYY))
   const lim = SINGULAR_DET_EPS * m.sXX * m.sYY
+
   return Math.abs(det) <= lim
-    ? new DOMMatrixReadOnly().translate(d.x, d.y)
-    : buildAffineMatrix(op, oq, m)
+    ? buildCollinearSimilarityMatrix(op, oq, m)
+    : buildAffineMatrix(op, oq, m, det)
+}
+
+/** Least-squares 2D similarity transform using already-computed affine moments. */
+function buildCollinearSimilarityMatrix(
+  op: Point,
+  oq: Point,
+  m: AffineMoments
+): DOMMatrixReadOnly {
+  const denom = m.sXX + m.sYY
+  if (denom <= SINGULAR_DET_EPS) {
+    const d = vecSub(oq, op)
+    return new DOMMatrixReadOnly().translate(d.x, d.y)
+  }
+  const a = (m.sXU + m.sYV) / denom
+  const b = (m.sXV - m.sYU) / denom
+  return anchoredMatrix(a, b, -b, a, op, oq)
 }
 
 function buildAffineMatrix(
   op: Point,
   oq: Point,
-  m: AffineMoments
+  m: AffineMoments,
+  det: number
 ): DOMMatrixReadOnly {
-  const [a, c] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXU, m.sYU)
-  const [b, d] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXV, m.sYV)
+  const [a, c] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXU, m.sYU, det)
+  const [b, d] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXV, m.sYV, det)
   return anchoredMatrix(a, b, c, d, op, oq)
 }
 
@@ -95,9 +115,9 @@ export function similarityTransform(
 ): Point {
   const d = vecSub(p1, p0)
   const lenSq = vecSq(d)
-  return lenSq < SINGULAR_DET_EPS
+  return lenSq < MIN_VEC_LEN_SQ
     ? { ...q0 }
-    : makeSimilarityMatrix(p0, q0, q1, d, lenSq).transformPoint(o)
+    : vecTransform(o, makeSimilarityMatrix(p0, q0, q1, d, lenSq))
 }
 
 function makeSimilarityMatrix(
@@ -204,9 +224,10 @@ function solve2x2(
   c: number,
   d: number,
   rx: number,
-  ry: number
+  ry: number,
+  det: number
 ): readonly [number, number] {
-  const invDet = 1 / vecCross(vecVec(a, b), vecVec(c, d))
+  const invDet = 1 / det
   return [(d * rx - b * ry) * invDet, (a * ry - c * rx) * invDet]
 }
 

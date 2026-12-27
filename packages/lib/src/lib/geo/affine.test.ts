@@ -45,9 +45,18 @@ describe('findNonCollinearNeighbors', () => {
 })
 
 describe('computeAffineMatrix', () => {
-  it('falls back to pure centroid translation when input points are collinear', () => {
+  it('fits a similarity transform when input points are collinear', () => {
+    // 2x uniform scale + (+10, +20) offset: (x, y) -> (2x + 10, 2y + 20)
     const ps = [pt(0, 0), pt(1, 1), pt(2, 2)]
-    const qs = [pt(10, 20), pt(12, 22), pt(14, 24)] // centroid shift = (+11, +21)
+    const qs = [pt(10, 20), pt(12, 22), pt(14, 24)]
+
+    const m = computeAffineMatrix(ps, qs)
+    expectPointClose(m.transformPoint(pt(5, 5)), pt(20, 30))
+  })
+
+  it('falls back to pure centroid translation when all input points coincide', () => {
+    const ps = [pt(1, 1), pt(1, 1), pt(1, 1)]
+    const qs = [pt(10, 20), pt(12, 22), pt(14, 24)] // centroid oq = (12, 22), shift = (+11, +21)
 
     const m = computeAffineMatrix(ps, qs)
     expectPointClose(m.transformPoint(pt(5, 5)), pt(16, 26))

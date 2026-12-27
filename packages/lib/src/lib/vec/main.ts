@@ -46,4 +46,23 @@ function hypot(a: Vec): number {
   return Math.hypot(a.x, a.y)
 }
 
-export { fromV, one, toV, vec, zero, eq, dot, cross, sq, apply, hypot }
+/* DOMPoint -> Vec */
+function transform(a: Vec, m: DOMMatrixReadOnly): Vec {
+  const { x, y } = m.transformPoint(a)
+  return vec(x, y)
+}
+
+export {
+  fromV,
+  one,
+  toV,
+  vec,
+  zero,
+  eq,
+  dot,
+  cross,
+  sq,
+  apply,
+  hypot,
+  transform,
+}

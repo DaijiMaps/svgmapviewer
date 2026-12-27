@@ -48,7 +48,7 @@ test('two refs with identical source points', () => {
   ]
   const ctx = makeEstimateContext(refs)
 
-  expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 10 }), { x: 50, y: 60 })
+  expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 10 }), { x: 70, y: 80 })
 })
 
 test('three refs', () => {

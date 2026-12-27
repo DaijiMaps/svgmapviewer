@@ -17,6 +17,7 @@ export {
   cross as vecCross,
   sq as vecSq,
   toV as vecToV,
+  transform as vecTransform,
   vec as vecVec,
   zero as vecZero,
 } from '../main'

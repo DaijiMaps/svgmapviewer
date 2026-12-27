@@ -88,3 +88,8 @@ export type AB<T> = { a: T; b: T }
 export function ab<T>(a: T, b: T): AB<T> {
   return { a, b }
 }
+
+export function fail(message: string): never {
+  // eslint-disable-next-line functional/no-throw-statements
+  throw new Error(message)
+}

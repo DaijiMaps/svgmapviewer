@@ -1,16 +1,18 @@
-import { vecAdd, vecDiv, vecScale } from '../vec/prefixed'
+import { fail } from '../utils'
+import {
+  vecAdd,
+  vecDiv,
+  vecScale,
+  vecTransform,
+  vecZero,
+  type VecVec,
+} from '../vec/prefixed'
 import {
   computeAffineMatrix,
   distance,
   findNonCollinearNeighbors,
-  similarityTransform,
 } from './affine'
-import type { Ctx, Key, Point, Ref, Refs } from './ref-types'
-
-function fail(message: string): never {
-  // eslint-disable-next-line functional/no-throw-statements
-  throw new Error(message)
-}
+import type { Ctx, Key, Point, PrecomputedRef, Ref, Refs } from './ref-types'
 
 /**
  * Create a transformation context from a list of reference points.
@@ -18,13 +20,22 @@ function fail(message: string): never {
  * @param power Distance decay exponent (default 2; higher values give more weight to nearby reference points).
  */
 export function makeEstimateContext(refs: Refs, power = 2): Ctx {
-  const globalMatrixFrom: Ctx['globalMatrixFrom'] = {
-    geo: globalMatrix(refs, 'geo', 'svg'),
-    svg: globalMatrix(refs, 'svg', 'geo'),
-  }
   return refs.length === 0
     ? fail('At least 1 reference point is required.')
-    : { power, refs, globalMatrixFrom }
+    : makeEstimateContext1(refs, power)
+}
+
+function makeEstimateContext1(refs: Refs, power: number): Ctx {
+  const globalMatrixFrom = {
+    geo: refsToMatrix(refs, 'geo', 'svg'),
+    svg: refsToMatrix(refs, 'svg', 'geo'),
+  }
+  return {
+    power,
+    refs,
+    globalMatrixFrom,
+    localMatrices: buildLocalMatrices(refs, globalMatrixFrom),
+  }
 }
 
 /**
@@ -45,34 +56,9 @@ export function estimateGeoFromSvg(ctx: Ctx, svg: Point): Point {
  * Local affine interpolation using IDW (Inverse Distance Weighting).
  */
 function interpolate(ctx: Ctx, target: Point, keySrc: Key, keyDst: Key): Point {
-  return ctx.refs.length === 1
-    ? interpolateOne(ctx.refs[0], target, keySrc, keyDst)
-    : ctx.refs.length === 2
-      ? interpolateTwo(ctx.refs[0], ctx.refs[1], target, keySrc, keyDst)
-      : interpolateMany(ctx, target, keySrc, keyDst)
-}
-
-// Single reference point: translation only
-function interpolateOne(
-  p: Ref,
-  target: Point,
-  keySrc: Key,
-  keyDst: Key
-): Point {
-  return new DOMMatrixReadOnly()
-    .translate(p[keyDst].x - p[keySrc].x, p[keyDst].y - p[keySrc].y)
-    .transformPoint(target)
-}
-
-// Two reference points: similarity transform (rotation, uniform scale, translation)
-function interpolateTwo(
-  p: Ref,
-  q: Ref,
-  target: Point,
-  keySrc: Key,
-  keyDst: Key
-): Point {
-  return similarityTransform(target, p[keySrc], q[keySrc], p[keyDst], q[keyDst])
+  return ctx.refs.length < 3
+    ? vecTransform(target, ctx.globalMatrixFrom[keySrc])
+    : interpolateMany(ctx, target, keySrc, keyDst)
 }
 
 function interpolateMany(
@@ -85,66 +71,64 @@ function interpolateMany(
   const exact = ctx.refs.find((ref) => distance(target, ref[keySrc]) < 1e-9)
   return exact !== undefined
     ? { ...exact[keyDst] }
-    : weightedLocalAffine(ctx, target, keySrc, keyDst)
+    : weightedLocalAffine(ctx, target, keySrc)
 }
 
-function weightedLocalAffine(
-  ctx: Ctx,
-  target: Point,
-  keySrc: Key,
-  keyDst: Key
-): Point {
-  // Sort reference points by distance to the target (nearest first)
-  const sorted = ctx.refs.toSorted(
-    (a, b) => distance(target, a[keySrc]) - distance(target, b[keySrc])
-  )
+type EstSum = Readonly<{ est: VecVec; weightSum: number }>
 
-  // Compute the weighted average of local affine transforms built from each point and 2 non-collinear neighbors
-  const { est, weightSum } = computeWeightedAverage(
-    ctx,
-    target,
-    keySrc,
-    keyDst,
-    sorted
-  )
-
+function weightedLocalAffine(ctx: Ctx, target: Point, keySrc: Key): Point {
+  const { est, weightSum } = computeWeightedAverage(ctx, target, keySrc)
   return vecDiv(est, weightSum)
 }
 
-function computeWeightedAverage(
-  ctx: Ctx,
-  target: Point,
-  keySrc: Key,
-  keyDst: Key,
-  sorted: Refs
-) {
-  // Compute global affine transform (least squares) as a fallback
-  const globalMatrix = ctx.globalMatrixFrom[keySrc]
+function computeWeightedAverage(ctx: Ctx, target: Point, keySrc: Key): EstSum {
+  const accumulate = (
+    { est, weightSum }: EstSum,
+    { ref, localMatrixFrom }: PrecomputedRef
+  ): EstSum => {
+    const d = distance(target, ref[keySrc])
+    const weight = 1 / Math.pow(d, ctx.power)
+    const localEst = vecTransform(target, localMatrixFrom[keySrc])
+    return {
+      est: vecAdd(est, vecScale(localEst, weight)),
+      weightSum: weightSum + weight,
+    }
+  }
 
-  // Compute the weighted average of local affine transforms built from each point and 2 non-collinear neighbors
-  return sorted.reduce(
-    (acc, p0) => {
-      const d = distance(target, p0[keySrc])
-      const weight = 1 / Math.pow(d, ctx.power)
-      const neighbors = findNonCollinearNeighbors(p0, sorted, keySrc)
-      const localMatrix: DOMMatrixReadOnly =
-        neighbors !== null
-          ? computeAffineMatrix(
-              [p0[keySrc], neighbors[0][keySrc], neighbors[1][keySrc]],
-              [p0[keyDst], neighbors[0][keyDst], neighbors[1][keyDst]]
-            )
-          : globalMatrix
-      const localEst = localMatrix.transformPoint(target)
-      return {
-        est: vecAdd(acc.est, vecScale(localEst, weight)),
-        weightSum: acc.weightSum + weight,
-      }
-    },
-    { est: { x: 0, y: 0 }, weightSum: 0 }
-  )
+  return ctx.localMatrices.reduce(accumulate, { est: vecZero, weightSum: 0 })
 }
 
-function globalMatrix(refs: Refs, keySrc: Key, keyDst: Key): DOMMatrixReadOnly {
+function buildLocalMatrices(
+  refs: Refs,
+  globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>
+): readonly PrecomputedRef[] {
+  const matrixFor = makeMatrixFor(refs, globalMatrixFrom)
+
+  return refs.length < 3
+    ? []
+    : refs.map((ref) => ({
+        ref,
+        localMatrixFrom: {
+          geo: matrixFor(ref, 'geo', 'svg'),
+          svg: matrixFor(ref, 'svg', 'geo'),
+        },
+      }))
+}
+
+const makeMatrixFor =
+  (refs: Refs, globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>) =>
+  (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly => {
+    const sortedByP0 = refs.toSorted(
+      (a, b) =>
+        distance(a[keySrc], p0[keySrc]) - distance(b[keySrc], p0[keySrc])
+    )
+    const neighbors = findNonCollinearNeighbors(p0, sortedByP0, keySrc)
+    return neighbors === null
+      ? globalMatrixFrom[keySrc]
+      : refsToMatrix([p0, neighbors[0], neighbors[1]], keySrc, keyDst)
+  }
+
+function refsToMatrix(refs: Refs, keySrc: Key, keyDst: Key): DOMMatrixReadOnly {
   return computeAffineMatrix(
     refs.map((r) => r[keySrc]),
     refs.map((r) => r[keyDst])
