@@ -5,7 +5,7 @@ import {
   findNonCollinearNeighbors,
   computeAffineMatrix,
 } from './affine'
-import type { Point, Ref } from './ref-types'
+import type { Point, Ref } from './estimate-types'
 
 const pt = (x: number, y: number): Point => ({ x, y })
 const ref = (geo: Point, svg: Point = geo): Ref => ({ geo, svg }) as Ref

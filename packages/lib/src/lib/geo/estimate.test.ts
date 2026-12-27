@@ -4,8 +4,8 @@ import {
   estimateGeoFromSvg,
   estimateSvgFromGeo,
   makeEstimateContext,
-} from './ref'
-import type { Point, Refs } from './ref-types'
+} from './estimate'
+import type { Point, Refs } from './estimate-types'
 
 function expectPointClose(actual: Point, expected: Point, numDigits = 6) {
   expect(actual.x).toBeCloseTo(expected.x, numDigits)

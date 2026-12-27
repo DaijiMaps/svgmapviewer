@@ -6,7 +6,7 @@ import {
   estimateGeoFromSvg,
   estimateSvgFromGeo,
   makeEstimateContext,
-} from './ref'
+} from './estimate'
 
 export function geo2svg({ conv }: Readonly<MapCoord>, pgeo: VecVec): VecVec {
   return conv !== undefined ? conv.geo2svg(pgeo) : pgeo

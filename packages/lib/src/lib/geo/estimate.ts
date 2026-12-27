@@ -12,7 +12,14 @@ import {
   distance,
   findNonCollinearNeighbors,
 } from './affine'
-import type { Ctx, Key, Point, PrecomputedRef, Ref, Refs } from './ref-types'
+import type {
+  Ctx,
+  Key,
+  Point,
+  PrecomputedRef,
+  Ref,
+  Refs,
+} from './estimate-types'
 
 /**
  * Create a transformation context from a list of reference points.

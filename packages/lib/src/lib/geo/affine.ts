@@ -10,7 +10,7 @@ import {
   vecHypot,
   vecVec,
 } from '../vec/prefixed'
-import type { Key, Point, Points, Ref, RefPair, Refs } from './ref-types'
+import type { Key, Point, Points, Ref, RefPair, Refs } from './estimate-types'
 
 const COLLINEAR_AREA_EPS = 1e-7
 const SINGULAR_DET_EPS = 1e-12
