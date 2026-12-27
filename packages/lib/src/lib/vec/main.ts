@@ -32,7 +32,7 @@ function cross(a: Vec, b: Vec): number {
 }
 
 function sq(a: Vec): number {
-  return a.x * a.x + a.y + a.y
+  return a.x * a.x + a.y * a.y
 }
 
 function apply(a: number, b: number, c: number, d: number, p: Vec): Vec {
