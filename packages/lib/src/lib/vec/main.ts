@@ -1,5 +1,6 @@
 //import { type ReadonlyDeep } from 'type-fest'
 //import { type V } from '../tuple'
+import { scale } from './scale'
 import type { Vec } from './types'
 
 type V = [number, number]
@@ -42,6 +43,18 @@ function apply(a: number, b: number, c: number, d: number, p: Vec): Vec {
   }
 }
 
+function solve(
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+  det: number,
+  p: Vec
+): Vec {
+  const invDet = 1 / det
+  return scale(vec(d * p.x - b * p.y, a * p.y - c * p.x), invDet)
+}
+
 function hypot(a: Vec): number {
   return Math.hypot(a.x, a.y)
 }
@@ -63,6 +76,7 @@ export {
   cross,
   sq,
   apply,
+  solve,
   hypot,
   transform,
 }

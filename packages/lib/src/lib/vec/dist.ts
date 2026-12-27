@@ -1,7 +1,9 @@
+import { hypot } from './main'
+import { sub } from './sub'
 import { type Vec } from './types'
 
 export function dist<T extends Vec>(a: T, b: T): number {
-  return Math.sqrt(qdist(a, b))
+  return hypot(sub(a, b))
 }
 
 export const distF =

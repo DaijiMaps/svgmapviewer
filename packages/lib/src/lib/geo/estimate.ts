@@ -1,17 +1,14 @@
 import { fail } from '../utils'
 import {
   vecAdd,
+  vecDist,
   vecDiv,
   vecScale,
   vecTransform,
   vecZero,
   type VecVec,
 } from '../vec/prefixed'
-import {
-  computeAffineMatrix,
-  distance,
-  findNonCollinearNeighbors,
-} from './affine'
+import { computeAffineMatrix, findNonCollinearNeighbors } from './affine'
 import type {
   Ctx,
   Key,
@@ -75,7 +72,7 @@ function interpolateMany(
   keyDst: Key
 ): Point {
   // If the target nearly coincides with a reference point, return its mapped coordinates directly
-  const exact = ctx.refs.find((ref) => distance(target, ref[keySrc]) < 1e-9)
+  const exact = ctx.refs.find((ref) => vecDist(target, ref[keySrc]) < 1e-9)
   return exact !== undefined
     ? { ...exact[keyDst] }
     : weightedLocalAffine(ctx, target, keySrc)
@@ -93,7 +90,7 @@ function computeWeightedAverage(ctx: Ctx, target: Point, keySrc: Key): EstSum {
     { est, weightSum }: EstSum,
     { ref, localMatrixFrom }: PrecomputedRef
   ): EstSum => {
-    const d = distance(target, ref[keySrc])
+    const d = vecDist(target, ref[keySrc])
     const weight = 1 / Math.pow(d, ctx.power)
     const localEst = vecTransform(target, localMatrixFrom[keySrc])
     return {
@@ -126,8 +123,7 @@ const makeMatrixFor =
   (refs: Refs, globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>) =>
   (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly => {
     const sorted = refs.toSorted(
-      (a, b) =>
-        distance(a[keySrc], p0[keySrc]) - distance(b[keySrc], p0[keySrc])
+      (a, b) => vecDist(a[keySrc], p0[keySrc]) - vecDist(b[keySrc], p0[keySrc])
     )
     const neighbors = findNonCollinearNeighbors(p0, sorted, keySrc)
     return neighbors === null

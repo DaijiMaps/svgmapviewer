@@ -1,5 +1,6 @@
 export { add as vecAdd, addF as vecAddF } from '../add'
 export { angle as vecAngle, angleF as vecAngleF } from '../angle'
+export { centroid as vecCentroid } from '../centroid'
 export { copy as vecCopy } from '../copy'
 export { dist as vecDist, qdist } from '../dist'
 export { div as vecDiv, divF as vecDivF } from '../div'
@@ -15,6 +16,7 @@ export {
   hypot as vecHypot,
   one as vecOne,
   cross as vecCross,
+  solve as vecSolve,
   sq as vecSq,
   toV as vecToV,
   transform as vecTransform,

@@ -1,23 +1,19 @@
 // --- Math helpers for estimate ---
 
+import { zip2 } from '../utils'
 import {
-  vecAdd,
-  vecDiv,
   vecCross,
   vecSub,
-  vecZero,
   vecApply,
   vecHypot,
   vecVec,
+  vecSolve,
+  vecCentroid,
 } from '../vec/prefixed'
 import type { Key, Point, Points, Ref, RefPair, Refs } from './estimate-types'
 
 const COLLINEAR_AREA_EPS = 1e-7
 const SINGULAR_DET_EPS = 1e-12
-
-export function distance(p: Point, q: Point): number {
-  return vecHypot(vecSub(p, q))
-}
 
 /** Find two nearby points that are not collinear with the origin. */
 export function findNonCollinearNeighbors(
@@ -54,16 +50,11 @@ function findPartner(
   return r2 !== undefined ? [r1, r2] : null
 }
 
-function centroid(points: Points): Point {
-  const s = points.reduce((acc, p) => vecAdd(acc, p), vecZero)
-  return vecDiv(s, points.length)
-}
-
 /** Compute an affine transform matrix using centroid-centered least squares,
  *  falling back to a least-squares similarity transform if points are collinear. */
 export function computeAffineMatrix(ps: Points, qs: Points): DOMMatrixReadOnly {
-  const op = centroid(ps)
-  const oq = centroid(qs)
+  const op = vecCentroid(ps)
+  const oq = vecCentroid(qs)
   const m = computeAffineMoments(ps, qs, op, oq)
   const det = vecCross(vecVec(m.sXX, m.sXY), vecVec(m.sXY, m.sYY))
   const lim = SINGULAR_DET_EPS * m.sXX * m.sYY
@@ -95,9 +86,11 @@ function buildAffineMatrix(
   m: AffineMoments,
   det: number
 ): DOMMatrixReadOnly {
-  const [a, c] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXU, m.sYU, det)
-  const [b, d] = solve2x2(m.sXX, m.sXY, m.sXY, m.sYY, m.sXV, m.sYV, det)
-  return anchoredMatrix(a, b, c, d, op, oq)
+  const u = vecVec(m.sXU, m.sYU)
+  const v = vecVec(m.sXV, m.sYV)
+  const ac = vecSolve(m.sXX, m.sXY, m.sXY, m.sYY, det, u)
+  const bd = vecSolve(m.sXX, m.sXY, m.sXY, m.sYY, det, v)
+  return anchoredMatrix(ac.x, bd.x, ac.y, bd.y, op, oq)
 }
 
 /** Build a DOMMatrix from its 2x2 linear part [a, b, c, d] and an anchor pair (p0 -> q0). */
@@ -178,31 +171,4 @@ const zeroMoments: AffineMoments = {
   sYU: 0,
   sXV: 0,
   sYV: 0,
-}
-
-/**
- * Solve the 2x2 linear system:
- *   a * x + b * y = rx
- *   c * x + d * y = ry
- */
-function solve2x2(
-  a: number,
-  b: number,
-  c: number,
-  d: number,
-  rx: number,
-  ry: number,
-  det: number
-): readonly [number, number] {
-  const invDet = 1 / det
-  return [(d * rx - b * ry) * invDet, (a * ry - c * rx) * invDet]
-}
-
-/** zip */
-function zip2<A, B>(
-  a: readonly A[],
-  b: readonly B[]
-): readonly (readonly [A, B])[] {
-  const minLength = Math.min(a.length, b.length)
-  return Array.from({ length: minLength }, (_, i) => [a[i], b[i]])
 }

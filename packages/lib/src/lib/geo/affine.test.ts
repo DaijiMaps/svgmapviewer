@@ -1,10 +1,7 @@
 import { describe, it, expect } from '@rstest/core'
 
-import {
-  distance,
-  findNonCollinearNeighbors,
-  computeAffineMatrix,
-} from './affine'
+import { vecDist } from '../vec/prefixed'
+import { findNonCollinearNeighbors, computeAffineMatrix } from './affine'
 import type { Point, Ref } from './estimate-types'
 
 const pt = (x: number, y: number): Point => ({ x, y })
@@ -17,8 +14,8 @@ function expectPointClose(actual: Point, expected: Point, digits = 6) {
 
 describe('distance', () => {
   it('computes Euclidean distance between two points', () => {
-    expect(distance(pt(1, 2), pt(4, 6))).toBe(5)
-    expect(distance(pt(3, 3), pt(3, 3))).toBe(0)
+    expect(vecDist(pt(1, 2), pt(4, 6))).toBe(5)
+    expect(vecDist(pt(3, 3), pt(3, 3))).toBe(0)
   })
 })
 

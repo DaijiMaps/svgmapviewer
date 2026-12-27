@@ -1,5 +1,6 @@
 export { add, addF } from './add'
 export { angle, angleF } from './angle'
+export { centroid } from './centroid'
 export { copy } from './copy'
 export { dist, qdist } from './dist'
 export { div, divF } from './div'
