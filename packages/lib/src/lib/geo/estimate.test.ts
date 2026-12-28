@@ -1,7 +1,9 @@
 import { expect, test } from '@rstest/core'
 
+import { haversineDistance } from './distance'
 import {
   estimateGeoFromSvg,
+  estimateMeter,
   estimateSvgFromGeo,
   makeEstimateContext,
 } from './estimate'
@@ -140,4 +142,120 @@ test('collinear refs fall back to translation', () => {
   const ctx = makeEstimateContext(refs)
 
   expectPointClose(estimateSvgFromGeo(ctx, { x: 3, y: 5 }), { x: 13, y: 25 })
+})
+
+test('estimateMeter returns SVG pixels per meter for a 100m x 100m area', () => {
+  // Around Tokyo (lon 139.7, lat 35.6), map a 100m x 100m box to 500px x 500px (5 px/m)
+  const origin: Point = { x: 139.7, y: 35.6 }
+  const degPerMeterLat = 180 / (Math.PI * 6371000)
+  const degPerMeterLon = degPerMeterLat / Math.cos((origin.y * Math.PI) / 180)
+  const pxPerMeter = 5
+
+  const toGeo = (mx: number, my: number): Point => ({
+    x: origin.x + mx * degPerMeterLon,
+    y: origin.y + my * degPerMeterLat,
+  })
+  const refs: Refs = [
+    { geo: toGeo(0, 0), svg: { x: 0, y: 500 } },
+    { geo: toGeo(100, 0), svg: { x: 500, y: 500 } },
+    { geo: toGeo(0, 100), svg: { x: 0, y: 0 } },
+    { geo: toGeo(100, 100), svg: { x: 500, y: 0 } },
+  ]
+  const ctx = makeEstimateContext(refs)
+
+  expect(estimateMeter(ctx, toGeo(50, 50))).toBeCloseTo(pxPerMeter, 4)
+  // Also accurate directly at a reference point
+  expect(estimateMeter(ctx, toGeo(0, 0))).toBeCloseTo(pxPerMeter, 4)
+})
+
+test('estimateMeter handles rotation and high latitude', () => {
+  // Oslo (lon 10.752, lat 59.914) where 1 deg lon is ~half of 1 deg lat
+  const origin: Point = { x: 10.752, y: 59.914 }
+  const pxPerMeter = 8
+  const angle = Math.PI / 6 // 30 deg rotation
+  const cosA = Math.cos(angle)
+  const sinA = Math.sin(angle)
+
+  const degPerMeterLat = 180 / (Math.PI * 6371000)
+  const degPerMeterLon = degPerMeterLat / Math.cos((origin.y * Math.PI) / 180)
+  const toGeo = (mx: number, my: number): Point => ({
+    x: origin.x + mx * degPerMeterLon,
+    y: origin.y + my * degPerMeterLat,
+  })
+  const toSvg = (mx: number, my: number): Point => ({
+    x: pxPerMeter * (mx * cosA - my * sinA),
+    y: -pxPerMeter * (mx * sinA + my * cosA),
+  })
+
+  const refs: Refs = [
+    { geo: toGeo(0, 0), svg: toSvg(0, 0) },
+    { geo: toGeo(100, 0), svg: toSvg(100, 0) },
+    { geo: toGeo(0, 100), svg: toSvg(0, 100) },
+  ]
+  const ctx = makeEstimateContext(refs)
+
+  expect(estimateMeter(ctx, origin)).toBeCloseTo(pxPerMeter, 4)
+  // At 60m north, longitude degrees are slightly narrower so scale increases slightly
+  expect(estimateMeter(ctx, toGeo(40, 60))).toBeCloseTo(pxPerMeter, 3)
+})
+
+test('estimateMeter returns RMS scale for anisotropic mapping', () => {
+  const origin: Point = { x: 0, y: 0 }
+  const degPerMeter = 180 / (Math.PI * 6371000)
+  const sx = 4
+  const sy = 6
+
+  const toGeo = (mx: number, my: number): Point => ({
+    x: origin.x + mx * degPerMeter,
+    y: origin.y + my * degPerMeter,
+  })
+  const refs: Refs = [
+    { geo: toGeo(0, 0), svg: { x: 0, y: 0 } },
+    { geo: toGeo(100, 0), svg: { x: 100 * sx, y: 0 } },
+    { geo: toGeo(0, 100), svg: { x: 0, y: 100 * sy } },
+  ]
+  const ctx = makeEstimateContext(refs)
+
+  expect(estimateMeter(ctx, toGeo(50, 50))).toBeCloseTo(
+    Math.sqrt((sx * sx + sy * sy) / 2),
+    4
+  )
+})
+
+test('estimateMeter matches local scale on a warped map', () => {
+  const origin: Point = { x: 139.7, y: 35.6 }
+  const degPerMeterLat = 180 / (Math.PI * 6371000)
+  const degPerMeterLon = degPerMeterLat / Math.cos((origin.y * Math.PI) / 180)
+  const toGeo = (mx: number, my: number): Point => ({
+    x: origin.x + mx * degPerMeterLon,
+    y: origin.y + my * degPerMeterLat,
+  })
+
+  // Stretched along the far corner (100m, 100m) -> (1400, 1400)
+  const refs: Refs = [
+    { geo: toGeo(0, 0), svg: { x: 0, y: 0 } },
+    { geo: toGeo(100, 0), svg: { x: 1000, y: 0 } },
+    { geo: toGeo(0, 100), svg: { x: 0, y: 1000 } },
+    { geo: toGeo(100, 100), svg: { x: 1400, y: 1400 } },
+  ]
+  const ctx = makeEstimateContext(refs)
+
+  const nearOrigin = estimateMeter(ctx, toGeo(5, 5))
+  const nearWarped = estimateMeter(ctx, toGeo(95, 95))
+
+  expect(nearOrigin).toBeCloseTo(10, 0)
+  expect(nearWarped).toBeGreaterThan(nearOrigin)
+})
+
+test('estimateMeter is consistent with haversineDistance for a 1-ref fallback', () => {
+  const origin: Point = { x: 139.7, y: 35.6 }
+  const ctx = makeEstimateContext([{ geo: origin, svg: { x: 0, y: 0 } }])
+  const step = 1e-4
+  const e =
+    step / haversineDistance(origin, { x: origin.x + step, y: origin.y })
+  const n =
+    step / haversineDistance(origin, { x: origin.x, y: origin.y + step })
+  const expected = Math.sqrt((e * e + n * n) / 2)
+
+  expect(estimateMeter(ctx, origin)).toBeCloseTo(expected, 10)
 })

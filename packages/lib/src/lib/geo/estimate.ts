@@ -4,11 +4,15 @@ import {
   vecDist,
   vecDiv,
   vecScale,
+  vecSq,
+  vecSub,
   vecTransform,
+  vecVec,
   vecZero,
   type VecVec,
 } from '../vec/prefixed'
 import { computeAffineMatrix, findNonCollinearNeighbors } from './affine'
+import { haversineDistance } from './distance'
 import type {
   Ctx,
   Key,
@@ -19,6 +23,7 @@ import type {
 } from './estimate-types'
 
 const DUPLICATE_EPS = 1e-9
+const METER_STEP_DEG = 1e-5
 
 /**
  * Create a transformation context from a list of reference points.
@@ -70,6 +75,23 @@ export function estimateSvgFromGeo(ctx: Ctx, geo: Point): Point {
  */
 export function estimateGeoFromSvg(ctx: Ctx, svg: Point): Point {
   return interpolate(ctx, svg, 'svg', 'geo')
+}
+
+/**
+ * Estimate SVG pixels corresponding to 1 meter at the given geographic coordinates.
+ */
+export function estimateMeter(ctx: Ctx, geo: Point): number {
+  const e = svgPerMeter(ctx, geo, vecVec(METER_STEP_DEG, 0))
+  const n = svgPerMeter(ctx, geo, vecVec(0, METER_STEP_DEG))
+  return Math.sqrt((vecSq(e) + vecSq(n)) / 2)
+}
+
+function svgPerMeter(ctx: Ctx, geo: Point, offset: Point): VecVec {
+  const a = vecSub(geo, offset)
+  const b = vecAdd(geo, offset)
+  const distM = haversineDistance(a, b)
+  const dSvg = vecSub(estimateSvgFromGeo(ctx, b), estimateSvgFromGeo(ctx, a))
+  return vecDiv(dSvg, distM)
 }
 
 /**
