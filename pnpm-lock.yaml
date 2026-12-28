@@ -453,12 +453,12 @@ importers:
 
   packages/examples/SugoiFair-astro:
     dependencies:
+      '@astrojs/cloudflare':
+        specifier: ^15.0.0
+        version: 15.0.0(@types/node@24.19.5)(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(tsx@4.23.16)(workerd@1.20261217.1)(yaml@2.9.1)
       '@astrojs/react':
         specifier: ^7.1.11
         version: 7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
-      '@xstate/store':
-        specifier: ^3
-        version: 3.17.5(react@19.3.1)
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
@@ -484,6 +484,12 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      '@vite-pwa/astro':
+        specifier: ^2.0.5
+        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      cf:
+        specifier: ^1.4.0
+        version: 1.4.0(@types/node@24.19.5)
       svgmapviewer-tools-floors:
         specifier: workspace:*
         version: link:../../tools-floors
@@ -493,6 +499,12 @@ importers:
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
+      workbox-window:
+        specifier: ^7.4.1
+        version: 7.4.1
+      wrangler:
+        specifier: ^4.177.0
+        version: 4.177.0(@types/node@24.19.5)(vitest@5.1.2)
 
   packages/examples/SugoiMall-astro:
     dependencies:
@@ -551,12 +563,12 @@ importers:
 
   packages/examples/SugoiMarche-astro:
     dependencies:
+      '@astrojs/cloudflare':
+        specifier: ^15.0.0
+        version: 15.0.0(@types/node@24.19.5)(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(tsx@4.23.16)(workerd@1.20261217.1)(yaml@2.9.1)
       '@astrojs/react':
         specifier: ^7.1.11
         version: 7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
-      '@xstate/store':
-        specifier: ^3
-        version: 3.17.5(react@19.3.1)
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
@@ -582,6 +594,12 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      '@vite-pwa/astro':
+        specifier: ^2.0.5
+        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      cf:
+        specifier: ^1.4.0
+        version: 1.4.0(@types/node@24.19.5)
       svgmapviewer-tools-floors:
         specifier: workspace:*
         version: link:../../tools-floors
@@ -591,6 +609,12 @@ importers:
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
+      workbox-window:
+        specifier: ^7.4.1
+        version: 7.4.1
+      wrangler:
+        specifier: ^4.177.0
+        version: 4.177.0(@types/node@24.19.5)(vitest@5.1.2)
 
   packages/examples/example-floors:
     dependencies:
@@ -10956,6 +10980,20 @@ snapshots:
       - typescript
       - webpack
 
+  '@unplugin-pwa/core@0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@vite-pwa/workbox-build': 8.0.15(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@vite-pwa/workbox-window': 8.0.15
+      hookable: 6.1.2
+    optionalDependencies:
+      rolldown: 1.6.0
+      vite: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - magicast
+      - typescript
+      - webpack
+
   '@unplugin-pwa/inspector@0.0.10': {}
 
   '@unplugin-pwa/vite@0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.5.1)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
@@ -10969,6 +11007,23 @@ snapshots:
     optionalDependencies:
       magicast: 0.5.5
       rolldown: 1.5.1
+      vite: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - typescript
+      - webpack
+
+  '@unplugin-pwa/vite@0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@rolldown/pluginutils': 1.1.2
+      '@unplugin-pwa/core': 0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@unplugin-pwa/inspector': 0.0.10
+      '@vite-pwa/workbox-build': 8.0.15(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+    optionalDependencies:
+      magicast: 0.5.5
+      rolldown: 1.6.0
       vite: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@rspack/core'
@@ -10993,6 +11048,24 @@ snapshots:
       - vite
       - webpack
 
+  '@vite-pwa/astro@2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(astro@7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@unplugin-pwa/core': 0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@unplugin-pwa/inspector': 0.0.10
+      '@unplugin-pwa/vite': 0.0.10(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@vite-pwa/workbox-build': 8.0.15(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+      astro: 7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
+    optionalDependencies:
+      magicast: 0.5.5
+      rolldown: 1.6.0
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - typescript
+      - vite
+      - webpack
+
   '@vite-pwa/workbox-build@8.0.15(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.5.1)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
@@ -11008,6 +11081,25 @@ snapshots:
       '@rspack/core': 2.3.7(@swc/helpers@0.5.24)
       magicast: 0.5.5
       rolldown: 1.5.1
+      vite: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - typescript
+
+  '@vite-pwa/workbox-build@8.0.15(@rspack/core@2.3.7(@swc/helpers@0.5.24))(magicast@0.5.5)(rolldown@1.6.0)(typescript@7.1.2)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+      magic-string: 1.5.3
+      proper-tags: 2.0.2
+      serialize-javascript: 7.1.6
+      tinyglobby: 0.2.17
+      valibot: 1.6.0(typescript@7.1.2)
+      verkit: 0.5.0
+    optionalDependencies:
+      '@rspack/core': 2.3.7(@swc/helpers@0.5.24)
+      magicast: 0.5.5
+      rolldown: 1.6.0
       vite: 8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - typescript
