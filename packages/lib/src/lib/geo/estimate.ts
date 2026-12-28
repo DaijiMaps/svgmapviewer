@@ -18,13 +18,13 @@ import type {
   Refs,
 } from './estimate-types'
 
+const DUPLICATE_EPS = 1e-9
+
 /**
  * Create a transformation context from a list of reference points.
  * @param refs Array of reference points (3 or more recommended).
  * @param power Distance decay exponent (default 2; higher values give more weight to nearby reference points).
  */
-const DUPLICATE_EPS = 1e-9
-
 export function makeEstimateContext(refs: Refs, power = 2): Ctx {
   const uniqueRefs = deduplicateRefs(refs)
   return uniqueRefs.length === 0
@@ -126,30 +126,37 @@ function buildLocalMatrices(
   refs: Refs,
   globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>
 ): readonly PrecomputedRef[] {
+  return refs.length < 3 ? [] : buildLocalMatricesMany(refs, globalMatrixFrom)
+}
+
+function buildLocalMatricesMany(
+  refs: Refs,
+  globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>
+): readonly PrecomputedRef[] {
   const matrixFor = makeMatrixFor(refs, globalMatrixFrom)
 
-  return refs.length < 3
-    ? []
-    : refs.map((ref) => ({
-        ref,
-        localMatrixFrom: {
-          geo: matrixFor(ref, 'geo', 'svg'),
-          svg: matrixFor(ref, 'svg', 'geo'),
-        },
-      }))
+  return refs.map((ref) => ({
+    ref,
+    localMatrixFrom: {
+      geo: matrixFor(ref, 'geo', 'svg'),
+      svg: matrixFor(ref, 'svg', 'geo'),
+    },
+  }))
 }
 
 const makeMatrixFor =
   (refs: Refs, globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>) =>
   (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly => {
-    const sorted = refs.toSorted(
-      (a, b) => vecDist(a[keySrc], p0[keySrc]) - vecDist(b[keySrc], p0[keySrc])
-    )
+    const compare = makeCompareRefs(p0, keySrc)
+    const sorted = refs.toSorted(compare)
     const neighbors = findNonCollinearNeighbors(p0, sorted, keySrc)
     return neighbors === null
       ? globalMatrixFrom[keySrc]
       : refsToMatrix([p0, neighbors[0], neighbors[1]], keySrc, keyDst)
   }
+
+const makeCompareRefs = (p0: Ref, key: Key) => (a: Ref, b: Ref) =>
+  vecDist(a[key], p0[key]) - vecDist(b[key], p0[key])
 
 function refsToMatrix(refs: Refs, keySrc: Key, keyDst: Key): DOMMatrixReadOnly {
   return computeAffineMatrix(
