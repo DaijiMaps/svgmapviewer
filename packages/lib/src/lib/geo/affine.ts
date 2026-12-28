@@ -1,6 +1,6 @@
 // --- Math helpers for estimate ---
 
-import { zip2 } from '../utils'
+import { fail, zip2 } from '../utils'
 import {
   vecCross,
   vecSub,
@@ -53,6 +53,14 @@ function findPartner(
 /** Compute an affine transform matrix using centroid-centered least squares,
  *  falling back to a least-squares similarity transform if points are collinear. */
 export function computeAffineMatrix(ps: Points, qs: Points): DOMMatrixReadOnly {
+  return ps.length === 0 || qs.length === 0
+    ? fail('At least 1 length arrays are required.')
+    : ps.length !== qs.length
+      ? fail('Lengths of two arrays mismatch.')
+      : computeAffineMatrix1(ps, qs)
+}
+
+function computeAffineMatrix1(ps: Points, qs: Points): DOMMatrixReadOnly {
   const op = vecCentroid(ps)
   const oq = vecCentroid(qs)
   const m = computeAffineMoments(ps, qs, op, oq)
@@ -71,13 +79,17 @@ function buildCollinearSimilarityMatrix(
   m: AffineMoments
 ): DOMMatrixReadOnly {
   const denom = m.sXX + m.sYY
-  if (denom <= SINGULAR_DET_EPS) {
-    const d = vecSub(oq, op)
-    return new DOMMatrixReadOnly().translate(d.x, d.y)
-  }
-  const a = (m.sXU + m.sYV) / denom
-  const b = (m.sXV - m.sYU) / denom
-  return anchoredMatrix(a, b, -b, a, op, oq)
+  const d = vecSub(oq, op)
+  return denom <= SINGULAR_DET_EPS
+    ? new DOMMatrixReadOnly().translate(d.x, d.y)
+    : anchoredMatrix(
+        (m.sXU + m.sYV) / denom,
+        (m.sXV - m.sYU) / denom,
+        -(m.sXV - m.sYU) / denom,
+        (m.sXU + m.sYV) / denom,
+        op,
+        oq
+      )
 }
 
 function buildAffineMatrix(

@@ -41,14 +41,15 @@ test('two refs', () => {
   expectPointClose(estimateGeoFromSvg(ctx, { x: 2, y: 26 }), { x: 3, y: 4 })
 })
 
-test('two refs with identical source points', () => {
+test('deduplicates refs with identical source points, keeping the latest', () => {
   const refs: Refs = [
     { geo: { x: 5, y: 5 }, svg: { x: 50, y: 60 } },
     { geo: { x: 5, y: 5 }, svg: { x: 80, y: 90 } },
   ]
   const ctx = makeEstimateContext(refs)
 
-  expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 10 }), { x: 70, y: 80 })
+  // Latest ref offset is (+75, +85), so (10, 10) -> (85, 95)
+  expectPointClose(estimateSvgFromGeo(ctx, { x: 10, y: 10 }), { x: 85, y: 95 })
 })
 
 test('three refs', () => {

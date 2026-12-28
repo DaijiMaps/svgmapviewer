@@ -23,13 +23,16 @@ import type {
  * @param refs Array of reference points (3 or more recommended).
  * @param power Distance decay exponent (default 2; higher values give more weight to nearby reference points).
  */
+const DUPLICATE_EPS = 1e-9
+
 export function makeEstimateContext(refs: Refs, power = 2): Ctx {
-  return refs.length === 0
+  const uniqueRefs = deduplicateRefs(refs)
+  return uniqueRefs.length === 0
     ? fail('At least 1 reference point is required.')
-    : makeEstimateContext1(refs, power)
+    : buildContext(uniqueRefs, power)
 }
 
-function makeEstimateContext1(refs: Refs, power: number): Ctx {
+function buildContext(refs: Refs, power: number): Ctx {
   const globalMatrixFrom = {
     geo: refsToMatrix(refs, 'geo', 'svg'),
     svg: refsToMatrix(refs, 'svg', 'geo'),
@@ -40,6 +43,23 @@ function makeEstimateContext1(refs: Refs, power: number): Ctx {
     globalMatrixFrom,
     localMatrices: buildLocalMatrices(refs, globalMatrixFrom),
   }
+}
+
+function deduplicateRefs(refs: Refs): Refs {
+  return refs.reduceRight<Refs>(
+    (acc, ref) =>
+      acc.some((existing) => isDuplicateRef(existing, ref))
+        ? acc
+        : [ref, ...acc],
+    []
+  )
+}
+
+function isDuplicateRef(a: Ref, b: Ref): boolean {
+  return (
+    vecDist(a.geo, b.geo) < DUPLICATE_EPS ||
+    vecDist(a.svg, b.svg) < DUPLICATE_EPS
+  )
 }
 
 /**
