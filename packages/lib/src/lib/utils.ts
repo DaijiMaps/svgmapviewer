@@ -88,3 +88,19 @@ export type AB<T> = { a: T; b: T }
 export function ab<T>(a: T, b: T): AB<T> {
   return { a, b }
 }
+
+/** fail */
+
+export function fail(message: string): never {
+  // eslint-disable-next-line functional/no-throw-statements
+  throw new Error(message)
+}
+
+/** zip */
+export function zip2<A, B>(
+  a: readonly A[],
+  b: readonly B[]
+): readonly (readonly [A, B])[] {
+  const minLength = Math.min(a.length, b.length)
+  return Array.from({ length: minLength }, (_, i) => [a[i], b[i]])
+}

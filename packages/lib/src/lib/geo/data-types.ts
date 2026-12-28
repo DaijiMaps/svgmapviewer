@@ -1,4 +1,5 @@
 import type { VecVec } from '../vec/prefixed'
+import type { Refs } from './estimate-types'
 import {
   emptyGeoJSON,
   type LineStringGeoJSON,
@@ -15,7 +16,6 @@ import {
   type OsmPointFeature,
   type OsmPointGeoJSON,
 } from './osm-types'
-import type { Refs } from './ref-types'
 
 export interface OsmMapData {
   areas: MultiPolygonGeoJSON

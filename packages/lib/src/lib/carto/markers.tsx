@@ -14,7 +14,7 @@ import { usePosition } from '../position'
 //import { useLayoutSvgScaleS } from '../style/style-react'
 import { type V } from '../tuple'
 import { trunc2 } from '../utils'
-import { vecFromV } from '../vec/prefixed'
+import { vecFromV, vecTransform } from '../vec/prefixed'
 import {
   useLayoutStyleRef,
   useSvgScaleStyleRef,
@@ -231,10 +231,10 @@ export function RenderPositionStyle(
     )
   }
 
-  const { x, y } = props.data.mapCoord.matrix.transformPoint({
-    x: position.coords.longitude,
-    y: position.coords.latitude,
-  })
+  const { x, y } = vecTransform(
+    { x: position.coords.longitude, y: position.coords.latitude },
+    props.data.mapCoord.matrix
+  )
 
   return (
     <>{`

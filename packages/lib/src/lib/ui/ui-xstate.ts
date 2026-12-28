@@ -4,6 +4,7 @@ import { assign, createActor, emit, not, raise, setup } from 'xstate'
 import { type SearchData } from '../../types'
 import { searchCbs } from '../event/event-search'
 import { notifyUi, uiCbs } from '../event/event-ui'
+import { vecTransform } from '../vec/prefixed'
 import { fromSvgToContainer } from '../viewer/layout/coord'
 import {
   calcBalloonLayout,
@@ -85,7 +86,7 @@ const uiMachine = setup({
       detail: (_, detail: UiDetailContent) => detail,
       p: (_, { psvg, layout }: UiDetailContent) =>
         // svg -> container
-        fromSvgToContainer(layout).transformPoint(psvg),
+        vecTransform(psvg, fromSvgToContainer(layout)),
     }),
     updateBalloon: assign({
       balloon: ({ context: { detail, p } }) =>

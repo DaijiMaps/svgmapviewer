@@ -1,12 +1,12 @@
 import type { SvgMapViewerConfig } from '../../types'
-import type { VecVec } from '../vec/prefixed'
+import { vecTransform, type VecVec } from '../vec/prefixed'
 import type { MapCoordConv } from './data-types'
 import type { MapCoord } from './data-types'
 import {
   estimateGeoFromSvg,
   estimateSvgFromGeo,
   makeEstimateContext,
-} from './ref'
+} from './estimate'
 
 export function geo2svg({ conv }: Readonly<MapCoord>, pgeo: VecVec): VecVec {
   return conv !== undefined ? conv.geo2svg(pgeo) : pgeo
@@ -31,8 +31,8 @@ export function configGeoCoord(
   const { direct, matrix } = cfg.mapCoord
   if (matrix && !direct) {
     const conv: MapCoordConv = {
-      geo2svg: (p: VecVec) => matrix.transformPoint(p),
-      svg2geo: (p: VecVec) => matrix.inverse().transformPoint(p),
+      geo2svg: (p: VecVec) => vecTransform(p, matrix),
+      svg2geo: (p: VecVec) => vecTransform(p, matrix.inverse()),
     }
     return { ...cfg, mapCoord: { ...cfg.mapCoord, conv } }
   }

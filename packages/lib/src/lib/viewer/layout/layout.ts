@@ -17,6 +17,7 @@ import {
   vecAdd,
   vecScale,
   vecSub,
+  vecTransform,
   vecVec,
   type VecVec as Vec,
 } from '../../vec/prefixed'
@@ -127,7 +128,7 @@ function expandLayout(
   cursor: Vec
 ): Layout {
   const m = fromSvgToContainer(layout).inverse()
-  const o = m.transformPoint(cursor)
+  const o = vecTransform(cursor, m)
 
   const scroll = boxScaleAt(layout.scroll, [sx, sy], cursor.x, cursor.y)
 
@@ -197,8 +198,8 @@ export function recenterLayout(layout: Layout, start: Vec): Layout {
   const d = vecSub(layout.scroll, start)
   const p = vecAdd(o, d)
 
-  const o1 = m.transformPoint(o)
-  const p1 = m.transformPoint(p)
+  const o1 = vecTransform(o, m)
+  const p1 = vecTransform(p, m)
   const dcontent = vecSub(p1, o1)
 
   const dsvg = vecScale(dcontent, -layout.svgScale)
