@@ -29,10 +29,10 @@ export function makeEstimateContext(refs: Refs, power = 2): Ctx {
   const uniqueRefs = deduplicateRefs(refs)
   return uniqueRefs.length === 0
     ? fail('At least 1 reference point is required.')
-    : buildContext(uniqueRefs, power)
+    : makeEstimateContext1(uniqueRefs, power)
 }
 
-function buildContext(refs: Refs, power: number): Ctx {
+function makeEstimateContext1(refs: Refs, power: number): Ctx {
   const globalMatrixFrom = {
     geo: refsToMatrix(refs, 'geo', 'svg'),
     svg: refsToMatrix(refs, 'svg', 'geo'),
@@ -46,13 +46,9 @@ function buildContext(refs: Refs, power: number): Ctx {
 }
 
 function deduplicateRefs(refs: Refs): Refs {
-  return refs.reduceRight<Refs>(
-    (acc, ref) =>
-      acc.some((existing) => isDuplicateRef(existing, ref))
-        ? acc
-        : [ref, ...acc],
-    []
-  )
+  const f = (acc: Refs, ref: Ref) =>
+    acc.some((existing) => isDuplicateRef(existing, ref)) ? acc : [ref, ...acc]
+  return refs.reduceRight<Refs>(f, [])
 }
 
 function isDuplicateRef(a: Ref, b: Ref): boolean {
@@ -134,7 +130,6 @@ function buildLocalMatricesMany(
   globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>
 ): readonly PrecomputedRef[] {
   const matrixFor = makeMatrixFor(refs, globalMatrixFrom)
-
   return refs.map((ref) => ({
     ref,
     localMatrixFrom: {
@@ -144,9 +139,11 @@ function buildLocalMatricesMany(
   }))
 }
 
-const makeMatrixFor =
-  (refs: Refs, globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>) =>
-  (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly => {
+function makeMatrixFor(
+  refs: Refs,
+  globalMatrixFrom: Readonly<Record<Key, DOMMatrixReadOnly>>
+) {
+  return function (p0: Ref, keySrc: Key, keyDst: Key): DOMMatrixReadOnly {
     const compare = makeCompareRefs(p0, keySrc)
     const sorted = refs.toSorted(compare)
     const neighbors = findNonCollinearNeighbors(p0, sorted, keySrc)
@@ -154,9 +151,13 @@ const makeMatrixFor =
       ? globalMatrixFrom[keySrc]
       : refsToMatrix([p0, neighbors[0], neighbors[1]], keySrc, keyDst)
   }
+}
 
-const makeCompareRefs = (p0: Ref, key: Key) => (a: Ref, b: Ref) =>
-  vecDist(a[key], p0[key]) - vecDist(b[key], p0[key])
+function makeCompareRefs(p0: Ref, key: Key) {
+  return function (a: Ref, b: Ref) {
+    return vecDist(a[key], p0[key]) - vecDist(b[key], p0[key])
+  }
+}
 
 function refsToMatrix(refs: Refs, keySrc: Key, keyDst: Key): DOMMatrixReadOnly {
   return computeAffineMatrix(
