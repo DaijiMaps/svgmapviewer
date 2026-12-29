@@ -94,6 +94,24 @@ export interface MapCoord {
   estimate?: GeoEstimate
   meter2svg?: number
   conv?: MapCoordConv
+  debug?: {
+    geoloc?: GeoLoc
+  }
+}
+
+export interface LonLat {
+  readonly lon: number
+  readonly lat: number
+}
+
+export interface GeoLoc {
+  readonly coord: LonLat
+  readonly accuracy: number
+  readonly timestamp: number
+}
+
+export interface GeoLocError {
+  readonly message: string
 }
 
 export const emptyMapCoord: MapCoord = {

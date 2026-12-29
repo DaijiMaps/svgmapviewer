@@ -9,7 +9,10 @@ import {
   type ErrorActorEvent,
 } from 'xstate'
 
+import { getConfig } from '../../config'
 import { actionCbs } from '../event/event-action'
+import type { GeoLoc, GeoLocError } from '../geo/data-types'
+import { geolocationPosition2GeoLoc } from '../geo/position'
 import { getGeolocationPosition, startWatching, stopWatching } from './api'
 
 const TIMEOUT = 5000
@@ -17,20 +20,20 @@ const ACCURACY_TIMEOUT = 30000
 
 export type PositionContext = {
   watchID: null | number
-  position: null | GeolocationPosition
-  error: null | GeolocationPositionError
+  position: null | GeoLoc
+  error: null | GeoLocError
 }
 
 export type PositionEvent =
   | { type: 'GET' }
   | { type: 'WATCH' }
-  | { type: 'WATCH.SUCCESS'; position: GeolocationPosition }
-  | { type: 'WATCH.ERROR'; error: GeolocationPositionError }
+  | { type: 'WATCH.SUCCESS'; geoloc: GeoLoc }
+  | { type: 'WATCH.ERROR'; geolocerror: GeoLocError }
   | { type: 'STOP' }
-  | { type: 'SET'; position: GeolocationPosition }
+  | { type: 'SET'; geoloc: GeoLoc }
 export type PositionEmitted = {
   type: 'POSITION'
-  position: GeolocationPosition
+  geoloc: GeoLoc
 }
 
 const positionMachine = setup({
@@ -46,7 +49,7 @@ const positionMachine = setup({
     stop: fromPromise<void, number>(({ input }) => stopWatching(input)),
   },
   guards: {
-    isAccurate: ({ context }) => (context.position?.coords.accuracy ?? 100) < 5,
+    isAccurate: ({ context }) => (context.position?.accuracy ?? 100) < 5,
   },
   delays: {
     TIMEOUT: TIMEOUT,
@@ -71,7 +74,7 @@ const positionMachine = setup({
         },
         SET: {
           actions: assign({
-            position: ({ event }) => event.position,
+            position: ({ event }) => event.geoloc,
           }),
         },
       },
@@ -99,13 +102,13 @@ const positionMachine = setup({
       on: {
         'WATCH.SUCCESS': {
           actions: assign({
-            position: ({ event }) => event.position,
+            position: ({ event }) => event.geoloc,
           }),
           target: 'CheckingAccuracy',
         },
         'WATCH.ERROR': {
           actions: assign({
-            error: ({ event }) => event.error,
+            error: ({ event }) => event.geolocerror,
           }),
           target: 'Stopping',
         },
@@ -141,15 +144,12 @@ const positionMachine = setup({
         onDone: {
           actions: [
             assign({
-              position: ({
-                event,
-              }: {
-                event: DoneActorEvent<GeolocationPosition>
-              }) => event.output,
+              position: ({ event }: { event: DoneActorEvent<GeoLoc> }) =>
+                event.output,
             }),
             emit(({ event }) => ({
               type: 'POSITION',
-              position: event.output,
+              geoloc: event.output,
             })),
           ],
           target: 'Idle',
@@ -192,11 +192,20 @@ export function positionSend(ev: PositionEvent): void {
 }
 
 function sendSuccess(position: GeolocationPosition) {
-  positionSend({ type: 'WATCH.SUCCESS', position })
+  const cfg = getConfig()
+  const debug = cfg.mapCoord.debug
+  const geoloc =
+    debug && debug.geoloc
+      ? { ...debug.geoloc, timestamp: Date.now() }
+      : geolocationPosition2GeoLoc(position)
+  positionSend({ type: 'WATCH.SUCCESS', geoloc })
 }
 
 function sendError(error: GeolocationPositionError) {
-  positionSend({ type: 'WATCH.ERROR', error })
+  const geolocerror: GeoLocError = {
+    message: error.message,
+  }
+  positionSend({ type: 'WATCH.ERROR', geolocerror })
 }
 
 function makePosition(
@@ -226,10 +235,11 @@ export function setPosition(
   accuracy?: number
 ): void {
   const position = makePosition(latitude, longitude, accuracy)
-  positionSend({ type: 'SET', position })
+  const geoloc = geolocationPosition2GeoLoc(position)
+  positionSend({ type: 'SET', geoloc })
 }
 
-export function usePosition(): null | GeolocationPosition {
+export function usePosition(): null | GeoLoc {
   return useSelector(positionActor, (state) => state.context.position)
 }
 

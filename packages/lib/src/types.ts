@@ -114,11 +114,6 @@ export interface SearchData {
   readonly fidx: number
 }
 
-export interface LonLat {
-  readonly lon: string
-  readonly lat: string
-}
-
 export interface Range {
   readonly start: Vec
   readonly end: Vec
