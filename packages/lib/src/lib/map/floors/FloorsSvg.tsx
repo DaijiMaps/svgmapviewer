@@ -2,7 +2,13 @@ import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-expression-statements */
-import { Fragment, useRef, type PropsWithChildren, type ReactNode } from 'react'
+import {
+  Fragment,
+  useMemo,
+  useRef,
+  type PropsWithChildren,
+  type ReactNode,
+} from 'react'
 
 import { useConfig } from '../../../config'
 import {
@@ -14,6 +20,8 @@ import {
 import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
 import { geo2svg, type MapCoord } from '../../geo'
+import { meter2svg } from '../../geo/coord'
+import { lonLat2Vec } from '../../geo/position'
 import { usePosition } from '../../position'
 import { useLayout2 } from '../../style/style-react'
 import {
@@ -32,6 +40,7 @@ export function RenderFloorsSvg({
   data: { origViewBox, mapCoord },
   suffix,
   fixed,
+  simple,
 }: Readonly<OsmRenderMapProps>): ReactNode {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutStyleRef(ref, `map-floors-svg${suffix ?? ''}`)
@@ -53,6 +62,7 @@ export function RenderFloorsSvg({
               ctx={ctx}
               coord={mapCoord}
               suffix={suffix ?? ''}
+              simple={simple}
             />
           </Fragment>
         ))}
@@ -108,6 +118,7 @@ type RenderFloorProps = Readonly<{
   labelsMap?: FloorsConfig['labelsMap']
   coord: MapCoord
   suffix?: string
+  simple?: boolean
 }>
 
 function RenderFloorSvg({
@@ -117,6 +128,7 @@ function RenderFloorSvg({
   labelsMap,
   coord,
   suffix,
+  simple,
 }: RenderFloorProps): ReactNode {
   const ref = useRef(null)
   useFloorRef(ref, `svg${suffix ?? ''}-${idx}`)
@@ -131,13 +143,17 @@ function RenderFloorSvg({
         origViewBox={origViewBox}
         names={floor.layers ?? [floor.name]}
       />
-      {coord.matrix && coord.meter2svg && (
+      {!(simple ?? false) && coord.conv && (
         <RenderFloorPositionCircle coord={coord} />
       )}
-      <RenderFloorLabelCircles
-        idx={idx}
-        labels={floor.labels ?? getLabels(labelsMap, floor.name.toLowerCase())}
-      />
+      {!(simple ?? false) && (
+        <RenderFloorLabelCircles
+          idx={idx}
+          labels={
+            floor.labels ?? getLabels(labelsMap, floor.name.toLowerCase())
+          }
+        />
+      )}
       <style>{floorSvgStyle}</style>
     </g>
   )
@@ -187,26 +203,27 @@ function RenderFloorImages({ origViewBox, names }: FloorProps): ReactNode {
 function RenderFloorPositionCircle({
   coord,
 }: Readonly<{ coord: MapCoord }>): ReactNode {
-  const { x, y, r } = usePositionSvg(coord)
-  return (
-    <g transform={`translate(${x}, ${y})`}>
-      <circle className="position-circle" r={r} fill="red" />
+  const p = usePositionSvg(coord)
+  return p === null ? (
+    <></>
+  ) : (
+    <g transform={`translate(${p.x}, ${p.y})`}>
+      <circle className="position-circle" r={p.r} fill="red" />
     </g>
   )
 }
 
-function usePositionSvg(coord: Readonly<MapCoord>): {
+function usePositionSvg(coord: Readonly<MapCoord>): null | {
   x: number
   y: number
   r: number
 } {
-  const position = usePosition()
+  const geoloc = usePosition()
   // XXX scale accuracy (m) to svg
-  const p = geo2svg(coord, {
-    x: position?.coords.longitude ?? 0,
-    y: position?.coords.latitude ?? 0,
-  })
-  const r = (position?.coords.accuracy ?? 0) * (coord?.meter2svg ?? 1)
+  if (geoloc === null) return null
+  const pgeo = lonLat2Vec(geoloc.coord)
+  const p = geo2svg(coord, pgeo)
+  const r = geoloc.accuracy * meter2svg(coord, pgeo)
   return { ...p, r }
 }
 
@@ -217,7 +234,8 @@ function RenderFloorLabelCircles({
   labels?: readonly LabelText[]
 }>): ReactNode {
   const cfg = useConfig()
-  return cfg?.floorsConfig?.labelsCircleRadius === undefined ? (
+  const fcfg = useMemo(() => cfg.floorsConfig, [cfg])
+  return fcfg === undefined || fcfg.labelsCircleRadius === undefined ? (
     <></>
   ) : (
     <g className="label-circles">
@@ -227,10 +245,10 @@ function RenderFloorLabelCircles({
           key={idx}
           cx={Number(_text.attrs?.['x']) || 0}
           cy={Number(_text.attrs?.['y']) || 0}
-          r={cfg?.floorsConfig?.labelsCircleRadius}
+          r={fcfg.labelsCircleRadius}
         ></circle>
       ))}
-      <style>{cfg?.floorsConfig?.labelsCircleStyle}</style>
+      <style>{fcfg.labelsCircleStyle}</style>
     </g>
   )
 }

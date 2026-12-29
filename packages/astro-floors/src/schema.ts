@@ -69,6 +69,31 @@ const osmMapDataSchema = z.object({})
 
 const osmMapMapSchema = z.object({})
 
+const refSchema = z.object({
+  svg: vecSchema,
+  geo: vecSchema,
+})
+
+const estimateSchema = z.object({
+  refs: z.array(refSchema),
+  power: z.number().optional(),
+})
+
+const latlonSchema = z.object({
+  lat: z.number(),
+  lon: z.number(),
+})
+
+const geolocSchema = z.object({
+  coord: latlonSchema,
+  accuracy: z.number(),
+  timestamp: z.number(),
+})
+
+export const mapCoordDebugSchema = z.object({
+  geoloc: geolocSchema.optional(),
+})
+
 export const mapCoordSchema = z.object({
   svgp: vecSchema.optional(),
   svgq: vecSchema.optional(),
@@ -76,6 +101,10 @@ export const mapCoordSchema = z.object({
   geoq: vecSchema.optional(),
   geolen: z.number().optional(),
   direct: z.boolean().optional(),
+  estimate: estimateSchema.optional(),
+  // XXX meter2svg
+  // XXX conv
+  debug: mapCoordDebugSchema.optional(),
 })
 
 export const miniMapSchema = z.object({

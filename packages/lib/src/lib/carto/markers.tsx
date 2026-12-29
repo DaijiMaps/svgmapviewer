@@ -218,11 +218,11 @@ export function RenderPositionStyle(
     }
   >
 ): ReactNode {
-  const position = usePosition()
+  const geoloc = usePosition()
   //const s = useLayoutSvgScaleS()
   //const sz = s * props.fontSize * 0.9
 
-  if (position === null || props.data.mapCoord.matrix === undefined) {
+  if (geoloc === null || props.data.mapCoord.matrix === undefined) {
     return (
       <>{`
 #position, #position-circle {
@@ -232,7 +232,7 @@ export function RenderPositionStyle(
   }
 
   const { x, y } = vecTransform(
-    { x: position.coords.longitude, y: position.coords.latitude },
+    { x: geoloc.coord.lon, y: geoloc.coord.lat },
     props.data.mapCoord.matrix
   )
 
@@ -280,14 +280,12 @@ export function RenderMapMarkers2(
 }
 
 function RenderPosition2({ conv }: Readonly<RenderMapMarkersProps>): ReactNode {
-  const position = usePosition()
+  const geoloc = usePosition()
   return (
     <RenderUses3
       name={'position'}
       href={'#position'}
-      vs={
-        !position ? [] : [[position.coords.longitude, position.coords.latitude]]
-      }
+      vs={!geoloc ? [] : [[geoloc.coord.lon, geoloc.coord.lat]]}
       conv={conv}
     />
   )
@@ -296,14 +294,12 @@ function RenderPosition2({ conv }: Readonly<RenderMapMarkersProps>): ReactNode {
 function RenderPositionCircle2({
   conv,
 }: Readonly<RenderMapMarkersProps>): ReactNode {
-  const position = usePosition()
+  const geoloc = usePosition()
   return (
     <RenderUses3
       name={'position-circle'}
       href={'#position-circle'}
-      vs={
-        !position ? [] : [[position.coords.longitude, position.coords.latitude]]
-      }
+      vs={!geoloc ? [] : [[geoloc.coord.lon, geoloc.coord.lat]]}
       conv={conv}
     />
   )

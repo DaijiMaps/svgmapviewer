@@ -78,8 +78,9 @@ export interface GeoEstimate {
 }
 
 export interface MapCoordConv {
-  geo2svg: (p: VecVec) => VecVec
-  svg2geo: (p: VecVec) => VecVec
+  geo2svg: (pgeo: VecVec) => VecVec
+  svg2geo: (psvg: VecVec) => VecVec
+  meter2svg?: (pgeo: VecVec) => number
 }
 
 export interface MapCoord {
@@ -93,6 +94,24 @@ export interface MapCoord {
   estimate?: GeoEstimate
   meter2svg?: number
   conv?: MapCoordConv
+  debug?: {
+    geoloc?: GeoLoc
+  }
+}
+
+export interface LonLat {
+  readonly lon: number
+  readonly lat: number
+}
+
+export interface GeoLoc {
+  readonly coord: LonLat
+  readonly accuracy: number
+  readonly timestamp: number
+}
+
+export interface GeoLocError {
+  readonly message: string
 }
 
 export const emptyMapCoord: MapCoord = {

@@ -60,7 +60,7 @@ function RenderFloorsHtmlContent(
         </Fragment>
       ))}
       <MapSvgMarkersDefs />
-      {props.data.mapCoord.matrix && (
+      {props.data.mapCoord.conv && (
         <RenderMapMarkers2
           {...props}
           conv={(p) => geo2svg(props.data.mapCoord, p)}
