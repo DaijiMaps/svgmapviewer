@@ -78,8 +78,9 @@ export interface GeoEstimate {
 }
 
 export interface MapCoordConv {
-  geo2svg: (p: VecVec) => VecVec
-  svg2geo: (p: VecVec) => VecVec
+  geo2svg: (pgeo: VecVec) => VecVec
+  svg2geo: (psvg: VecVec) => VecVec
+  meter2svg?: (pgeo: VecVec) => number
 }
 
 export interface MapCoord {
