@@ -1,4 +1,4 @@
-import type { Dir } from '../../../types'
+import type { Dir } from '../../../types/dir'
 import type {
   UiEvTouch,
   UiEvTouchList,

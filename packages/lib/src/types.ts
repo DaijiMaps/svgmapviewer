@@ -25,15 +25,7 @@ import type { UiConfig } from './types/ui-config'
 
 //// layout
 
-export type Dir = -1 | 0 | 1
-
 export type Scroll = null | BoxBox
-
-export interface HV {
-  readonly h: Dir // -1 | 0 | 1 = left, none, right
-  readonly v: Dir // -1 | 0 | 1 = top, none, bottom
-  readonly th: number // angle (radian)
-}
 
 export interface Size {
   readonly width: number

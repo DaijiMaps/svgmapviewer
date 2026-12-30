@@ -1,6 +1,7 @@
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-expression-statements */
-import { type HV, type Size } from '../../types'
+import { type Size } from '../../types'
+import type { HV } from '../../types/dir'
 import { boxBox, type BoxBox } from '../box/prefixed'
 import { timing_closing, timing_opening, ZOOM_DURATION_DETAIL } from '../css'
 import { ab, trunc3, type AB } from '../utils'
