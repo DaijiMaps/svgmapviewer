@@ -18,7 +18,6 @@ import {
 } from './lib/geo/data-types'
 import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
-import { type Layout } from './lib/viewer/layout/layout-types'
 import type { FloorsConfig } from './types/floor'
 import type { Info } from './types/info'
 import type { POI } from './types/poi'
@@ -44,17 +43,6 @@ export interface Size {
 export interface Range {
   readonly start: Vec
   readonly end: Vec
-}
-
-export interface ResizeInfo {
-  readonly layout: Readonly<Layout>
-  readonly force: boolean
-}
-
-export interface FloorImage {
-  readonly fidx: number
-  readonly url: string
-  readonly buf?: ArrayBuffer // Blob.create
 }
 
 ////

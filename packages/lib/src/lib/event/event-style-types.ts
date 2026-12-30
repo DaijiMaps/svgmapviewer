@@ -1,4 +1,4 @@
-import type { ResizeInfo } from '../../types'
+import type { ResizeInfo } from '../../types/resize'
 import type { AnimationMatrix, ZoomInfo, ZoomSync } from '../../types/zoom'
 import type { Cb, Cb1 } from '../cb'
 import type { ViewerMode } from '../viewer/viewer-types'
