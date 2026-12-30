@@ -1,4 +1,4 @@
-import type { Scroll } from '../../../types'
+import type { Scroll } from '../../../types/scroll'
 import { type BoxBox } from '../../box/prefixed'
 
 type ScrollGet = {

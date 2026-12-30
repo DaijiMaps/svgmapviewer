@@ -25,8 +25,6 @@ import type { UiConfig } from './types/ui-config'
 
 //// layout
 
-export type Scroll = null | BoxBox
-
 export interface Size {
   readonly width: number
   readonly height: number
