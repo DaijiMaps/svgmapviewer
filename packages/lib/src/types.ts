@@ -17,7 +17,6 @@ import {
   type OsmMapMap,
 } from './lib/geo/data-types'
 import { type OsmSearchEntry } from './lib/geo/search-types'
-import { type Vec } from './lib/vec'
 import type { FloorsConfig } from './types/floor'
 import type { Info } from './types/info'
 import type { POI } from './types/poi'
@@ -28,11 +27,6 @@ import type { UiConfig } from './types/ui-config'
 export interface Size {
   readonly width: number
   readonly height: number
-}
-
-export interface Range {
-  readonly start: Vec
-  readonly end: Vec
 }
 
 ////

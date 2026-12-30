@@ -1,4 +1,4 @@
-import { type Range } from '../../types'
+import { type Range } from '../../types/range'
 import { boxToViewBox2, type BoxBox } from '../box/prefixed'
 import { type DistanceRadius } from '../distance-types'
 import { type VecVec } from '../vec/prefixed'

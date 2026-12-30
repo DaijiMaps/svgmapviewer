@@ -1,4 +1,4 @@
-import { type Range } from '../../types'
+import { type Range } from '../../types/range'
 import type { UiEvScroll } from '../../types/ui-event'
 import type { AnimationMatrix } from '../../types/zoom'
 import { type DistanceRadius } from '../distance-types'
