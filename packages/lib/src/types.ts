@@ -22,8 +22,6 @@ import { type Layout, type LayoutCoord } from './lib/viewer/layout/layout-types'
 
 //// layout
 
-export type Z = -1 | 1
-
 export type Dir = -1 | 0 | 1
 
 export type Scroll = null | BoxBox
@@ -77,28 +75,6 @@ export interface SearchData {
 export interface Range {
   readonly start: Vec
   readonly end: Vec
-}
-
-export interface AnimationMatrix {
-  readonly from: Readonly<DOMMatrixReadOnly>
-  readonly to: Readonly<DOMMatrixReadOnly>
-  readonly origin: null | Vec
-}
-
-export interface ZoomInfo {
-  readonly layout: Readonly<LayoutCoord>
-  readonly zoom: number
-  readonly q: null | AnimationMatrix
-}
-
-export interface Zoom {
-  readonly p: null | Vec
-  readonly z: Z
-}
-
-export interface ZoomSync {
-  readonly p: Vec
-  readonly s: number
 }
 
 export interface ResizeInfo {

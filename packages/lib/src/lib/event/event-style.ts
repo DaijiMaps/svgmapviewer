@@ -1,6 +1,7 @@
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
-import type { ResizeInfo, ZoomInfo, ZoomSync } from '../../types'
+import type { ResizeInfo } from '../../types'
+import type { ZoomInfo, ZoomSync } from '../../types/zoom'
 import { notifyCbs, notifyCbs0 } from '../cb'
 import type { ViewerMode } from '../viewer/viewer-types'
 import type { StyleCbs } from './event-style-types'

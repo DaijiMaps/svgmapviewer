@@ -1,13 +1,11 @@
+import { type SearchData, type SearchSvgReq, type SearchRes } from '../../types'
+import type { UiEvAnimationEnd } from '../../types/ui-event'
 import {
-  type SearchData,
-  type SearchSvgReq,
-  type SearchRes,
   type Zoom,
   type ZoomInfo,
   type AnimationMatrix,
   type ZoomSync,
-} from '../../types'
-import type { UiEvAnimationEnd } from '../../types/ui-event'
+} from '../../types/zoom'
 import { type BoxBox } from '../box/prefixed'
 import { type VecVec as Vec } from '../vec/prefixed'
 import { type Animation, type AnimationReq } from './layout/animation-types'

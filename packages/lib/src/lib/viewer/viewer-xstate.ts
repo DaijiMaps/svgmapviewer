@@ -7,10 +7,8 @@ import {
   type ResizeInfo,
   type SearchRes,
   type SvgMapViewerConfig,
-  type Zoom,
-  type ZoomInfo,
-  type ZoomSync,
 } from '../../types'
+import { type Zoom, type ZoomInfo, type ZoomSync } from '../../types/zoom'
 import { boxCenter, type BoxBox } from '../box/prefixed'
 import { actionCbs } from '../event/event-action'
 import { floorCbs, notifyFloor } from '../event/event-floor'

@@ -1,4 +1,4 @@
-import type { AnimationMatrix, Z } from '../../../types'
+import type { AnimationMatrix, Z } from '../../../types/zoom'
 //import { type Readonly } from 'type-fest'
 import { type Box } from '../../box'
 import { type VecVec as Vec } from '../../vec/prefixed'

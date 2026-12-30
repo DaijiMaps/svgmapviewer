@@ -1,4 +1,4 @@
-import type { Zoom, ZoomSync } from '../../types'
+import type { Zoom, ZoomSync } from '../../types/zoom'
 import type { Cb, Cb1 } from '../cb'
 import type { VecVec } from '../vec/prefixed'
 

@@ -1,4 +1,4 @@
-import type { Zoom } from '../../types'
+import type { Zoom } from '../../types/zoom'
 import { notifyCbs, notifyCbs0 } from '../cb'
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
