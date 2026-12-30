@@ -1,5 +1,5 @@
-import { type Size } from '../../types'
 import { type Dir, type HV } from '../../types/dir'
+import { type Size } from '../../types/size'
 import { type Vec } from '../vec'
 import { vecVec } from '../vec/prefixed'
 

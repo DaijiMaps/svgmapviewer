@@ -24,13 +24,6 @@ import type { UiConfig } from './types/ui-config'
 
 //// layout
 
-export interface Size {
-  readonly width: number
-  readonly height: number
-}
-
-////
-
 export interface OsmSearchProps {
   readonly mapData: Readonly<OsmMapData>
   readonly osmSearchEntries: readonly Readonly<OsmSearchEntry>[]
