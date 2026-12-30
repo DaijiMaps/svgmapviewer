@@ -21,6 +21,7 @@ import { type Vec } from './lib/vec'
 import { type Layout } from './lib/viewer/layout/layout-types'
 import type { Info } from './types/info'
 import type { POI } from './types/poi'
+import type { UiConfig } from './types/ui-config'
 
 //// layout
 
@@ -126,24 +127,6 @@ export interface SvgMapViewerConfig
   gameConfig?: GameConfig
   isContainerRendered: () => boolean
   isUiRendered: () => boolean
-}
-
-// UiConfig
-
-export interface UiConfig {
-  showGuides: boolean
-  showRecenter?: boolean
-  showRotate?: boolean
-  fastZoom?: boolean
-  showMiniMap?: boolean
-  miniMap?: MiniMapConfig
-}
-
-export interface MiniMapConfig {
-  areaPath?: string
-  scale?: number
-  zoomEps?: number
-  frameStrokeWidth?: number
 }
 
 // OsmDataConfig

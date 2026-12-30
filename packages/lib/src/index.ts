@@ -21,9 +21,9 @@ export {
   type RenderInfoProps,
   type SvgMapViewerConfig,
   type SvgMapViewerConfigUser,
-  type UiConfig,
 } from './types'
 export { type Info } from './types/info'
 export { type POI } from './types/poi'
 export { type SearchSvgReq, type SearchRes } from './types/search'
+export { type UiConfig } from './types/ui-config'
 export { openGame, openInfo, openSettings } from './mode'
