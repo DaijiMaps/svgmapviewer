@@ -2,13 +2,7 @@ import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-expression-statements */
-import {
-  Fragment,
-  useMemo,
-  useRef,
-  type PropsWithChildren,
-  type ReactNode,
-} from 'react'
+import { Fragment, useRef, type PropsWithChildren, type ReactNode } from 'react'
 
 import { useConfig } from '../../../config'
 import {
@@ -233,8 +227,7 @@ function RenderFloorLabelCircles({
   idx: number
   labels?: readonly LabelText[]
 }>): ReactNode {
-  const cfg = useConfig()
-  const fcfg = useMemo(() => cfg.floorsConfig, [cfg])
+  const fcfg = useConfig((cfg) => cfg.floorsConfig)
   return fcfg === undefined || fcfg.labelsCircleRadius === undefined ? (
     <></>
   ) : (

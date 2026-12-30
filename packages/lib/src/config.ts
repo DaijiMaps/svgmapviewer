@@ -71,7 +71,11 @@ export const configAtom: Atom<SvgMapViewerConfig> =
 
 export const getConfig = (): SvgMapViewerConfig => configAtom.get()
 
-export const useConfig = (): SvgMapViewerConfig => useAtom(configAtom)
+export function useConfig<S = SvgMapViewerConfig>(
+  selector?: (cfg: Readonly<SvgMapViewerConfig>) => S
+): S {
+  return useAtom(configAtom, selector)
+}
 
 export const setConfig = (user: Readonly<SvgMapViewerConfigUser>): void =>
   configAtom.set((config) => ({ ...config, ...user }))
