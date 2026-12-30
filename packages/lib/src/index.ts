@@ -16,7 +16,6 @@ export {
   type OsmRenderConfig,
   type OsmRenderMap,
   type OsmSearchConfig,
-  type POI,
   type RenderAssets,
   type RenderInfo,
   type RenderInfoProps,
@@ -25,5 +24,6 @@ export {
   type UiConfig,
 } from './types'
 export { type Info } from './types/info'
+export { type POI } from './types/poi'
 export { type SearchSvgReq, type SearchRes } from './types/search'
 export { openGame, openInfo, openSettings } from './mode'

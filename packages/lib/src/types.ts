@@ -20,6 +20,7 @@ import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
 import { type Layout } from './lib/viewer/layout/layout-types'
 import type { Info } from './types/info'
+import type { POI } from './types/poi'
 
 //// layout
 
@@ -36,15 +37,6 @@ export interface HV {
 export interface Size {
   readonly width: number
   readonly height: number
-}
-
-export interface POI {
-  readonly id: null | number
-  readonly name: string | readonly string[]
-  readonly coord: Vec
-  readonly size: number
-  readonly area?: number
-  readonly fidx?: number
 }
 
 export interface Range {
