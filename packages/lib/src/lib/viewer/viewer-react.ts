@@ -1,9 +1,9 @@
+import type { SvgMapViewerConfig } from '../../types'
 import type {
-  SvgMapViewerConfig,
   UiEvAnimationEnd,
   UiEvMouse,
   UiEvScroll,
-} from '../../types'
+} from '../../types/ui-event'
 import { notifyScroll } from '../event/event-scroll'
 import { touchLockAtom } from './touch/touch-xstate'
 import { viewerModeAtom } from './viewer-mode'

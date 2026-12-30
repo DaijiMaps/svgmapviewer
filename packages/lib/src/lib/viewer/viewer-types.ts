@@ -6,8 +6,8 @@ import {
   type ZoomInfo,
   type AnimationMatrix,
   type ZoomSync,
-  type UiEvAnimationEnd,
 } from '../../types'
+import type { UiEvAnimationEnd } from '../../types/ui-event'
 import { type BoxBox } from '../box/prefixed'
 import { type VecVec as Vec } from '../vec/prefixed'
 import { type Animation, type AnimationReq } from './layout/animation-types'

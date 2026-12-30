@@ -2,12 +2,8 @@ import { useSelector } from '@xstate/react'
 import { assign, createActor, raise, setup } from 'xstate'
 
 import { getConfig } from '../../config'
-import {
-  type ResizeInfo,
-  type UiEvScroll,
-  type ZoomInfo,
-  type ZoomSync,
-} from '../../types'
+import { type ResizeInfo, type ZoomInfo, type ZoomSync } from '../../types'
+import type { UiEvScroll } from '../../types/ui-event'
 import { findRadius } from '../distance'
 import { scrollCbs } from '../event/event-scroll'
 import { styleCbs } from '../event/event-style'

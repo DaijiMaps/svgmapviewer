@@ -1,4 +1,3 @@
-/* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-mixed-types */
 import type { ReactNode } from 'react'
 
@@ -20,45 +19,6 @@ import {
 import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
 import { type Layout, type LayoutCoord } from './lib/viewer/layout/layout-types'
-
-//// UI event
-
-interface UiEvBase<E = EventTarget | null> {
-  readonly currentTarget: E
-  readonly timeStamp: number
-  readonly stopPropagation: () => void
-  readonly preventDefault: () => void
-}
-
-export type UiEvWheel = UiEvBase
-export type UiEvAnimationEnd = UiEvBase
-
-export interface UiEvScroll {
-  readonly timeStamp: number
-  readonly scrollLeft: number
-  readonly scrollTop: number
-  readonly scrollWidth: number
-  readonly scrollHeight: number
-  readonly clientWidth: number
-  readonly clientHeight: number
-}
-
-export type UiEvTouchPoint = Vec & {
-  readonly id: number
-}
-export type UiEvTouchList = readonly UiEvTouchPoint[]
-export interface UiEvTouch extends UiEvBase {
-  readonly touches: UiEvTouchList
-  readonly changedTouches: UiEvTouchList
-  readonly size: number
-  readonly cursor: null | Vec
-  readonly dist: null | number
-}
-
-export interface UiEvMouse extends UiEvBase {
-  readonly pageX: number
-  readonly pageY: number
-}
 
 //// layout
 

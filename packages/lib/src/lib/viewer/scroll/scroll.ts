@@ -5,7 +5,7 @@
 /* eslint-disable functional/no-conditional-statements */
 import { createAtom, type Atom } from '@xstate/store'
 
-import { type UiEvScroll } from '../../../types'
+import { type UiEvScroll } from '../../../types/ui-event'
 import { type BoxBox } from '../../box/prefixed'
 import { scrollToOffset } from '../layout/coord'
 

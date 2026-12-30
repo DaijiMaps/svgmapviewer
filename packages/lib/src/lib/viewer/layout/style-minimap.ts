@@ -8,9 +8,9 @@ import { type RefObject } from 'react'
 import type {
   AnimationMatrix,
   SvgMapViewerConfig,
-  UiEvScroll,
   ZoomSync,
 } from '../../../types'
+import type { UiEvScroll } from '../../../types/ui-event'
 import { globalCbs } from '../../event/event-global'
 import { useStyleRef } from '../../style/ref'
 import { tag, tag2 } from '../../style/tag'
