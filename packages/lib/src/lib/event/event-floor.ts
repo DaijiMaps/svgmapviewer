@@ -1,4 +1,4 @@
-import type { FloorsConfig } from '../../types'
+import type { FloorsConfig } from '../../types/floor'
 import { notifyCbs, notifyCbs0 } from '../cb'
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */

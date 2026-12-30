@@ -19,6 +19,7 @@ import {
 import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
 import { type Layout } from './lib/viewer/layout/layout-types'
+import type { FloorsConfig } from './types/floor'
 import type { Info } from './types/info'
 import type { POI } from './types/poi'
 import type { UiConfig } from './types/ui-config'
@@ -158,45 +159,6 @@ export interface OsmSearchConfig {
   readonly getSearchInfo: OsmGetSearchInfo
   readonly getInfoByName?: (name: string) => Info | null
   readonly RenderInfo: RenderInfo
-}
-
-// Floor
-// FloorsConfig
-// LabelText
-// LabelTspan
-
-export type LabelsTexts = readonly LabelText[]
-export type LabelsTspans = readonly LabelTspan[]
-export type LabelsMap = Map<string, LabelsTexts>
-export type LabelsRecord = Record<string, LabelsTexts>
-export type LabelsArrayEntry = readonly [string, LabelsTexts]
-export type LabelsArray = readonly LabelsArrayEntry[]
-
-export interface Floor {
-  readonly name: string
-  readonly href?: string | URL
-  readonly labels?: LabelsTexts
-  readonly layers?: readonly string[]
-}
-
-export interface FloorsConfig {
-  readonly initialFidx: number
-  readonly floors: readonly Floor[]
-  readonly layers?: readonly Pick<Floor, 'name' | 'href'>[]
-  readonly labelsMap?: LabelsArray | LabelsRecord | LabelsMap
-  readonly labelsCircleRadius?: number
-  readonly labelsCircleStyle?: string
-  readonly labelsStyle?: string
-}
-
-export interface LabelText {
-  readonly attrs: Record<string, undefined | null | number | string>
-  readonly children: LabelsTspans
-}
-
-export interface LabelTspan {
-  readonly attrs: Record<string, undefined | null | number | string>
-  readonly text: null | string
 }
 
 // SvgMapViewerConfigUser

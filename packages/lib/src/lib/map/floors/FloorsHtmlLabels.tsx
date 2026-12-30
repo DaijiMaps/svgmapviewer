@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
 import { getConfig } from '../../../config'
-import { type LabelText } from '../../../types'
+import { type LabelText } from '../../../types/floor'
 import { useShadowRoot } from '../../dom'
 import type { FloorLabelsProps } from './types'
 

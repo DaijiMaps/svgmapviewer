@@ -5,12 +5,12 @@ import { useAtom } from '@xstate/store-react'
 import { Fragment, useRef, type PropsWithChildren, type ReactNode } from 'react'
 
 import { useConfig } from '../../../config'
+import { type OsmRenderMapProps } from '../../../types'
 import {
   type Floor,
   type FloorsConfig,
   type LabelText,
-  type OsmRenderMapProps,
-} from '../../../types'
+} from '../../../types/floor'
 import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
 import { geo2svg, type MapCoord } from '../../geo'

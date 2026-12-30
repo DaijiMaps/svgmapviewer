@@ -5,10 +5,6 @@ export { useFloors } from './lib/viewer/floors/floors-react'
 export { type Layout } from './lib/viewer/layout/layout'
 export { svgmapviewer } from './main'
 export {
-  type Floor,
-  type FloorsConfig,
-  type LabelText,
-  type LabelTspan,
   type OsmDataConfig,
   type OsmGetMapNames,
   type OsmGetSearchEntries,
@@ -22,6 +18,12 @@ export {
   type SvgMapViewerConfig,
   type SvgMapViewerConfigUser,
 } from './types'
+export {
+  type Floor,
+  type FloorsConfig,
+  type LabelText,
+  type LabelTspan,
+} from './types/floor'
 export { type Info } from './types/info'
 export { type POI } from './types/poi'
 export { type SearchSvgReq, type SearchRes } from './types/search'
