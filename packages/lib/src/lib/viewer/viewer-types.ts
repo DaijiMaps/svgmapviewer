@@ -1,4 +1,8 @@
-import { type SearchData, type SearchSvgReq, type SearchRes } from '../../types'
+import {
+  type SearchData,
+  type SearchSvgReq,
+  type SearchRes,
+} from '../../types/search'
 import type { UiEvAnimationEnd } from '../../types/ui-event'
 import {
   type Zoom,

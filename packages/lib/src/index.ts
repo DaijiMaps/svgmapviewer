@@ -7,7 +7,6 @@ export { svgmapviewer } from './main'
 export {
   type Floor,
   type FloorsConfig,
-  type Info,
   type LabelText,
   type LabelTspan,
   type OsmDataConfig,
@@ -21,10 +20,10 @@ export {
   type RenderAssets,
   type RenderInfo,
   type RenderInfoProps,
-  type SearchSvgReq,
-  type SearchRes,
   type SvgMapViewerConfig,
   type SvgMapViewerConfigUser,
   type UiConfig,
 } from './types'
+export { type Info } from './types/info'
+export { type SearchSvgReq, type SearchRes } from './types/search'
 export { openGame, openInfo, openSettings } from './mode'

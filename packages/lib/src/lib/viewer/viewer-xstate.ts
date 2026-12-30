@@ -3,11 +3,8 @@ import { createAtom, type Atom } from '@xstate/store'
 import { and, assign, createActor, emit, setup } from 'xstate'
 
 import { getConfig } from '../../config'
-import {
-  type ResizeInfo,
-  type SearchRes,
-  type SvgMapViewerConfig,
-} from '../../types'
+import { type ResizeInfo, type SvgMapViewerConfig } from '../../types'
+import type { SearchRes } from '../../types/search'
 import { type Zoom, type ZoomInfo, type ZoomSync } from '../../types/zoom'
 import { boxCenter, type BoxBox } from '../box/prefixed'
 import { actionCbs } from '../event/event-action'

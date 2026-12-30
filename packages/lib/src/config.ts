@@ -6,11 +6,8 @@ import { useAtom } from '@xstate/store-react'
 import { createElement, type ReactNode } from 'react'
 
 import { emptyMapData } from './lib/geo/data-types'
-import {
-  type Info,
-  type SvgMapViewerConfig,
-  type SvgMapViewerConfigUser,
-} from './types'
+import { type SvgMapViewerConfig, type SvgMapViewerConfigUser } from './types'
+import type { Info } from './types/info'
 
 function RenderInfoDefault(
   props: Readonly<{ info: Readonly<Info> }>

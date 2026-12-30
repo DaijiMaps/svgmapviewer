@@ -18,7 +18,8 @@ import {
 } from './lib/geo/data-types'
 import { type OsmSearchEntry } from './lib/geo/search-types'
 import { type Vec } from './lib/vec'
-import { type Layout, type LayoutCoord } from './lib/viewer/layout/layout-types'
+import { type Layout } from './lib/viewer/layout/layout-types'
+import type { Info } from './types/info'
 
 //// layout
 
@@ -44,32 +45,6 @@ export interface POI {
   readonly size: number
   readonly area?: number
   readonly fidx?: number
-}
-
-export interface Info {
-  readonly title: string
-}
-
-export interface SearchSvgReq {
-  readonly psvg: Vec
-}
-
-export interface SearchGeoReq {
-  readonly pgeo: Vec
-  readonly fidx: number
-}
-
-export interface SearchRes {
-  readonly psvg: Vec
-  readonly fidx: number
-  readonly info: Readonly<Info>
-}
-
-export interface SearchData {
-  readonly psvg: Vec
-  readonly info: Readonly<Info>
-  readonly layout: Readonly<LayoutCoord>
-  readonly fidx: number
 }
 
 export interface Range {

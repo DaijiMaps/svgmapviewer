@@ -1,4 +1,4 @@
-import { type Info } from '../../types'
+import { type Info } from '../../types/info'
 import { type OsmProperties } from './osm-types'
 
 export type POIFilter = (p: OsmProperties) => boolean

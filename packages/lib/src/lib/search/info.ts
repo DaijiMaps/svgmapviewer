@@ -2,7 +2,8 @@
 import { createAtom } from '@xstate/store'
 
 import { getConfig } from '../../config'
-import { type Info, type SvgMapViewerConfig } from '../../types'
+import { type SvgMapViewerConfig } from '../../types'
+import type { Info } from '../../types/info'
 import {
   //namesToNameMap,
   namesToRNameMap,

@@ -1,4 +1,4 @@
-import type { SearchSvgReq } from '../../types'
+import type { SearchSvgReq } from '../../types/search'
 import type { Zoom, ZoomSync } from '../../types/zoom'
 import { boxCenter } from '../box/prefixed'
 import { vecTransform, vecVec } from '../vec/prefixed'

@@ -1,4 +1,4 @@
-import type { Info } from '../../types'
+import type { Info } from '../../types/info'
 import type { SearchAddress } from '../address'
 import { type OsmMapMap } from './data-types'
 import { type OsmFeature, type OsmProperties } from './osm-types'
