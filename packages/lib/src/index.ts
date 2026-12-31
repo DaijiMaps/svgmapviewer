@@ -11,6 +11,7 @@ export { useLayout, useLayout2 } from './lib/style/style-react'
 export { useFloors } from './lib/viewer/floors/floors-react'
 export { type Layout } from './lib/viewer/layout/layout'
 export { svgmapviewer } from './main'
+export { type SvgMapViewerConfig, type SvgMapViewerConfigUser } from './types'
 export {
   type OsmDataConfig,
   type OsmGetMapNames,
@@ -22,9 +23,7 @@ export {
   type RenderAssets,
   type RenderInfo,
   type RenderInfoProps,
-  type SvgMapViewerConfig,
-  type SvgMapViewerConfigUser,
-} from './types'
+} from './types/osm-map'
 export {
   type Floor,
   type FloorsConfig,

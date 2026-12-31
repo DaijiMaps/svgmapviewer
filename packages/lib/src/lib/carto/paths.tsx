@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 
-import { type OsmDataConfig, type OsmRenderMapProps } from '../../types'
+import { type OsmDataConfig, type OsmRenderMapProps } from '../../types/osm-map'
 import { geo2svg } from '../geo'
 import type { VecConv } from '../vec/prefixed'
 import { lineOps } from './paths-line'

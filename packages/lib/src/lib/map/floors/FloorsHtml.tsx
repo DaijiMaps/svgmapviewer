@@ -2,8 +2,8 @@
 
 import { Fragment, useRef, type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../../types'
 import { type Floor, type FloorsConfig } from '../../../types/floor'
+import { type OsmRenderMapProps } from '../../../types/osm-map'
 import { RenderMapMarkers2 } from '../../carto/markers'
 import { useShadowRoot } from '../../dom'
 import { geo2svg } from '../../geo'

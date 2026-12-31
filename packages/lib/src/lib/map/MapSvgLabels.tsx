@@ -2,7 +2,7 @@
 /* eslint-disable functional/functional-parameters */
 import { Fragment, useMemo, useRef, type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import type { POI } from '../../types/poi'
 import { boxToViewBox2 } from '../box/prefixed'
 import { useShadowRoot } from '../dom'

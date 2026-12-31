@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { RenderMapObjects } from './objects'
 import { RenderMapPaths } from './paths'
 

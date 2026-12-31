@@ -1,4 +1,4 @@
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import type { POI } from '../../types/poi'
 import { getOsmId, type OsmMapData, type OsmProperties } from '../geo'
 import { vVec, type V } from '../tuple'

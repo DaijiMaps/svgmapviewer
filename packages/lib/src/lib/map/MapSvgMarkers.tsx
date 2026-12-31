@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { boxToViewBox2 } from '../box/prefixed'
 import { RenderMapMarkers } from '../carto'
 import { RenderMarkerUses } from '../carto/markers'

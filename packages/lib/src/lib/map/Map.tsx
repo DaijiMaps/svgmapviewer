@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { RenderMapCommon } from '../carto'
 import { isShadowRootRendered } from '../dom'
 import { MAP_SVG_PATHS_ROOT_ID } from './map-svg-react'
