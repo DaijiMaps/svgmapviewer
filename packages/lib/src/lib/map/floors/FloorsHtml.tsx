@@ -57,14 +57,12 @@ function RenderFloorsHtmlContent(
         </Fragment>
       ))}
       <MapSvgMarkersDefs />
-      {props.data.mapCoord.conv && (
-        <RenderMapMarkers2
-          {...props}
-          conv={(p) => geo2svg(props.data.mapCoord, p)}
-          mapMarkers={props.render.getMapMarkers()}
-          fontSize={16}
-        />
-      )}
+      <RenderMapMarkers2
+        {...props}
+        conv={(p) => geo2svg(props.data.mapCoord, p)}
+        mapMarkers={props.render.getMapMarkers()}
+        fontSize={16}
+      />
     </div>
   )
 }

@@ -137,9 +137,7 @@ function RenderFloorSvg({
         origViewBox={origViewBox}
         names={floor.layers ?? [floor.name]}
       />
-      {!(simple ?? false) && coord.conv && (
-        <RenderFloorPositionCircle coord={coord} />
-      )}
+      {!(simple ?? false) && <RenderFloorPositionCircle coord={coord} />}
       {!(simple ?? false) && (
         <RenderFloorLabelCircles
           idx={idx}
