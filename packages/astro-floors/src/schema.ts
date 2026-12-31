@@ -11,12 +11,16 @@ export const posSchema = z.object({
 })
 
 const addrSchema = z.string()
+
 export const addrsSchema = z.array(addrSchema)
+
 //const nameEntrySchema = z.tuple([z.string(), addrsSchema])
+
 const floorPosSchema = z.object({
   coord: posSchema,
   fidx: z.number(),
 })
+
 //const addressSchema = z.tuple([z.string(), floorPosSchema])
 
 export const boxSchema = z.object({
@@ -48,16 +52,21 @@ const searchAddressSchema = z.object({
   address: z.string(),
   floorPos: floorPosSchema,
 })
+
 const searchNameSchema = z.object({
   name: z.string(),
   addresses: z.array(z.string()),
 })
+
 const searchInfoSchema = z.object({
   name: z.string(),
   info: baseInfoSchema,
 })
+
 export const searchAddressesSchema = z.array(searchAddressSchema)
+
 export const searchNamesSchema = z.array(searchNameSchema)
+
 export const searchInfosSchema = z.array(searchInfoSchema)
 
 // osmMapDataSchema

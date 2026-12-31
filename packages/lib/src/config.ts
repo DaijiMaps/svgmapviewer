@@ -6,7 +6,12 @@ import { useAtom } from '@xstate/store-react'
 import { createElement, type ReactNode } from 'react'
 
 import { emptyMapData } from './lib/geo/data-types'
-import { type SvgMapViewerConfig, type SvgMapViewerConfigUser } from './types'
+import {
+  type SvgMapViewerConfig,
+  type SvgMapViewerConfigOps,
+  type SvgMapViewerConfigOpsUser,
+  type SvgMapViewerConfigUser,
+} from './types'
 import type { Info } from './types/info'
 
 function RenderInfoDefault(
@@ -30,8 +35,6 @@ const configDefault: SvgMapViewerConfig = {
     'svgmapviewer - An (opinionated) interactive offline SVG map viewer',
   copyright: '@ Daiji Maps',
   zoomFactor: 3,
-  isContainerRendered: () => true,
-  isUiRendered: () => true,
 
   // OsmDataConfig
   mapData: emptyMapData,
@@ -48,7 +51,7 @@ const configDefault: SvgMapViewerConfig = {
 
   // OsmRenderConfig
   renderMap: renderMapDefault,
-  isMapRendered: () => true,
+  //isMapRendered: () => true,
   getMapNames: () => [],
   getMapPaths: () => [],
   getMapObjects: () => [],
@@ -63,16 +66,43 @@ const configDefault: SvgMapViewerConfig = {
   RenderInfo: RenderInfoDefault,
 }
 
-export const configAtom: Atom<SvgMapViewerConfig> =
-  createAtom<SvgMapViewerConfig>(configDefault)
+export const configOpsDefault: SvgMapViewerConfigOps = {
+  isContainerRendered: () => true,
+  isUiRendered: () => true,
+  isMapRendered: () => true,
+}
+
+const configAtom: Atom<SvgMapViewerConfig> = createAtom(configDefault)
+const configOpsAtom: Atom<SvgMapViewerConfigOps> = createAtom(configOpsDefault)
 
 export const getConfig = (): SvgMapViewerConfig => configAtom.get()
+export const getConfigOps = (): SvgMapViewerConfigOps => configOpsAtom.get()
 
 export function useConfig<S = SvgMapViewerConfig>(
   selector?: (cfg: Readonly<SvgMapViewerConfig>) => S
 ): S {
   return useAtom(configAtom, selector)
 }
+export function useConfigOps<S = SvgMapViewerConfigOps>(
+  selector?: (cfg: Readonly<SvgMapViewerConfigOps>) => S
+): S {
+  return useAtom(configOpsAtom, selector)
+}
 
-export const setConfig = (user: Readonly<SvgMapViewerConfigUser>): void =>
-  configAtom.set((config) => ({ ...config, ...user }))
+type SetConfigCb = (prev: Readonly<SvgMapViewerConfig>) => SvgMapViewerConfig
+type SetConfigOpsCb = (
+  prev: Readonly<SvgMapViewerConfigOps>
+) => SvgMapViewerConfigOps
+
+export const setConfig = (
+  args: Readonly<SvgMapViewerConfigUser> | SetConfigCb
+): void =>
+  configAtom.set(
+    typeof args === 'function' ? args : (prev) => ({ ...prev, ...args })
+  )
+export const setConfigOps = (
+  args: Readonly<SvgMapViewerConfigOpsUser> | SetConfigOpsCb
+): void =>
+  configOpsAtom.set(
+    typeof args === 'function' ? args : (prev) => ({ ...prev, ...args })
+  )

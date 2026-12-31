@@ -91,8 +91,12 @@ export interface SvgMapViewerConfig
   floorsConfig?: FloorsConfig
   uiConfig?: UiConfig
   gameConfig?: GameConfig
-  isContainerRendered: () => boolean
-  isUiRendered: () => boolean
+}
+
+export interface SvgMapViewerConfigOps {
+  readonly isContainerRendered: () => boolean
+  readonly isUiRendered: () => boolean
+  readonly isMapRendered: () => boolean
 }
 
 // OsmDataConfig
@@ -108,7 +112,7 @@ export interface OsmDataConfig {
 
 export interface OsmRenderConfig {
   readonly renderMap: OsmRenderMap
-  readonly isMapRendered: () => boolean
+  //readonly isMapRendered: () => boolean
   readonly getMapNames: OsmGetMapNames
   readonly getMapPaths: () => readonly Readonly<OsmMapPathOps>[]
   readonly getMapObjects: () => readonly Readonly<OsmMapObjects>[]
@@ -129,5 +133,6 @@ export interface OsmSearchConfig {
 // SvgMapViewerConfigUser
 
 export type SvgMapViewerConfigUser = Partial<SvgMapViewerConfig>
+export type SvgMapViewerConfigOpsUser = Partial<SvgMapViewerConfigOps>
 
 export type CfgCb = (cfg: Readonly<SvgMapViewerConfig>) => SvgMapViewerConfig

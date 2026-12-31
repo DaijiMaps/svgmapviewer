@@ -1,3 +1,4 @@
+import { setConfigOps } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
 import type {
   UiEvAnimationEnd,
@@ -43,5 +44,6 @@ function isContainerRendered(): boolean {
 export function configIsContainerRendered(
   cfg: Readonly<SvgMapViewerConfig>
 ): SvgMapViewerConfig {
-  return { ...cfg, isContainerRendered }
+  setConfigOps({ isContainerRendered })
+  return cfg
 }

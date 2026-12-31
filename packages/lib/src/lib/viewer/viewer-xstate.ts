@@ -2,7 +2,7 @@ import { useSelector } from '@xstate/react'
 import { createAtom, type Atom } from '@xstate/store'
 import { and, assign, createActor, emit, setup } from 'xstate'
 
-import { getConfig } from '../../config'
+import { getConfigOps } from '../../config'
 import { type SvgMapViewerConfig } from '../../types'
 import type { ResizeInfo } from '../../types/resize'
 import type { SearchRes } from '../../types/search'
@@ -69,9 +69,9 @@ const viewerMachine = setup({
   guards: {
     isHoming: ({ context: { animationReq } }) =>
       animationReq !== null && animationReq.type === 'home',
-    isContainerRendered: () => document.querySelector('.container') !== null,
-    isMapRendered: () => getConfig().isMapRendered(),
-    isUiRendered: () => getConfig().isUiRendered(),
+    isContainerRendered: () => getConfigOps().isContainerRendered(),
+    isMapRendered: () => getConfigOps().isMapRendered(),
+    isUiRendered: () => getConfigOps().isUiRendered(),
     isFastZoom: () => fastZoomAtom.get(),
   },
   actions: {

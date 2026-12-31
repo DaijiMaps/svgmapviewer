@@ -4,10 +4,7 @@ import {
   osmGetSearchEntries as getSearchEntries,
   osmGetSearchInfo as getSearchInfo,
 } from 'svgmapviewer/geo'
-import {
-  isMapOsmDefaultRendered as isMapRendered,
-  RenderMapOsmDefault as renderMap,
-} from 'svgmapviewer/map'
+import { RenderMapOsmDefault as renderMap } from 'svgmapviewer/map'
 
 import { RenderInfo } from './info'
 import { getMapMarkers } from './map/markers'
@@ -25,7 +22,6 @@ export const renderConfig: OsmRenderConfig = {
   getMapMarkers,
   mapSvgStyle,
   renderMap,
-  isMapRendered,
 }
 
 export const searchConfig: OsmSearchConfig = {
