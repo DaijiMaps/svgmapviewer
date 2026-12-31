@@ -1,4 +1,3 @@
-/* eslint-disable functional/no-mixed-types */
 import type { ReactNode } from 'react'
 
 import type { SearchAddress, SearchInfo, SearchName } from './lib/address/types'
@@ -110,7 +109,7 @@ export interface OsmDataConfig {
   readonly mapCoord: MapCoord
 }
 
-export interface OsmRenderConfig {
+export interface OsmRenderOps {
   readonly renderMap: OsmRenderMap
   //readonly isMapRendered: () => boolean
   readonly getMapNames: OsmGetMapNames
@@ -118,16 +117,22 @@ export interface OsmRenderConfig {
   readonly getMapObjects: () => readonly Readonly<OsmMapObjects>[]
   readonly getMapSymbols: () => readonly Readonly<OsmMapSymbols>[]
   readonly getMapMarkers: () => readonly Readonly<OsmMapMarkers>[]
+}
+
+export interface OsmRenderConfig extends OsmRenderOps {
   readonly mapSvgStyle: string
   readonly cartoConfig?: OsmCartoConfig
 }
 
-export interface OsmSearchConfig {
-  readonly osmSearchEntries: readonly Readonly<OsmSearchEntry>[] // XXX
+export interface OsmSearchOps {
   readonly getSearchEntries: OsmGetSearchEntries
   readonly getSearchInfo: OsmGetSearchInfo
   readonly getInfoByName?: (name: string) => Info | null
   readonly RenderInfo: RenderInfo
+}
+
+export interface OsmSearchConfig extends OsmSearchOps {
+  readonly osmSearchEntries: readonly Readonly<OsmSearchEntry>[] // XXX
 }
 
 // SvgMapViewerConfigUser

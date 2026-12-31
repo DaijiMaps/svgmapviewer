@@ -1,4 +1,3 @@
-/* eslint-disable functional/no-mixed-types */
 import {
   type LineFeature,
   type MultiPolygonGeoJSON,
@@ -19,6 +18,7 @@ export type MapPathOps = MapLinePathOps | MapMultiPolygonPathOps
 
 export type OsmMapPathOps = MapPathOps | readonly MapPathOps[]
 
+// eslint-disable-next-line functional/no-mixed-types
 export interface MapLinePathOps {
   readonly type: 'line'
   readonly name: string
@@ -28,6 +28,7 @@ export interface MapLinePathOps {
   readonly data?: () => readonly Line[]
 }
 
+// eslint-disable-next-line functional/no-mixed-types
 export interface MapMultiPolygonPathOps {
   readonly type: 'multipolygon'
   readonly name: string
@@ -39,6 +40,7 @@ export interface MapMultiPolygonPathOps {
 
 //// markers
 
+// eslint-disable-next-line functional/no-mixed-types
 export interface RenderMapMarkersProps {
   readonly conv: (p: VecVec) => VecVec
   readonly mapMarkers: readonly OsmMapMarkers[]
@@ -69,6 +71,7 @@ export interface OsmMapObjects extends WithFilters {
 
 //// symbols
 
+// eslint-disable-next-line functional/no-mixed-types
 export interface RenderMapSymbolsProps {
   readonly conv: (p: VecVec) => VecVec
   readonly mapSymbols: readonly OsmMapSymbols[]

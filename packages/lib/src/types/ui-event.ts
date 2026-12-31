@@ -1,7 +1,7 @@
 /* eslint-disable functional/no-return-void */
-/* eslint-disable functional/no-mixed-types */
 import type { VecVec } from '../lib/vec/prefixed'
 
+// eslint-disable-next-line functional/no-mixed-types
 interface UiEvBase<E = EventTarget | null> {
   readonly currentTarget: E
   readonly timeStamp: number
