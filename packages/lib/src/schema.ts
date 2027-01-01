@@ -337,4 +337,9 @@ export const svgMapViewerConfigUserSchema: SvgMapViewerConfigUserSchema =
 
 ////
 
-export { addrsSchema, namesSchema } from './lib/address/types-schema'
+export {
+  addressSchema,
+  addrsSchema,
+  namesSchema,
+  posSchema,
+} from './lib/address/types-schema'

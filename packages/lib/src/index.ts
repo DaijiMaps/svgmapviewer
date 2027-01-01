@@ -35,3 +35,12 @@ export { type POI } from './types/poi'
 export { type SearchSvgReq, type SearchRes } from './types/search'
 export { type UiConfig } from './types/ui-config'
 export { openGame, openInfo, openSettings } from './mode'
+export {
+  addressSchema,
+  addrsSchema,
+  floorsConfigSchema,
+  labelsSchema,
+  mapCoordSchema,
+  posSchema,
+  svgMapViewerConfigUserSchema,
+} from './schema'

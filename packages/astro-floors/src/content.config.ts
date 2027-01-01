@@ -3,7 +3,6 @@ import fs from 'node:fs'
 import type { Loader } from 'astro/loaders'
 import { file, glob } from 'astro/loaders'
 import { defineCollection } from 'astro:content'
-
 import {
   addressSchema,
   addrsSchema,
@@ -12,7 +11,7 @@ import {
   mapCoordSchema,
   posSchema,
   svgMapViewerConfigUserSchema,
-} from './schema'
+} from 'svgmapviewer/schema'
 
 // addressesCollection
 

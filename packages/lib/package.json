@@ -30,7 +30,8 @@
     "./matrix": "./dist/lib/matrix/prefixed/index.js",
     "./search": "./dist/lib/search/index.js",
     "./tuple": "./dist/lib/tuple/index.js",
-    "./vec": "./dist/lib/vec/prefixed/index.js"
+    "./vec": "./dist/lib/vec/prefixed/index.js",
+    "./schema": "./dist/schema/index.js"
   },
   "scripts": {
     "build": "tsc -b && rslib build && rsbuild --config rsbuild-scripts.config.ts build && node dist/regen_schema.js && oxfmt dist/*.json",
