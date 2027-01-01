@@ -1,9 +1,10 @@
 import { assign, createActor, emit, setup } from 'xstate'
 
 import type { ZoomSync } from '../../../types/zoom'
-import { notifyTouch, touchCbs } from '../../event/event-touch'
 import type { Wheel } from '../../event/event-touch-types'
 import type { VecVec } from '../../vec/prefixed'
+
+import { notifyTouch, touchCbs } from '../../event/event-touch'
 import { fastZoomAtom } from '../viewer-mode'
 import { scaleByDy } from './wheel'
 

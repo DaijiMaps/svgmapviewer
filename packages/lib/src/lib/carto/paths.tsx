@@ -1,8 +1,9 @@
 import { Fragment, type ReactNode } from 'react'
 
+import type { VecConv } from '../vec/prefixed'
+
 import { type OsmDataConfig, type OsmRenderMapProps } from '../../types/osm-map'
 import { geo2svg } from '../geo'
-import type { VecConv } from '../vec/prefixed'
 import { lineOps } from './paths-line'
 import { multiPolygonOps } from './paths-multipolygon'
 import { type MapPathOps, type OsmMapPathOps } from './types'

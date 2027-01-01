@@ -2,10 +2,12 @@ import { useSelector } from '@xstate/react'
 import { createAtom, type Atom } from '@xstate/store'
 import { and, assign, createActor, emit, setup } from 'xstate'
 
-import { getConfigOps } from '../../config'
-import { type SvgMapViewerConfig } from '../../types'
 import type { ResizeInfo } from '../../types/resize'
 import type { SearchRes } from '../../types/search'
+import type { AnimationReq } from './layout/animation-types'
+
+import { getConfigOps } from '../../config'
+import { type SvgMapViewerConfig } from '../../types'
 import { type Zoom, type ZoomInfo, type ZoomSync } from '../../types/zoom'
 import { boxCenter, type BoxBox } from '../box/prefixed'
 import { actionCbs } from '../event/event-action'
@@ -17,7 +19,6 @@ import { notifyStyle, styleCbs } from '../event/event-style'
 import { touchCbs } from '../event/event-touch'
 import { notifyUi, uiCbs } from '../event/event-ui'
 import { animationDone, calcAnimation, setZooming } from './layout/animation'
-import type { AnimationReq } from './layout/animation-types'
 import { emptyLayout } from './layout/layout'
 import {
   clearAnimation,

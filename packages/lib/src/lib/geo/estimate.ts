@@ -1,3 +1,12 @@
+import type {
+  Ctx,
+  Key,
+  Point,
+  PrecomputedRef,
+  Ref,
+  Refs,
+} from './estimate-types'
+
 import { fail } from '../utils'
 import {
   vecAdd,
@@ -13,14 +22,6 @@ import {
 } from '../vec/prefixed'
 import { computeAffineMatrix, findNonCollinearNeighbors } from './affine'
 import { haversineDistance } from './distance'
-import type {
-  Ctx,
-  Key,
-  Point,
-  PrecomputedRef,
-  Ref,
-  Refs,
-} from './estimate-types'
 
 const DUPLICATE_EPS = 1e-9
 const METER_STEP_DEG = 1e-5

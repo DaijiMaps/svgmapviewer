@@ -5,15 +5,16 @@
 /* eslint-disable functional/functional-parameters */
 import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react'
 
+import type { DistanceRadius } from '../distance-types'
+import type { VecVec } from '../vec/prefixed'
+
 import {
   position_absolute_left_0_bottom_0,
   position_absolute_left_0_top_0,
   position_absolute_right_0_bottom_0,
 } from '../css'
-import type { DistanceRadius } from '../distance-types'
 import { useStyleRef, type StyleRefMap } from '../style/ref'
 import { trunc2, trunc7 } from '../utils'
-import type { VecVec } from '../vec/prefixed'
 
 // XXX
 // XXX

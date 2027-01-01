@@ -1,9 +1,10 @@
 /* eslint-disable functional/no-expression-statements */
 import { createAtom } from '@xstate/store'
 
+import type { Info } from '../../types/info'
+
 import { getConfig } from '../../config'
 import { type SvgMapViewerConfig } from '../../types'
-import type { Info } from '../../types/info'
 import {
   //namesToNameMap,
   namesToRNameMap,

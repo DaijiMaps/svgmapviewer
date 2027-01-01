@@ -2,8 +2,9 @@
 /* eslint-disable functional/no-return-void */
 import type { ReactNode } from 'react'
 
-import { useConfig } from '../../../config'
 import type { SvgMapViewerConfig } from '../../../types'
+
+import { useConfig } from '../../../config'
 import { notifyAction } from '../../event/event-action'
 
 const shown = (cfg: Readonly<SvgMapViewerConfig>) =>

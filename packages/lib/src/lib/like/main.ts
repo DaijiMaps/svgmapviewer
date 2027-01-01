@@ -4,8 +4,9 @@
 import { createStoreConfig } from '@xstate/store'
 import { useSelector, useStore } from '@xstate/store/react'
 
-import { loadContext, saveContext } from './storage'
 import type { ID, LikesContext, LikesReturn } from './types'
+
+import { loadContext, saveContext } from './storage'
 
 const LOCALSTORAGE_KEY = 'svgmapviewer:likes'
 

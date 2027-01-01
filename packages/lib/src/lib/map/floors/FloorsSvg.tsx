@@ -4,6 +4,8 @@ import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/no-expression-statements */
 import { Fragment, useRef, type PropsWithChildren, type ReactNode } from 'react'
 
+import type { FloorProps } from './types'
+
 import { useConfig } from '../../../config'
 import {
   type Floor,
@@ -27,7 +29,6 @@ import { useFloorRef } from '../../viewer/floors/style'
 import { useLayoutStyleRef } from '../../viewer/layout/style-layout'
 import { MAP_SVG_FLOORS } from '../map-svg-react'
 import { getLabels } from './labels'
-import type { FloorProps } from './types'
 
 export function RenderFloorsSvg({
   floors,

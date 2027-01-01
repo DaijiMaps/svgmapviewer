@@ -8,11 +8,12 @@ import {
 } from 'xstate'
 
 import type { SvgMapViewerConfig } from '../../types'
+import type { Force } from './types'
+
 import { gameCbs, notifyGame } from '../event/event-game'
 import { globalCbs } from '../event/event-global'
 import { pickInit } from './quiz-pick-xstate'
 import { quizInit } from './quiz-xstate'
-import type { Force } from './types'
 
 const d = () => new Date().toISOString()
 

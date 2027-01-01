@@ -1,19 +1,20 @@
 import { createActor, emit, setup } from 'xstate'
 
-import { getConfig } from '../../config'
-import { type SvgMapViewerConfig } from '../../types'
 import type { SearchGeoReq, SearchRes, SearchSvgReq } from '../../types/search'
 import type { SearchAddress } from '../address'
-import { globalCbs } from '../event/event-global'
-import { notifySearch, searchCbs } from '../event/event-search'
-import { geo2svg, svg2geo } from '../geo'
-import { fidxAtom } from '../viewer/floors/floors-xstate'
-import { getSearchInfoCommon } from './info'
 import type {
   SearchWorker,
   SearchWorkerReq,
   SearchWorkerRes,
 } from './search-worker-types'
+
+import { getConfig } from '../../config'
+import { type SvgMapViewerConfig } from '../../types'
+import { globalCbs } from '../event/event-global'
+import { notifySearch, searchCbs } from '../event/event-search'
+import { geo2svg, svg2geo } from '../geo'
+import { fidxAtom } from '../viewer/floors/floors-xstate'
+import { getSearchInfoCommon } from './info'
 
 export type SearchEvent =
   | { type: 'INIT.DONE' }

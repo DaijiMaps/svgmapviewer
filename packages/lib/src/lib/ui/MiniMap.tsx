@@ -3,9 +3,10 @@ import { useAtom } from '@xstate/store-react'
 /* eslint-disable functional/functional-parameters */
 import { useId, useRef, type ReactNode } from 'react'
 
-import { useConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
 import type { OsmRenderMapProps } from '../../types/osm-map'
+
+import { useConfig } from '../../config'
 import { boxToViewBox2, type BoxBox } from '../box/prefixed'
 import {
   pointer_events_none,

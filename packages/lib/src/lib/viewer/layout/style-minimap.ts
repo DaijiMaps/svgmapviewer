@@ -8,6 +8,8 @@ import { type RefObject } from 'react'
 import type { SvgMapViewerConfig } from '../../../types'
 import type { UiEvScroll } from '../../../types/ui-event'
 import type { AnimationMatrix, ZoomSync } from '../../../types/zoom'
+import type { LayoutCoord } from './layout-types'
+
 import { globalCbs } from '../../event/event-global'
 import { useStyleRef } from '../../style/ref'
 import { tag, tag2 } from '../../style/tag'
@@ -16,7 +18,6 @@ import { currentScrollAtom } from '../scroll/scroll'
 import { viewerModeAtom } from '../viewer-mode'
 import { scrollToOffset } from './coord'
 import { layoutAtom, origLayoutAtom } from './layout'
-import type { LayoutCoord } from './layout-types'
 import {
   calcMiniMapAnimMatrices,
   calcMiniMapMatrix,

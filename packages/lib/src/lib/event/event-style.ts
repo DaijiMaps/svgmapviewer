@@ -2,9 +2,10 @@
 /* eslint-disable functional/no-return-void */
 import type { ResizeInfo } from '../../types/resize'
 import type { ZoomInfo, ZoomSync } from '../../types/zoom'
-import { notifyCbs, notifyCbs0 } from '../cb'
 import type { ViewerMode } from '../viewer/viewer-types'
 import type { StyleCbs } from './event-style-types'
+
+import { notifyCbs, notifyCbs0 } from '../cb'
 
 export const styleCbs: StyleCbs = {
   resize: new Set(),

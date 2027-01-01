@@ -1,3 +1,5 @@
+import type { FloorsWorker, Res } from './worker/floors-worker-types'
+
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-conditional-statements */
 /* eslint-disable functional/no-return-void */
@@ -5,7 +7,6 @@
 /* eslint-disable functional/no-expression-statements */
 import { floorCbs } from '../../event/event-floor'
 import { floorsSend } from './floors-xstate'
-import type { FloorsWorker, Res } from './worker/floors-worker-types'
 
 // worker
 

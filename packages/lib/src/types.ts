@@ -1,5 +1,4 @@
 import type { SearchAddress, SearchInfo, SearchName } from './lib/address/types'
-import { type BoxBox } from './lib/box/prefixed'
 import type { GameConfig } from './lib/game/types'
 import type { FloorsConfig } from './types/floor'
 import type {
@@ -8,6 +7,8 @@ import type {
   OsmSearchConfig,
 } from './types/osm-map'
 import type { UiConfig } from './types/ui-config'
+
+import { type BoxBox } from './lib/box/prefixed'
 
 // SvgMapViewerConfig
 

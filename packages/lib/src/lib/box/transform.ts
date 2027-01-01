@@ -2,11 +2,12 @@
 
 import { pipe } from 'effect'
 
+import type { Box } from './types'
+
 import { apply, type Matrix } from '../matrix'
 import { vecDiv, vecSub, vecVec } from '../vec/prefixed'
 import { mapF } from './main'
 import { fromTlBr, tlBrFromB, tlBrToB, toTlBr } from './tlbr'
-import type { Box } from './types'
 
 export function transform(b: Box, m: Matrix): Box {
   return pipe(

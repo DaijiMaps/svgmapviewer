@@ -1,4 +1,5 @@
 import type { Info } from '../../types/info'
+
 import { type VecVec } from '../vec/prefixed'
 
 //// names json

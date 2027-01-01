@@ -1,5 +1,7 @@
 import { expect, test } from '@rstest/core'
 
+import type { Point, Refs } from './estimate-types'
+
 import { haversineDistance } from './distance'
 import {
   estimateGeoFromSvg,
@@ -7,7 +9,6 @@ import {
   estimateSvgFromGeo,
   makeEstimateContext,
 } from './estimate'
-import type { Point, Refs } from './estimate-types'
 
 function expectPointClose(actual: Point, expected: Point, numDigits = 6) {
   expect(actual.x).toBeCloseTo(expected.x, numDigits)

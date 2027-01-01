@@ -1,9 +1,10 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import type { SvgMapViewerConfig } from '../../types'
-import { vecTransform, type VecVec } from '../vec/prefixed'
 import type { MapCoordConv } from './data-types'
 import type { MapCoord } from './data-types'
+
+import { vecTransform, type VecVec } from '../vec/prefixed'
 import {
   estimateGeoFromSvg,
   estimateMeter,

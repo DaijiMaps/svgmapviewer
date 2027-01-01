@@ -1,3 +1,5 @@
+import type { VecVec } from '../vec/prefixed'
+
 import {
   type LineFeature,
   type MultiPolygonGeoJSON,
@@ -10,7 +12,6 @@ import {
   type MultiPolygonsFilter,
   type PointsFilter,
 } from '../geo/poi-types'
-import type { VecVec } from '../vec/prefixed'
 
 //// paths
 

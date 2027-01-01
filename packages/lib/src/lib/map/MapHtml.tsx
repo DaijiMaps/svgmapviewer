@@ -3,8 +3,9 @@
 
 import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types/osm-map'
 import type { POI } from '../../types/poi'
+
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { MarkerAssets, SymbolAssets } from '../carto/assets'
 import { RenderMapMarkers2 } from '../carto/markers'
 import { RenderMapSymbols2 } from '../carto/symbols'

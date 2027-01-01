@@ -1,8 +1,9 @@
 import { describe, it, expect } from '@rstest/core'
 
+import type { Point, Ref } from './estimate-types'
+
 import { vecDist } from '../vec/prefixed'
 import { findNonCollinearNeighbors, computeAffineMatrix } from './affine'
-import type { Point, Ref } from './estimate-types'
 
 const pt = (x: number, y: number): Point => ({ x, y })
 const ref = (geo: Point, svg: Point = geo): Ref => ({ geo, svg }) as Ref

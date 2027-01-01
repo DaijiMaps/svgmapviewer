@@ -1,5 +1,7 @@
 // --- Math helpers for estimate ---
 
+import type { Key, Point, Points, Ref, RefPair, Refs } from './estimate-types'
+
 import { fail, zip2 } from '../utils'
 import {
   vecCross,
@@ -10,7 +12,6 @@ import {
   vecSolve,
   vecCentroid,
 } from '../vec/prefixed'
-import type { Key, Point, Points, Ref, RefPair, Refs } from './estimate-types'
 
 const COLLINEAR_AREA_EPS = 1e-7
 const SINGULAR_DET_EPS = 1e-12

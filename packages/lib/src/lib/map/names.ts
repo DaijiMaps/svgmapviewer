@@ -6,8 +6,9 @@ import { useAtom } from '@xstate/store-react'
 import { Array, pipe, Result, Number } from 'effect'
 import { useMemo } from 'react'
 
-import { type SvgMapViewerConfig } from '../../types'
 import type { POI } from '../../types/poi'
+
+import { type SvgMapViewerConfig } from '../../types'
 import { type Range } from '../../types/range'
 import { globalCbs } from '../event/event-global'
 import { useLayoutSvgScaleS, useSvgRange } from '../style/style-react'

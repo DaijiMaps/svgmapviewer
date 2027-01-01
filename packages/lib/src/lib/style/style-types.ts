@@ -1,6 +1,7 @@
-import { type Range } from '../../types/range'
 import type { UiEvScroll } from '../../types/ui-event'
 import type { AnimationMatrix } from '../../types/zoom'
+
+import { type Range } from '../../types/range'
 import { type DistanceRadius } from '../distance-types'
 import { type VecVec } from '../vec/prefixed'
 import { type Layout, type LayoutCoord } from '../viewer/layout/layout'

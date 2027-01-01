@@ -6,6 +6,7 @@ import Flatbush from 'flatbush'
 
 import type { SearchGeoReq } from '../../types/search'
 import type { SearchAddress } from '../address'
+
 import { type FlatbushIndexes, type SearchContext } from './types'
 
 export function initAddresses(

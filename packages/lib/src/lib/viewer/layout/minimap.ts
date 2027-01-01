@@ -1,12 +1,13 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import type { AnimationMatrix, ZoomSync } from '../../../types/zoom'
+import type { LayoutCoord } from './layout-types'
+
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { trunc2, trunc4 } from '../../utils'
 import { vecSub, type VecVec } from '../../vec/prefixed'
 import { animationMatrix } from './animation'
 import { fromSvgToContainer } from './coord'
-import type { LayoutCoord } from './layout-types'
 
 export const MINIMAP_SCALE = 0.25
 export const MINIMAP_ZOOM_EPS = 2.001

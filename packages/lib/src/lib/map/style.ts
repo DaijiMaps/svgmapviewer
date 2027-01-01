@@ -2,8 +2,9 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
-import { useStyleRef } from '../style/ref'
 import type { Layout } from '../viewer/layout/layout'
+
+import { useStyleRef } from '../style/ref'
 
 const mapStyleRefs: Map<string, SVGGElement> = new Map()
 

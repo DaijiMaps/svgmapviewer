@@ -3,8 +3,9 @@
 import type { Scroll } from '../../types/scroll'
 import type { UiEvScroll } from '../../types/ui-event'
 import type { BoxBox } from '../box/prefixed'
-import { notifyCbs, notifyCbs0 } from '../cb'
 import type { ScrollCbs } from './event-scroll-types'
+
+import { notifyCbs, notifyCbs0 } from '../cb'
 
 export const scrollCbs: ScrollCbs = {
   eventTick: new Set(),

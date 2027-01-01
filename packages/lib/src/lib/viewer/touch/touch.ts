@@ -4,6 +4,7 @@ import type {
   UiEvTouchList,
   UiEvTouchPoint,
 } from '../../../types/ui-event'
+
 import {
   vecDist,
   vecEq,

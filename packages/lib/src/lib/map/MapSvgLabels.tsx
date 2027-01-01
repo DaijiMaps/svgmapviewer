@@ -2,15 +2,16 @@
 /* eslint-disable functional/functional-parameters */
 import { Fragment, useMemo, useRef, type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types/osm-map'
 import type { POI } from '../../types/poi'
+import type { VecVec } from '../vec/prefixed'
+
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { boxToViewBox2 } from '../box/prefixed'
 import { useShadowRoot } from '../dom'
 import { geo2svg } from '../geo'
 import { useLayout, useLayoutSvgScaleS } from '../style/style-react'
 import { voffset } from '../text'
 import { trunc2 } from '../utils'
-import type { VecVec } from '../vec/prefixed'
 import { useLayoutStyleRef } from '../viewer/layout/style-layout'
 import {
   MAP_SVG_LABELS_CONTENT_ID,

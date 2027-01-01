@@ -1,9 +1,10 @@
-import { notifyCbs, notifyCbs0 } from '../cb'
 import type { GameContext } from '../game'
 import type { Force, Question } from '../game/types'
 /* eslint-disable functional/functional-parameters */
 /* eslint-disable functional/no-return-void */
 import type { GameCbs } from './event-game-types'
+
+import { notifyCbs, notifyCbs0 } from '../cb'
 
 export const gameCbs: GameCbs = {
   start: new Set(),

@@ -1,4 +1,6 @@
 import type { HV } from '../../types/dir'
+import type { LayoutCoord } from '../viewer/layout/layout'
+
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-expression-statements */
 import { type Size } from '../../types/size'
@@ -16,7 +18,6 @@ import {
   vecAdd,
   type VecVec,
 } from '../vec/prefixed'
-import type { LayoutCoord } from '../viewer/layout/layout'
 import { diag } from './diag'
 import { openCloseIsVisible, type OpenClose } from './openclose'
 

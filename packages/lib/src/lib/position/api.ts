@@ -2,6 +2,7 @@
 /* eslint-disable functional/no-return-void */
 
 import type { GeoLoc } from '../geo/data-types'
+
 import { geolocationPosition2GeoLoc } from '../geo/position'
 
 export async function getGeolocationPosition(timeout: number): Promise<GeoLoc> {

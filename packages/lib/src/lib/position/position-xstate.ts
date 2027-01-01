@@ -9,9 +9,10 @@ import {
   type ErrorActorEvent,
 } from 'xstate'
 
+import type { GeoLoc, GeoLocError } from '../geo/data-types'
+
 import { getConfig } from '../../config'
 import { actionCbs } from '../event/event-action'
-import type { GeoLoc, GeoLocError } from '../geo/data-types'
 import { geolocationPosition2GeoLoc } from '../geo/position'
 import { getGeolocationPosition, startWatching, stopWatching } from './api'
 

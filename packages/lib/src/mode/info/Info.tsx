@@ -5,8 +5,9 @@ import { QRCodeSVG } from 'qrcode.react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import { getConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
+
+import { getConfig } from '../../config'
 
 export function infoRoot(config: Readonly<SvgMapViewerConfig>): void {
   const cfg = getConfig()

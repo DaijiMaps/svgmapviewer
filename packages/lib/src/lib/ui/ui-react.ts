@@ -1,5 +1,6 @@
-import { setConfigOps } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
+
+import { setConfigOps } from '../../config'
 import { isShadowRootRendered } from '../dom'
 
 export const UI_ROOT_ID = 'ui'

@@ -1,8 +1,9 @@
-import { type OsmSearchProps } from '../../types/osm-map'
 import type { SearchAddress } from '../address'
 import type { OsmProperties } from './osm-types'
-import { getOsmId } from './search'
 import type { OsmSearchEntry } from './search-types'
+
+import { type OsmSearchProps } from '../../types/osm-map'
+import { getOsmId } from './search'
 
 function pointAddresses(
   props: Readonly<OsmSearchProps>,

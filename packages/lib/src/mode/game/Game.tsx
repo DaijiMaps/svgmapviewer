@@ -6,8 +6,9 @@
 import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import { getConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
+
+import { getConfig } from '../../config'
 import { useModeGame } from './mode-game-xstate'
 
 export function gameRoot(config: Readonly<SvgMapViewerConfig>): void {

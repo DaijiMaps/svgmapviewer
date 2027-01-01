@@ -1,5 +1,6 @@
 import type { VecVec } from '../vec/prefixed'
 import type { Refs } from './estimate-types'
+
 import {
   emptyGeoJSON,
   type LineStringGeoJSON,

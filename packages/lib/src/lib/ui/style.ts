@@ -2,12 +2,13 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
+import type { BalloonPaths, BalloonProps } from './balloon-common'
+import type { OpenClose } from './openclose'
+
 import { boxToViewBox2 } from '../box/prefixed'
 import { useStyleRef } from '../style/ref'
 import { tag, tag2 } from '../style/tag'
-import type { BalloonPaths, BalloonProps } from './balloon-common'
 import { calcBalloonStyleParams, updateBalloonStyle } from './balloon-common'
-import type { OpenClose } from './openclose'
 
 ////
 

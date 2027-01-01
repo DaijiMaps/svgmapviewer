@@ -1,13 +1,14 @@
 import { Fragment, type ReactNode } from 'react'
 
-import { undefinedIfNull } from '../../utils'
-import { getOsmId, lineToPathD } from '../geo'
 import type { OsmLineFeatures } from '../geo/osm-types'
 import type { VecConv } from '../vec/prefixed'
-import { getPathsByData, renderPath } from './path-common'
 import type { LinePath, LinePaths, PathOps } from './path-types'
-import { propertiesToTags, propertiesToWidth } from './properties'
 import type { MapLinePathOps } from './types'
+
+import { undefinedIfNull } from '../../utils'
+import { getOsmId, lineToPathD } from '../geo'
+import { getPathsByData, renderPath } from './path-common'
+import { propertiesToTags, propertiesToWidth } from './properties'
 
 type LineOps = PathOps<MapLinePathOps>
 

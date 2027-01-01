@@ -2,9 +2,10 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
+import type { VecVec } from '../../vec/prefixed'
+
 import { useStyleRef } from '../../style/ref'
 import { tag } from '../../style/tag'
-import type { VecVec } from '../../vec/prefixed'
 
 const zoomSyncStyleRefs: Map<string, HTMLElement | SVGElement> = new Map()
 

@@ -1,5 +1,7 @@
 import type { SearchSvgReq } from '../../types/search'
 import type { Zoom, ZoomSync } from '../../types/zoom'
+import type { AnimationReq } from './layout/animation-types'
+
 import { boxCenter } from '../box/prefixed'
 import { vecTransform, vecVec } from '../vec/prefixed'
 import {
@@ -8,7 +10,6 @@ import {
   calcAnimationRotate,
   calcAnimationZoom,
 } from './layout/animation'
-import type { AnimationReq } from './layout/animation-types'
 import { fromSvgToContainer } from './layout/coord'
 import { expandLayoutCenter, rotateLayout, scrollLayout } from './layout/layout'
 import { getCurrentScroll } from './scroll/scroll'

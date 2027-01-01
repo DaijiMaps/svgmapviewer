@@ -1,10 +1,11 @@
-import { setConfigOps } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
 import type {
   UiEvAnimationEnd,
   UiEvMouse,
   UiEvScroll,
 } from '../../types/ui-event'
+
+import { setConfigOps } from '../../config'
 import { notifyScroll } from '../event/event-scroll'
 import { touchLockAtom } from './touch/touch-xstate'
 import { viewerModeAtom } from './viewer-mode'

@@ -1,7 +1,8 @@
+import type { Vec } from './types'
+
 //import { type ReadonlyDeep } from 'type-fest'
 //import { type V } from '../tuple'
 import { scale } from './scale'
-import type { Vec } from './types'
 
 type V = [number, number]
 

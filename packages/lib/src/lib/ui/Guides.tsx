@@ -2,8 +2,9 @@
 /* eslint-disable functional/functional-parameters */
 import { useRef, type ReactNode } from 'react'
 
-import { useConfig } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
+
+import { useConfig } from '../../config'
 import {
   pointer_events_none,
   position_absolute_left_0_top_0,

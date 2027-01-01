@@ -3,9 +3,10 @@
 
 import { createAtom, type Atom } from '@xstate/store'
 
-import { getConfig } from '../../../config'
 import type { Dir } from '../../../types/dir'
 import type { AnimationMatrix } from '../../../types/zoom'
+
+import { getConfig } from '../../../config'
 import { boxCenter, boxScaleAt } from '../../box/prefixed'
 import {
   dommatrixreadonly as matrix,

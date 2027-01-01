@@ -3,9 +3,10 @@ import { useAtom } from '@xstate/store-react'
 import { assign, createActor, emit, setup } from 'xstate'
 
 import type { SvgMapViewerConfig } from '../../types'
+import type { GameContext, Question } from './game-xstate'
+
 import { gameCbs, notifyGame } from '../event/event-game'
 import { uiCbs } from '../event/event-ui'
-import type { GameContext, Question } from './game-xstate'
 
 export type QuizEvent =
   | { type: 'Skip'; answeredAt: string }

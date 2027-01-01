@@ -2,13 +2,14 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
+import type { Layout } from './layout-types'
+
 //import { notifyStyle } from '../../event/event-style'
 import { useStyleRef } from '../../style/ref'
 import { trunc2 } from '../../utils'
 //import { viewerSend } from '../viewer-xstate'
 import { fromSvgToContainer, fromSvgToContent } from './coord'
 import { origLayoutAtom } from './layout'
-import type { Layout } from './layout-types'
 
 const layoutStyleRefs: Map<string, HTMLElement | SVGElement> = new Map()
 const svgStyleRefs: Map<string, HTMLElement | SVGElement> = new Map()
