@@ -444,9 +444,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
-      tsx:
-        specifier: ^4.23.16
-        version: 4.23.16
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -774,6 +771,9 @@ importers:
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@rsbuild/core':
         specifier: ^2.3.10
@@ -811,6 +811,9 @@ importers:
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
