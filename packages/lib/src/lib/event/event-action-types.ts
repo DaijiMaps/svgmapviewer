@@ -1,4 +1,4 @@
-import type { Zoom } from '../../types'
+import type { Zoom } from '../../types/zoom'
 import type { Cb, Cb1 } from '../cb'
 
 export type ZoomCb = Cb1<Zoom>

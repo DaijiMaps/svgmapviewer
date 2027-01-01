@@ -1,5 +1,5 @@
 /* eslint-disable functional/no-return-void */
-import type { SearchGeoReq } from '../../types'
+import type { SearchGeoReq } from '../../types/search'
 import type { SearchAddress } from '../address'
 import { type SearchContext } from './types'
 

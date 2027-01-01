@@ -1,9 +1,9 @@
+import type { Dir } from '../../../types/dir'
 import type {
-  Dir,
   UiEvTouch,
   UiEvTouchList,
   UiEvTouchPoint,
-} from '../../../types'
+} from '../../../types/ui-event'
 import {
   vecDist,
   vecEq,

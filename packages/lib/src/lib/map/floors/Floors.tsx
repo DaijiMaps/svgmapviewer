@@ -1,7 +1,7 @@
 /* eslint-disable functional/functional-parameters */
 import { type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../../types'
+import { type OsmRenderMapProps } from '../../../types/osm-map'
 import { RenderFloorsHtml } from './FloorsHtml'
 import { RenderFloorsSvg } from './FloorsSvg'
 

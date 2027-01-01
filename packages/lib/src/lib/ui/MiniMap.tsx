@@ -4,7 +4,8 @@ import { useAtom } from '@xstate/store-react'
 import { useId, useRef, type ReactNode } from 'react'
 
 import { useConfig } from '../../config'
-import type { OsmRenderMapProps, SvgMapViewerConfig } from '../../types'
+import type { SvgMapViewerConfig } from '../../types'
+import type { OsmRenderMapProps } from '../../types/osm-map'
 import { boxToViewBox2, type BoxBox } from '../box/prefixed'
 import {
   pointer_events_none,

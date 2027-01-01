@@ -2,7 +2,7 @@ import { expect, test } from '@rstest/core'
 
 import { diag } from '../../src/lib/ui/diag'
 import { type Vec } from '../../src/lib/vec'
-import { type Size } from '../../src/types'
+import { type Size } from '../../src/types/size'
 
 test('diag', () => {
   const s: Size = { width: 4, height: 3 }

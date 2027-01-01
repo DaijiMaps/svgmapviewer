@@ -93,7 +93,6 @@ export interface MapCoord {
   direct?: boolean // POIs have SVG coords (rather than GEO coords)
   estimate?: GeoEstimate
   meter2svg?: number
-  conv?: MapCoordConv
   debug?: {
     geoloc?: GeoLoc
   }

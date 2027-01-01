@@ -1,4 +1,4 @@
-import { type OsmSearchProps } from '../../types'
+import { type OsmSearchProps } from '../../types/osm-map'
 import type { SearchAddress } from '../address'
 import type { OsmProperties } from './osm-types'
 import { getOsmId } from './search'

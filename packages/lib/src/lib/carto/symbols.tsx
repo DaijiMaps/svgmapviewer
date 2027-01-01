@@ -2,7 +2,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { Fragment } from 'react/jsx-runtime'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { ZOOM_DURATION_CONTAINER } from '../css'
 import { useMapStyleRef } from '../map/style'
 import { type V } from '../tuple'

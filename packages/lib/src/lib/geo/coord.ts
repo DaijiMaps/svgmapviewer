@@ -1,3 +1,5 @@
+import { createAtom, type Atom } from '@xstate/store'
+
 import type { SvgMapViewerConfig } from '../../types'
 import { vecTransform, type VecVec } from '../vec/prefixed'
 import type { MapCoordConv } from './data-types'
@@ -9,18 +11,18 @@ import {
   makeEstimateContext,
 } from './estimate'
 
-export function geo2svg({ conv }: Readonly<MapCoord>, pgeo: VecVec): VecVec {
-  return conv !== undefined ? conv.geo2svg(pgeo) : pgeo
+const convAtom: Atom<null | MapCoordConv> = createAtom(null)
+
+export function geo2svg(_: Readonly<MapCoord>, pgeo: VecVec): VecVec {
+  return convAtom.get()?.geo2svg(pgeo) ?? pgeo
 }
 
-export function svg2geo({ conv }: Readonly<MapCoord>, psvg: VecVec): VecVec {
-  return conv !== undefined ? conv.svg2geo(psvg) : psvg
+export function svg2geo(_: Readonly<MapCoord>, psvg: VecVec): VecVec {
+  return convAtom.get()?.svg2geo(psvg) ?? psvg
 }
 
-export function meter2svg({ conv }: Readonly<MapCoord>, pgeo: VecVec): number {
-  return conv !== undefined && conv.meter2svg !== undefined
-    ? conv.meter2svg(pgeo)
-    : 1
+export function meter2svg(_: Readonly<MapCoord>, pgeo: VecVec): number {
+  return convAtom.get()?.meter2svg?.(pgeo) ?? 1
 }
 
 export function configGeoCoord(
@@ -34,7 +36,9 @@ export function configGeoCoord(
       svg2geo: (p: VecVec) => estimateGeoFromSvg(ctx, p),
       meter2svg: (p: VecVec) => estimateMeter(ctx, p),
     }
-    return { ...cfg, mapCoord: { ...cfg.mapCoord, conv } }
+    // eslint-disable-next-line functional/no-expression-statements
+    convAtom.set(conv)
+    return cfg
   }
   const { direct, matrix, meter2svg } = cfg.mapCoord
   if (matrix && meter2svg && !direct) {
@@ -44,7 +48,9 @@ export function configGeoCoord(
       // eslint-disable-next-line functional/functional-parameters
       meter2svg: () => meter2svg,
     }
-    return { ...cfg, mapCoord: { ...cfg.mapCoord, conv } }
+    // eslint-disable-next-line functional/no-expression-statements
+    convAtom.set(conv)
+    return cfg
   }
   return cfg
 }

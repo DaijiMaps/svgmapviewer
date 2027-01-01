@@ -17,7 +17,7 @@ import { likeStyle } from './lib/like/Like'
 import { useRendered } from './lib/style/style-react'
 import { Ui } from './lib/ui/Ui'
 import { Container } from './lib/viewer/Container'
-import { type OsmRenderMapProps } from './types'
+import { type OsmRenderMapProps } from './types/osm-map'
 
 function App(): ReactNode {
   const cfg = useConfig()

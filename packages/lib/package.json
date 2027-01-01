@@ -30,10 +30,11 @@
     "./matrix": "./dist/lib/matrix/prefixed/index.js",
     "./search": "./dist/lib/search/index.js",
     "./tuple": "./dist/lib/tuple/index.js",
-    "./vec": "./dist/lib/vec/prefixed/index.js"
+    "./vec": "./dist/lib/vec/prefixed/index.js",
+    "./schema": "./dist/schema/index.js"
   },
   "scripts": {
-    "build": "tsc -b && rslib build",
+    "build": "tsc -b && rslib build && rsbuild --config rsbuild-scripts.config.ts build && node dist/regen_schema.js && oxfmt dist/*.json",
     "lint": "eslint . && oxlint --type-aware --type-check",
     "lint:oxlint": "oxlint --type-aware --type-check",
     "publish:jsr": "pnpm dlx jsr publish",
@@ -52,7 +53,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "type-fest": "^6.0.3",
-    "xstate": "^5.33.5"
+    "xstate": "^5.33.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@rsbuild/core": "^2.3.10",
@@ -67,6 +69,7 @@
     "happy-dom": "^21.0.4",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "lint-staged": {

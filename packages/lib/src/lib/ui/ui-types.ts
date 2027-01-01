@@ -1,4 +1,4 @@
-import { type SearchRes } from '../../types'
+import { type SearchRes } from '../../types/search'
 import { type VecVec } from '../vec/prefixed'
 import { type LayoutCoord } from '../viewer/layout/coord'
 import type { BalloonPaths, BalloonProps } from './balloon-common'

@@ -1,6 +1,6 @@
 import { createAtom, type Atom } from '@xstate/store'
 
-import type { AnimationMatrix, ZoomSync } from '../../../types'
+import type { AnimationMatrix, ZoomSync } from '../../../types/zoom'
 import { dommatrixreadonly as matrix } from '../../matrix/dommatrixreadonly'
 import { trunc2, trunc4 } from '../../utils'
 import { vecSub, type VecVec } from '../../vec/prefixed'

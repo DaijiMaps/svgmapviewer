@@ -1,7 +1,7 @@
 import { useSelector } from '@xstate/react'
 import { assign, createActor, emit, not, raise, setup } from 'xstate'
 
-import { type SearchData } from '../../types'
+import { type SearchData } from '../../types/search'
 import { searchCbs } from '../event/event-search'
 import { notifyUi, uiCbs } from '../event/event-ui'
 import { vecTransform } from '../vec/prefixed'

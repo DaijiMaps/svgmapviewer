@@ -6,7 +6,7 @@ import {
   vecAdd,
   type VecVec as V,
 } from '../../src/lib/vec/prefixed'
-import { type HV } from '../../src/types'
+import { type HV } from '../../src/types/dir'
 
 type P1 = {
   hv: HV

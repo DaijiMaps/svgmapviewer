@@ -1,3 +1,4 @@
+import { setConfigOps } from '../../config'
 import type { SvgMapViewerConfig } from '../../types'
 import { isShadowRootRendered } from '../dom'
 
@@ -10,5 +11,6 @@ function isUiRendered(): boolean {
 export function configIsUiRendered(
   cfg: Readonly<SvgMapViewerConfig>
 ): SvgMapViewerConfig {
-  return { ...cfg, isUiRendered }
+  setConfigOps({ isUiRendered })
+  return cfg
 }

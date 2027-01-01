@@ -1,4 +1,4 @@
-import type { Floor, FloorsConfig } from '../../../types'
+import type { Floor, FloorsConfig } from '../../../types/floor'
 import type { Cb } from '../../cb'
 
 export interface FloorsContext {

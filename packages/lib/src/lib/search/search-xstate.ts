@@ -1,12 +1,8 @@
 import { createActor, emit, setup } from 'xstate'
 
 import { getConfig } from '../../config'
-import {
-  type SearchGeoReq,
-  type SearchSvgReq,
-  type SearchRes,
-  type SvgMapViewerConfig,
-} from '../../types'
+import { type SvgMapViewerConfig } from '../../types'
+import type { SearchGeoReq, SearchRes, SearchSvgReq } from '../../types/search'
 import type { SearchAddress } from '../address'
 import { globalCbs } from '../event/event-global'
 import { notifySearch, searchCbs } from '../event/event-search'

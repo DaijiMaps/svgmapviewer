@@ -4,20 +4,20 @@
 //   - choices
 //   - answer
 
-export type QuizConfig =
-  | {
-      readonly type: 'Sort'
-      readonly id: number
-      readonly answer: string
-      readonly pad: string
-    }
-  | {
-      readonly type: 'Pick'
-      readonly id: number
-      readonly chars: string[]
-    }
+type SortConfig = {
+  readonly type: 'Sort'
+  readonly id: number
+  readonly answer: string
+  readonly pad: string
+}
 
-///
+type PickConfig = {
+  readonly type: 'Pick'
+  readonly id: number
+  readonly chars: string[]
+}
+
+export type QuizConfig = SortConfig | PickConfig
 
 export type GameConfig = {
   readonly quizzes: readonly QuizConfig[]

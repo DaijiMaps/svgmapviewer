@@ -9,8 +9,8 @@ import {
   type Floor,
   type FloorsConfig,
   type LabelText,
-  type OsmRenderMapProps,
-} from '../../../types'
+} from '../../../types/floor'
+import { type OsmRenderMapProps } from '../../../types/osm-map'
 import { boxToViewBox2, type BoxBox } from '../../box/prefixed'
 import { floor_appearing_animation } from '../../css'
 import { geo2svg, type MapCoord } from '../../geo'
@@ -137,9 +137,7 @@ function RenderFloorSvg({
         origViewBox={origViewBox}
         names={floor.layers ?? [floor.name]}
       />
-      {!(simple ?? false) && coord.conv && (
-        <RenderFloorPositionCircle coord={coord} />
-      )}
+      {!(simple ?? false) && <RenderFloorPositionCircle coord={coord} />}
       {!(simple ?? false) && (
         <RenderFloorLabelCircles
           idx={idx}

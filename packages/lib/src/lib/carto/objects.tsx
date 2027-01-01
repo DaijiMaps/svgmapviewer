@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { geo2svg, type MapCoord } from '../geo'
 import { type V } from '../tuple'
 import { entryToVs } from './point'

@@ -4,7 +4,8 @@
 import { createAtom, type Atom } from '@xstate/store'
 
 import { getConfig } from '../../../config'
-import type { AnimationMatrix, Dir } from '../../../types'
+import type { Dir } from '../../../types/dir'
+import type { AnimationMatrix } from '../../../types/zoom'
 import { boxCenter, boxScaleAt } from '../../box/prefixed'
 import {
   dommatrixreadonly as matrix,

@@ -2,23 +2,23 @@
 /* eslint-disable functional/no-expression-statements */
 import { writeFileSync } from 'node:fs'
 
-import { z } from 'astro/zod'
+import { z } from 'zod'
 
 import {
-  addressesSchema,
   floorsConfigSchema,
   addrsSchema,
+  namesSchema,
   svgMapViewerConfigUserSchema,
 } from '../src/schema.ts'
 
-type S = typeof addressesSchema | typeof addrsSchema
+type S = typeof addrsSchema | typeof namesSchema
 // eslint-disable-next-line functional/prefer-immutable-types
 const toRecord = (s: S) => z.record(z.string(), s)
 
 const types = [
   { name: 'floorsConfig', schema: floorsConfigSchema.loose() },
-  { name: 'addresses', schema: toRecord(addressesSchema) },
-  { name: 'names', schema: toRecord(addrsSchema) },
+  { name: 'addresses', schema: toRecord(addrsSchema) },
+  { name: 'names', schema: toRecord(namesSchema) },
   {
     name: 'svgMapViewerConfigUser',
     schema: svgMapViewerConfigUserSchema.loose(),
@@ -27,7 +27,7 @@ const types = [
 
 types.forEach((t) => {
   writeFileSync(
-    `src/${t.name}.schema.json`,
+    `dist/${t.name}.schema.json`,
     JSON.stringify(t.schema.toJSONSchema(), null, 2)
   )
 })

@@ -3,7 +3,7 @@
 /* eslint-disable functional/no-return-void */
 import { type RefObject } from 'react'
 
-import type { AnimationMatrix } from '../../../types'
+import type { AnimationMatrix } from '../../../types/zoom'
 import { ZOOM_DURATION_CONTAINER } from '../../css'
 //import { notifyStyle } from '../../event/event-style'
 import { useStyleRef } from '../../style/ref'

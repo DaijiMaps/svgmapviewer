@@ -12,6 +12,9 @@ export default [
       '**/*.d.ts',
       '**/*.config.{js,ts}',
       '**/*.config-*.{js,ts}',
+      '**/schema.config-*.{js,ts}',
+      '**/*-schema.config-*.{js,ts}',
+      'scripts',
     ],
   },
   { files: ['src/**/*.{ts,tsx}'] },
@@ -32,7 +35,13 @@ export default [
     rules: {
       ...reactHooks.configs.recommended.rules,
     },
-    ignores: ['tests/**/*.*', 'src/**/*.test.*', 'src/**/*-fixtures.ts'],
+    ignores: [
+      'tests/**/*.*',
+      'src/**/*.test.*',
+      'src/**/*-fixtures.ts',
+      'src/**/schema.ts',
+      'src/**/*-schema.ts',
+    ],
     languageOptions: {
       parserOptions: {
         ecmaVersion: 2022,
@@ -49,6 +58,8 @@ export default [
       '**/*-fixtures.{js,ts}',
       '**/*-react.{js,ts}',
       '**/*-xstate.{js,ts}',
+      '**/schema.{js,ts}',
+      '**/*-schema.{js,ts}',
     ],
   },
   {

@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from 'react'
 
 import { useConfig } from '../../config'
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { boxToViewBox2 } from '../box/prefixed'
 import { RenderMapPaths } from '../carto'
 import { useShadowRoot } from '../dom'

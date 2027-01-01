@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import { type OsmRenderMapProps } from '../../types'
+import { type OsmRenderMapProps } from '../../types/osm-map'
 import { geo2svg, type MapCoord } from '../geo'
 import { useMapStyleRef } from '../map/style'
 import { usePosition } from '../position'

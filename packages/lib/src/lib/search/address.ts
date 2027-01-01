@@ -4,7 +4,7 @@
 /* eslint-disable functional/no-loop-statements */
 import Flatbush from 'flatbush'
 
-import type { SearchGeoReq } from '../../types'
+import type { SearchGeoReq } from '../../types/search'
 import type { SearchAddress } from '../address'
 import { type FlatbushIndexes, type SearchContext } from './types'
 

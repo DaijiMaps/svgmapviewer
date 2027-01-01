@@ -1,6 +1,6 @@
 /* eslint-disable functional/immutable-data */
 /* eslint-disable functional/no-expression-statements */
-import type { FloorsConfig, LabelsMap, LabelsTexts } from '../../../types'
+import type { FloorsConfig, LabelsMap, LabelsTexts } from '../../../types/floor'
 
 const labelsMapCache = new Set<LabelsMap>()
 

@@ -1,4 +1,4 @@
-import type { LabelText } from '../../../types'
+import type { LabelText } from '../../../types/floor'
 import type { BoxBox } from '../../box/prefixed'
 import type { Cb } from '../../cb'
 

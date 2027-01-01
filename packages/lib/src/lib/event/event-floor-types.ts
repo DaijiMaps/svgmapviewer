@@ -1,4 +1,4 @@
-import type { FloorsConfig } from '../../types'
+import type { FloorsConfig } from '../../types/floor'
 import type { Cb, Cb1 } from '../cb'
 
 export type FloorInitCb = Cb1<{ fcfg: FloorsConfig; base?: string }>

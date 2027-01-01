@@ -1,5 +1,5 @@
 /* eslint-disable functional/no-return-void */
-import type { FloorsConfig } from '../../../../types'
+import type { FloorsConfig } from '../../../../types/floor'
 
 export type Context = { fcfg?: FloorsConfig; base?: string }
 
