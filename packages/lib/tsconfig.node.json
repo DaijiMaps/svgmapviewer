@@ -20,5 +20,10 @@
 
     "types": []
   },
-  "include": ["*.config.ts"]
+  "include": [
+    "*.config.ts",
+    "scripts",
+    "src/**/schema.ts",
+    "src/**/*-schema.ts"
+  ]
 }

@@ -29,5 +29,10 @@
     "types": []
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.*", "src/**/*-fixtures.ts"]
+  "exclude": [
+    "src/**/*.test.*",
+    "src/**/*-fixtures.ts",
+    "src/**/schema.ts",
+    "src/**/*-schema.ts"
+  ]
 }
