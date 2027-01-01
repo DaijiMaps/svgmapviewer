@@ -1,9 +1,8 @@
 export {
   addressSchema,
   addrsSchema,
-  floorsConfigSchema,
-  labelsSchema,
   mapCoordSchema,
   posSchema,
   svgMapViewerConfigUserSchema,
 } from '../schema'
+export { floorsConfigSchema, labelsSchema } from '../types/floor-schema'

@@ -8,6 +8,11 @@ import {
 } from './lib/address/types-schema'
 import { gameConfigSchema } from './lib/game/types-schema'
 import { vecSchema } from './lib/vec/types-schema'
+import {
+  floorsConfigSchema,
+  type FloorsConfigSchema,
+} from './types/floor-schema'
+import { type UiConfigSchema, uiConfigSchema } from './types/ui-config-schema'
 
 //const addressSchema = z.tuple([z.string(), floorPosSchema])
 type BoxSchema = z.ZodObject<{
@@ -115,38 +120,6 @@ export const mapCoordSchema: MapCoordSchema = z.object({
   debug: mapCoordDebugSchema.optional(),
 })
 
-type MiniMapSchema = z.ZodObject<{
-  areaPath: z.ZodOptional<z.ZodString>
-  scale: z.ZodOptional<z.ZodNumber>
-  zoomEps: z.ZodOptional<z.ZodNumber>
-  frameStrokeWidth: z.ZodOptional<z.ZodNumber>
-}>
-
-export const miniMapSchema: MiniMapSchema = z.object({
-  areaPath: z.string().optional(),
-  scale: z.number().optional(),
-  zoomEps: z.number().optional(),
-  frameStrokeWidth: z.number().optional(),
-})
-
-type UiConfigSchema = z.ZodObject<{
-  showGuides: z.ZodBoolean
-  showRecenter: z.ZodOptional<z.ZodBoolean>
-  showRotate: z.ZodOptional<z.ZodBoolean>
-  fastZoom: z.ZodOptional<z.ZodBoolean>
-  showMiniMap: z.ZodOptional<z.ZodBoolean>
-  miniMap: z.ZodOptional<MiniMapSchema>
-}>
-
-export const uiConfigSchema: UiConfigSchema = z.object({
-  showGuides: z.boolean(),
-  showRecenter: z.boolean().optional(),
-  showRotate: z.boolean().optional(),
-  fastZoom: z.boolean().optional(),
-  showMiniMap: z.boolean().optional(),
-  miniMap: miniMapSchema.optional(),
-})
-
 // osmDataConfigSchema
 // osmRenderConfigSchema
 // osmSearchConfigSchema
@@ -187,83 +160,6 @@ export const osmSearchConfigSchema: OsmSearchConfigSchema = z.object({
   //readonly getSearchInfo: OsmGetSearchInfo
   //readonly RenderInfo: RenderInfo
 })
-
-// floorTspanSchema
-// labelTextSchema
-// floorSchema
-// floorsConfigSchema
-
-type LabelTspanSchema = z.ZodObject<{
-  attrs: z.ZodRecord<
-    z.ZodString,
-    z.ZodUnion<[z.ZodNull, z.ZodNumber, z.ZodString]>
-  >
-  text: z.ZodUnion<[z.ZodNull, z.ZodString]>
-}>
-
-const labelTspanSchema: LabelTspanSchema = z.object({
-  attrs: z.record(z.string(), z.union([z.null(), z.number(), z.string()])),
-  text: z.union([z.null(), z.string()]),
-})
-
-type LabelTextSchema = z.ZodObject<{
-  attrs: z.ZodRecord<
-    z.ZodString,
-    z.ZodUnion<[z.ZodNull, z.ZodNumber, z.ZodString]>
-  >
-  children: z.ZodArray<LabelTspanSchema>
-}>
-
-const labelTextSchema: LabelTextSchema = z.object({
-  attrs: z.record(z.string(), z.union([z.null(), z.number(), z.string()])),
-  children: z.array(labelTspanSchema),
-})
-
-type FloorSchema = z.ZodObject<{
-  name: z.ZodString
-  href: z.ZodOptional<z.ZodString>
-  file: z.ZodOptional<z.ZodString>
-  labels: z.ZodOptional<z.ZodArray<LabelTextSchema>>
-  layers: z.ZodOptional<z.ZodArray<z.ZodString>>
-}>
-
-export const floorSchema: FloorSchema = z.object({
-  name: z.string(),
-  href: z.string().optional(),
-  file: z.string().optional(),
-  labels: z.array(labelTextSchema).optional(),
-  layers: z.array(z.string()).optional(),
-})
-
-type FloorsSchema = z.ZodArray<FloorSchema>
-
-export const floorsSchema: FloorsSchema = z.array(floorSchema)
-
-type FloorsConfigSchema = z.ZodObject<{
-  initialFidx: z.ZodNumber
-  floors: FloorsSchema
-  layers: z.ZodOptional<FloorsSchema>
-  //labelsMap: z.ZodOptional<z.ZodMap<z.ZodString, z.ZodArray<LabelTextSchema>>>
-  labelsCircleRadius: z.ZodOptional<z.ZodNumber>
-  labelsCircleStyle: z.ZodOptional<z.ZodString>
-  labelsStyle: z.ZodOptional<z.ZodString>
-}>
-
-export const floorsConfigSchema: FloorsConfigSchema = z.object({
-  initialFidx: z.number(),
-  floors: z.array(floorSchema),
-  layers: z.array(floorSchema).optional(),
-  //labelsMap: z.map(z.string(), z.array(labelTextSchema)).optional(),
-  labelsCircleRadius: z.number().optional(),
-  labelsCircleStyle: z.string().optional(),
-  labelsStyle: z.string().optional(),
-})
-
-// labelsSchema
-
-type LabelsSchema = z.ZodArray<LabelTextSchema>
-
-export const labelsSchema: LabelsSchema = z.array(labelTextSchema)
 
 // svgMapViewerConfigSchema
 
@@ -343,3 +239,4 @@ export {
   namesSchema,
   posSchema,
 } from './lib/address/types-schema'
+export { floorsConfigSchema, labelsSchema } from './types/floor-schema'
