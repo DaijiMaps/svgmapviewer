@@ -1,28 +1,22 @@
 import { z } from 'zod'
 
-const sortSchema: z.ZodObject<
-  {
-    type: z.ZodLiteral<'Sort'>
-    id: z.ZodNumber
-    answer: z.ZodString
-    pad: z.ZodString
-  },
-  z.core.$strip
-> = z.object({
+const sortSchema: z.ZodObject<{
+  type: z.ZodLiteral<'Sort'>
+  id: z.ZodNumber
+  answer: z.ZodString
+  pad: z.ZodString
+}> = z.object({
   type: z.literal('Sort'),
   id: z.number(),
   answer: z.string(),
   pad: z.string(),
 })
 
-const pickSchema: z.ZodObject<
-  {
-    type: z.ZodLiteral<'Pick'>
-    id: z.ZodNumber
-    chars: z.ZodArray<z.ZodString>
-  },
-  z.core.$strip
-> = z.object({
+const pickSchema: z.ZodObject<{
+  type: z.ZodLiteral<'Pick'>
+  id: z.ZodNumber
+  chars: z.ZodArray<z.ZodString>
+}> = z.object({
   type: z.literal('Pick'),
   id: z.number(),
   chars: z.array(z.string()),

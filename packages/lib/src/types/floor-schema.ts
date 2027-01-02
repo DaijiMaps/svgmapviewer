@@ -5,29 +5,33 @@
 
 import { z } from 'zod'
 
+type Attrs = z.ZodRecord<
+  z.ZodString,
+  z.ZodUnion<[z.ZodNull, z.ZodNumber, z.ZodString]>
+>
+
+const attrsSchema: Attrs = z.record(
+  z.string(),
+  z.union([z.null(), z.number(), z.string()])
+)
+
 export type LabelTspanSchema = z.ZodObject<{
-  attrs: z.ZodRecord<
-    z.ZodString,
-    z.ZodUnion<[z.ZodNull, z.ZodNumber, z.ZodString]>
-  >
+  attrs: Attrs
   text: z.ZodUnion<[z.ZodNull, z.ZodString]>
 }>
 
 export const labelTspanSchema: LabelTspanSchema = z.object({
-  attrs: z.record(z.string(), z.union([z.null(), z.number(), z.string()])),
+  attrs: attrsSchema,
   text: z.union([z.null(), z.string()]),
 })
 
 export type LabelTextSchema = z.ZodObject<{
-  attrs: z.ZodRecord<
-    z.ZodString,
-    z.ZodUnion<[z.ZodNull, z.ZodNumber, z.ZodString]>
-  >
+  attrs: Attrs
   children: z.ZodArray<LabelTspanSchema>
 }>
 
 export const labelTextSchema: LabelTextSchema = z.object({
-  attrs: z.record(z.string(), z.union([z.null(), z.number(), z.string()])),
+  attrs: attrsSchema,
   children: z.array(labelTspanSchema),
 })
 

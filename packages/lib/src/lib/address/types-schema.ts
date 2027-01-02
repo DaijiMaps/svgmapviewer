@@ -12,10 +12,12 @@ const addrSchema: z.ZodString = z.string()
 
 export const addrsSchema: z.ZodArray<z.ZodString> = z.array(addrSchema)
 
-const floorPosSchema: z.ZodObject<{
+type FloorPosSchema = z.ZodObject<{
   coord: typeof posSchema
   fidx: z.ZodNumber
-}> = z.object({
+}>
+
+const floorPosSchema: FloorPosSchema = z.object({
   coord: posSchema,
   fidx: z.number(),
 })
@@ -27,47 +29,54 @@ export const namesSchema: z.ZodRecord<z.ZodString, z.ZodString> = z.record(
   nameSchema
 )
 
-export const addressSchema: z.ZodObject<{
+export type AddressSchema = z.ZodObject<{
   coord: typeof posSchema
   fidx: z.ZodNumber
-}> = z.object({
+}>
+
+export const addressSchema: AddressSchema = z.object({
   coord: posSchema,
   fidx: z.number(),
 })
 
-export const addressesSchema: z.ZodObject<{
-  coord: typeof posSchema
-  fidx: z.ZodNumber
-}> = addressSchema
+export const addressesSchema: z.ZodArray<AddressSchema> = z.array(addressSchema)
 
 ////
 
-export const baseInfoSchema: z.ZodObject<{
+export type BaseInfoSchema = z.ZodObject<{
   title: z.ZodString
-}> = z.object({
+}>
+
+export const baseInfoSchema: BaseInfoSchema = z.object({
   title: z.string(),
 })
 
-const searchAddressSchema: z.ZodObject<{
+type SearchAddressSchema = z.ZodObject<{
   address: z.ZodString
-  floorPos: typeof floorPosSchema
-}> = z.object({
+  floorPos: FloorPosSchema
+}>
+
+const searchAddressSchema: SearchAddressSchema = z.object({
   address: addrSchema,
   floorPos: floorPosSchema,
 })
 
-const searchNameSchema: z.ZodObject<{
+type SearchNameSchema = z.ZodObject<{
   name: typeof nameSchema
   addresses: typeof addrsSchema
-}> = z.object({
+}>
+
+const searchNameSchema: SearchNameSchema = z.object({
   name: nameSchema,
   addresses: addrsSchema,
 })
 
-const searchInfoSchema: z.ZodObject<{
+type SearchInfoSchema = z.ZodObject<{
   name: typeof nameSchema
   info: typeof baseInfoSchema
-}> = z.object({
+}>
+
+const searchInfoSchema: SearchInfoSchema = z.object({
   name: nameSchema,
   info: baseInfoSchema,
 })
