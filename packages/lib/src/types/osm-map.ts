@@ -15,9 +15,9 @@ import type {
   OsmMapMap,
   OsmSearchEntry,
 } from '../lib/geo'
-import type { FloorsConfig } from './/floor'
-import type { POI } from './/poi'
+import type { FloorsConfig } from './floor'
 import type { Info } from './info'
+import type { POI } from './poi'
 
 export interface OsmSearchProps {
   readonly mapData: Readonly<OsmMapData>
