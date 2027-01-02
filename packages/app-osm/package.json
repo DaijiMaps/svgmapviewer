@@ -26,9 +26,9 @@
     "svgmapviewer": "workspace:*"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.10",
-    "@rsbuild/plugin-react": "^2.1.1",
-    "@rslib/core": "^1.1.4",
+    "@rsbuild/core": "^2.4.0",
+    "@rsbuild/plugin-react": "^2.1.2",
+    "@rslib/core": "^1.1.5",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.4",

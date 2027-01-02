@@ -15,9 +15,9 @@
     "generate-types": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^15.0.0",
-    "@astrojs/react": "^7.1.11",
-    "astro": "^7.5.3",
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/react": "^7.1.13",
+    "astro": "^7.5.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svgmapviewer": "workspace:*",
@@ -30,7 +30,7 @@
     "@vite-pwa/astro": "^2.0.5",
     "cf": "^1.4.0",
     "svgmapviewer-tools-floors": "workspace:*",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2",
     "workbox-window": "^7.4.1",
     "wrangler": "^4.177.0"

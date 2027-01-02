@@ -20,14 +20,14 @@
     "build": "rsbuild build"
   },
   "dependencies": {
-    "@effect/platform-node": "^4.2.2",
-    "effect": "^4.2.2",
+    "@effect/platform-node": "^4.2.3",
+    "effect": "^4.2.3",
     "flatbush": "^4.10.0"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.10",
+    "@rsbuild/core": "^2.4.0",
     "@types/node": "catalog:",
-    "html-react-parser": "^6.1.14",
+    "html-react-parser": "^6.1.16",
     "playwright": "^1.66.1",
     "typescript": "^7.1.2"
   },
