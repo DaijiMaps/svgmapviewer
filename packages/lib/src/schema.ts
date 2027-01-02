@@ -14,6 +14,15 @@ import {
 } from './types/floor-schema'
 import { type UiConfigSchema, uiConfigSchema } from './types/ui-config-schema'
 
+export {
+  addressSchema,
+  addrsSchema,
+  namesSchema,
+  posSchema,
+} from './lib/address/types-schema'
+export { mapCoordSchema } from './lib/geo/data-types-schema'
+export { floorsConfigSchema, labelsSchema } from './types/floor-schema'
+
 // svgMapViewerConfigSchema
 
 type SvgMapViewerConfigSchema = z.ZodObject<{
@@ -83,14 +92,3 @@ type SvgMapViewerConfigUserSchema = z.ZodObject<{
 
 export const svgMapViewerConfigUserSchema: SvgMapViewerConfigUserSchema =
   svgMapViewerConfigSchema.partial()
-
-////
-
-export {
-  addressSchema,
-  addrsSchema,
-  namesSchema,
-  posSchema,
-} from './lib/address/types-schema'
-export { floorsConfigSchema, labelsSchema } from './types/floor-schema'
-export { mapCoordSchema } from './lib/geo/data-types-schema'

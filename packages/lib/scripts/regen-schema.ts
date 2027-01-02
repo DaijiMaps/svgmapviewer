@@ -1,7 +1,6 @@
 /* eslint-disable functional/no-return-void */
 /* eslint-disable functional/no-expression-statements */
 import { writeFileSync } from 'node:fs'
-
 import { z } from 'zod'
 
 import {
